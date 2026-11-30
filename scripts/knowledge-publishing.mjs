@@ -4,6 +4,7 @@ import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const BASE='https://www.infinitehomelending.com';
+const RELATED_PATHS=new Set(['/loan-solutions','/about','/ES','/knowledge-center']);
 const safe=s=>typeof s==='string'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s);
 const need=(v,k)=>{if(typeof v!=='string'||!v.trim())throw Error(`Missing ${k}`);};
 const iso=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?(?:Z|[+-]\d{2}:\d{2})$/.test(s)&&Number.isFinite(Date.parse(s));
@@ -21,6 +22,10 @@ export function validatePair(pair,approval){
   if(!Array.isArray(a.sections)||!a.sections.length)throw Error('Missing sections');
   for(const s of a.sections){need(s.heading,'heading');if(!Array.isArray(s.paragraphs)||!s.paragraphs.length)throw Error('Empty section');s.paragraphs.forEach(p=>need(p,'paragraph'));}
   if(!Array.isArray(a.sources)||!a.sources.length)throw Error('Missing sources');
+  if(a.relatedLinks!==undefined){
+   if(!Array.isArray(a.relatedLinks)||a.relatedLinks.length>4)throw Error('Invalid related links');
+   for(const link of a.relatedLinks){need(link.label,'related link label');if(!RELATED_PATHS.has(link.href))throw Error('Unsupported related link path');}
+  }
   for(const s of a.sources){need(s.label,'source label');const u=new URL(s.url);if(u.protocol!=='https:'||u.username||u.password)throw Error('HTTPS source required');if(!/^\d{4}-\d{2}-\d{2}$/.test(s.checkedOn))throw Error('Missing source date');}
  }
  if(!approval||approval.id!==pair[0].id||approval.contentSha256!==digest(pair))throw Error('Approval missing or exact content hash changed');
@@ -50,9 +55,10 @@ function shell(lang,title,desc,url,body,extra=''){
 }
 export function renderArticle(a,other,approval){
  const es=a.lang==='es',url=articlePath(a),alt=articlePath(other);
+ const related=a.relatedLinks?.length?`<section><h2>${es?'Conoce IHL':'Explore IHL'}</h2><ul>${a.relatedLinks.map(link=>`<li><a href="${esc(link.href)}">${esc(link.label)}</a></li>`).join('')}</ul></section>`:'';
  const schema={'@context':'https://schema.org','@type':'Article',headline:a.title,description:a.description,inLanguage:a.lang,datePublished:approval.publishAt,dateModified:approval.approvedAt,author:{'@type':'Person',name:a.author},publisher:{'@type':'Organization',name:'Infinite Home Lending, L.L.C.'},mainEntityOfPage:BASE+url};
  const extra=`<link rel="alternate" hreflang="${a.lang}" href="${BASE}${url}"><link rel="alternate" hreflang="${other.lang}" href="${BASE}${alt}"><script type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>`;
- const body=`<nav><a href="/knowledge-center/articles/${a.lang}">${es?'Guías hipotecarias':'Mortgage guides'}</a> · <a href="${alt}" lang="${other.lang}">${es?'English':'Español'}</a></nav><article><h1>${esc(a.title)}</h1><p class="byline">${esc(a.author)} · NMLS #${esc(a.authorNmls)}<br>${es?'Revisado por':'Reviewed by'} ${esc(approval.reviewedBy)} · ${esc(approval.approvedAt.slice(0,10))}</p>${a.sections.map(s=>`<section><h2>${esc(s.heading)}</h2>${s.paragraphs.map(p=>`<p>${esc(p)}</p>`).join('')}</section>`).join('')}<h2>${es?'Fuentes':'Sources'}</h2><ul>${a.sources.map(s=>`<li><a href="${esc(s.url)}" rel="noopener noreferrer">${esc(s.label)}</a> (${esc(s.checkedOn)})</li>`).join('')}</ul><p>${esc(a.disclosure)}</p><a class="cta" href="${es?'/free-consultation/ES':'/free-consultation'}?utm_source=knowledge-center&amp;utm_medium=owned-content&amp;utm_campaign=${esc(a.id)}">${es?'Conversemos sobre tus opciones':'Discuss your mortgage options'}</a></article>`;
+ const body=`<nav><a href="/knowledge-center/articles/${a.lang}">${es?'Guías hipotecarias':'Mortgage guides'}</a> · <a href="${alt}" lang="${other.lang}">${es?'English':'Español'}</a></nav><article><h1>${esc(a.title)}</h1><p class="byline">${esc(a.author)} · NMLS #${esc(a.authorNmls)}<br>${es?'Revisado por':'Reviewed by'} ${esc(approval.reviewedBy)} · ${esc(approval.approvedAt.slice(0,10))}</p>${a.sections.map(s=>`<section><h2>${esc(s.heading)}</h2>${s.paragraphs.map(p=>`<p>${esc(p)}</p>`).join('')}</section>`).join('')}${related}<h2>${es?'Fuentes':'Sources'}</h2><ul>${a.sources.map(s=>`<li><a href="${esc(s.url)}" rel="noopener noreferrer">${esc(s.label)}</a> (${esc(s.checkedOn)})</li>`).join('')}</ul><p>${esc(a.disclosure)}</p><a class="cta" href="${es?'/free-consultation/ES':'/free-consultation'}?utm_source=knowledge-center&amp;utm_medium=owned-content&amp;utm_campaign=${esc(a.id)}">${es?'Conversemos sobre tus opciones':'Discuss your mortgage options'}</a></article>`;
  return shell(a.lang,a.title,a.description,url,body,extra);
 }
 export function buildGuides(root=ROOT){
