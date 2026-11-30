@@ -64,3 +64,11 @@ Run `npm run knowledge:test` and `npm run build`. Tests use artificial content i
 Published content is immutable in this first implementation: editing a released pair without coordinated reapproval fails the build. Prepare a separately reviewed revision path before changing published copy. For urgent removal, remove only the affected release receipt, retain its source/approval history, build and deploy; generated article output is recreated on each build. Search caches may persist after removal.
 
 No consumer content or fabricated approvals are included. The first actual article pair remains subject to Javier's review. The empty language indexes provide a consultation link until reviewed articles are released.
+
+## Launch integration — November 30, 2026
+
+Javier authorized completing integration, deployment preparation, consultation verification and launch. This does not approve the wording or attribution of a consumer article. The branch now preserves both the individual-link guard and the newer Alma-link guard. The Knowledge Center shows the article-index link only after a release exists; empty indexes are noindex and excluded from the sitemap.
+
+The production consultation page is independently hosted and preserved by Vercel project routing. Editing src/pages/FreeConsultation.tsx alone does not update that live destination. Verify the existing /free-consultation and /free-consultation/ES journey at the custom domain. Do not replace the independent page or its persistent routes as part of an article release.
+
+Keep unreleased consumer drafts in private review storage. This repository is public: withholding them from the HTML build alone does not make committed source private. Add actual content JSON and approval evidence only after exact-version public release authorization. Never publish private reviewer notes or chat contents.

@@ -25,6 +25,7 @@ import {
 } from "../data/knowledgeCenterRoutes";
 import { useLanguage } from "../i18n/LanguageContext";
 import { usePageMetadata } from "../hooks/usePageMetadata";
+import articleReleases from "../../content/knowledge/releases.json";
 
 const ENTRY_IMAGE_BY_ROUTE: Record<KnowledgeRouteId, { src: string; objectClass: string }> = {
   "start-here": { src: "/knowledge/knowledge-start-here.png", objectClass: "object-[center_38%]" },
@@ -168,11 +169,11 @@ export default function KnowledgeCenter() {
 
   return (
     <PageContainer className="min-h-screen bg-[#fafbfc] pb-0">
-      <div className="mx-auto max-w-6xl px-6 pt-6 text-right">
+      {articleReleases.length > 0 && <div className="mx-auto max-w-6xl px-6 pt-6 text-right">
         <a className="text-sm text-navy underline underline-offset-4" href={`/knowledge-center/articles/${lang === "es" ? "es" : "en"}`}>
           {lang === "es" ? "Explora nuestras guías hipotecarias" : "Explore our mortgage guides"}
         </a>
-      </div>
+      </div>}
       {/* —— Hero —— */}
       <section
         id="guided-entry"
