@@ -6,11 +6,12 @@ const registry = JSON.parse(readFileSync(new URL('../config/individual-link-rout
 const config = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url)));
 const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
 const errors = [];
-const fallback = config.rewrites.findIndex(r => r.source === '/(.*)');
+const fallbackSource = '/((?!knowledge-center/articles(?:/|$)).*)';
+const fallback = config.rewrites.findIndex(r => r.source === fallbackSource);
 for (const route of registry.rewrites) {
   const index = config.rewrites.findIndex(r => isDeepStrictEqual(r, route));
   if (index < 0) errors.push(`Missing or changed registered route: ${route.source}`);
-  else if (route.source !== '/(.*)' && (fallback < 0 || index > fallback)) errors.push(`Route shadowed by SPA fallback: ${route.source}`);
+  else if (route.source !== fallbackSource && (fallback < 0 || index > fallback)) errors.push(`Route shadowed by SPA fallback: ${route.source}`);
 }
 for (const file of registry.requiredFiles) {
   if (!existsSync(new URL(`../${file}`, import.meta.url))) errors.push(`Missing standalone page: ${file}`);
