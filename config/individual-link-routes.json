@@ -201,7 +201,7 @@
       "destination": "/es-home.html"
     },
     {
-      "source": "/(.*)",
+      "source": "/((?!knowledge-center/articles(?:/|$)).*)",
       "destination": "/index.html"
     }
   ],

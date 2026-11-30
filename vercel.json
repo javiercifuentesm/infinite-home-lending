@@ -211,7 +211,7 @@
       "destination": "/knowledge-center/articles/:language/index.html"
     },
     {
-      "source": "/(.*)",
+      "source": "/((?!knowledge-center/articles(?:/|$)).*)",
       "destination": "/index.html"
     }
   ]

@@ -72,3 +72,5 @@ Javier authorized completing integration, deployment preparation, consultation v
 The production consultation page is independently hosted and preserved by Vercel project routing. Editing src/pages/FreeConsultation.tsx alone does not update that live destination. Verify the existing /free-consultation and /free-consultation/ES journey at the custom domain. Do not replace the independent page or its persistent routes as part of an article release.
 
 Keep unreleased consumer drafts in private review storage. This repository is public: withholding them from the HTML build alone does not make committed source private. Add actual content JSON and approval evidence only after exact-version public release authorization. Never publish private reviewer notes or chat contents.
+
+Preview acceptance found that the generic SPA fallback returned HTTP 200 for a nonexistent guide. The fallback now excludes the article namespace; the protected-route registry and guard were updated together, preserving all other registered routes. Verify an actual HTTP 404 in the next preview before deployment.
