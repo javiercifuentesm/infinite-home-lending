@@ -27,6 +27,7 @@ export default function FreeConsultation() {
    const data=await response.json().catch(()=>({}));
    if(!response.ok||data.ok!==true)throw new Error("Submission unsuccessful");
    setSuccess(true);
+   document.dispatchEvent(new CustomEvent("ihl:consultation-success", {detail:{language:lang}}));
   }catch{setError(c.error);}finally{setSending(false);}
  }
  return <div className="min-h-screen bg-[#F7F7F5] text-[#0B2A4A]">
