@@ -74,3 +74,5 @@ The production consultation page is independently hosted and preserved by Vercel
 Keep unreleased consumer drafts in private review storage. This repository is public: withholding them from the HTML build alone does not make committed source private. Add actual content JSON and approval evidence only after exact-version public release authorization. Never publish private reviewer notes or chat contents.
 
 Preview acceptance found that the generic SPA fallback returned HTTP 200 for a nonexistent guide. The fallback now excludes the article namespace; the protected-route registry and guard were updated together, preserving all other registered routes. Verify an actual HTTP 404 in the next preview before deployment.
+
+The sitemap now names the real /knowledge-center route instead of the obsolete /knowledge path. Static article pages reuse the existing HubSpot tracking script from the main site. GA4 property authentication alone does not establish collection: confirm the actual web-stream tag and successful-submission event separately. No GA4 measurement ID is guessed or new analytics account created.
