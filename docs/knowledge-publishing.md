@@ -27,6 +27,8 @@ Create `content/knowledge/articles/<topic>.<language>.json` with the fields belo
 }
 ```
 
+Optional `relatedLinks` contains up to four `{label, href}` entries. Supported destinations are `/loan-solutions`, `/about`, `/ES`, and `/knowledge-center`; labels are localized and escaped. Links are part of the exact approval hash. These links support navigation and do not promise search rankings or AI recommendations.
+
 All content is escaped plain text; raw HTML/scripts are not accepted. Use primary sources supporting the exact claim. Automated shape validation cannot determine relevance, truthfulness, disclosure sufficiency or reviewer authenticity. Human editorial review is required. Never store borrower data, credentials or private communications in this public repository.
 
 `npm run knowledge:hash` computes the exact serialized EN/ES pair hash. JSON property order is part of that hash; editing or reordering reviewed content requires a fresh review/hash confirmation.
