@@ -1,0 +1,76 @@
+{
+  "id": "home-financing-works-dmv",
+  "lang": "en",
+  "slug": "how-home-financing-works-dmv",
+  "title": "How Does Home Financing Work? A Guide for DMV Homebuyers",
+  "description": "Buying a home begins before choosing a property.",
+  "author": "Javier Cifuentes",
+  "authorNmls": "210090",
+  "disclosure": "General educational information only. Not a commitment to lend or a guarantee of approval. Availability, terms and eligibility are subject to lender and program requirements. Infinite Home Lending, L.L.C. | NMLS #2831765 | Equal Housing Opportunity.",
+  "sections": [
+    {
+      "heading": "Overview",
+      "paragraphs": [
+        "Buying a home begins before choosing a property. Understanding financing can help you make a decision that fits your budget and long-term plans. A mortgage is a loan secured by real estate. The amount borrowed, repayment term, interest rate and other costs shape what you pay. Infinite Home Lending is an independent mortgage brokerage serving Maryland, Virginia and Washington, DC."
+      ]
+    },
+    {
+      "heading": "Start with your budget and preapproval",
+      "paragraphs": [
+        "Consider your income, regular expenses, debts, savings and emergency reserves before touring homes. The amount you might qualify for is not necessarily the amount you should spend. A preapproval is a preliminary assessment of borrowing potential, and may involve reviewing income, assets, debt and credit. It does not guarantee final approval or funding."
+      ]
+    },
+    {
+      "heading": "Plan upfront and monthly costs",
+      "paragraphs": [
+        "Besides the down payment, consider closing expenses, moving costs and reserves. Your total monthly cost of ownership can include principal, interest, taxes, homeowners insurance, mortgage insurance, association dues and maintenance. Taxes and insurance vary by property and jurisdiction, so use property-specific estimates when comparing homes."
+      ]
+    },
+    {
+      "heading": "Compare your loan options",
+      "paragraphs": [
+        "Conventional, FHA, VA and USDA programs have different eligibility requirements. A fixed-rate mortgage maintains its interest rate; an adjustable-rate mortgage may change according to its terms. Consider potential payment changes, not just the initial payment. Other options may be available for eligible borrowers with different income documentation needs."
+      ]
+    },
+    {
+      "heading": "Look beyond the interest rate",
+      "paragraphs": [
+        "Compare Loan Estimates for similar loan types and amounts, looking at APR, fees, cash at closing and monthly costs. APR reflects interest and certain borrowing charges. A lower rate does not necessarily mean a lower total cost. Ask about points, credits and how long you expect to keep your loan."
+      ]
+    },
+    {
+      "heading": "From offer to closing",
+      "paragraphs": [
+        "The process can involve an application, appraisal, title review and underwriting. Keep documents current and discuss material financial changes with your mortgage professional. For most covered purchase mortgages, review your Closing Disclosure, which you must receive at least three business days before closing, and compare it with your Loan Estimate. Ask about discrepancies before signing."
+      ]
+    },
+    {
+      "heading": "Your next step",
+      "paragraphs": [
+        "Whether you are preparing to buy in Rockville, Germantown, Northern Virginia or Washington, DC, IHL can help you explore financing options at your own pace."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "CFPB: What is a mortgage?",
+      "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-loan-origination-fee-en-99/",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "label": "CFPB: Compare loan offers",
+      "url": "https://www.consumerfinance.gov/owning-a-home/compare/compare-loan-estimates/",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "label": "CFPB: Loan Estimate",
+      "url": "https://www.consumerfinance.gov/owning-a-home/loan-estimate/",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "label": "CFPB: Closing Disclosure",
+      "url": "https://www.consumerfinance.gov/owning-a-home/closing-disclosure/",
+      "checkedOn": "2026-12-04"
+    }
+  ]
+}
