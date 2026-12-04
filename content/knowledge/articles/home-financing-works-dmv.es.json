@@ -1,0 +1,76 @@
+{
+  "id": "home-financing-works-dmv",
+  "lang": "es",
+  "slug": "como-funciona-financiamiento-vivienda-dmv",
+  "title": "¿Cómo funciona el financiamiento de una vivienda? Guía para compradores en el área DMV",
+  "description": "Comprar una casa comienza antes de elegir la propiedad.",
+  "author": "Javier Cifuentes",
+  "authorNmls": "210090",
+  "disclosure": "Información educativa general. No constituye un compromiso de otorgar crédito ni garantía de aprobación. La disponibilidad, condiciones y elegibilidad están sujetas a los requisitos del prestamista y programa. Infinite Home Lending, L.L.C. | NMLS #2831765 | Igualdad de Oportunidades de Vivienda.",
+  "sections": [
+    {
+      "heading": "Introducción",
+      "paragraphs": [
+        "Comprar una casa comienza antes de elegir la propiedad. Comprender el financiamiento puede ayudarle a tomar una decisión que se ajuste a su presupuesto y sus planes a largo plazo. Una hipoteca es un préstamo garantizado por un inmueble. El monto, plazo, tasa de interés y otros costos determinan cuánto pagará. Infinite Home Lending es una compañía independiente de corretaje hipotecario que atiende a clientes en Maryland, Virginia y Washington, DC."
+      ]
+    },
+    {
+      "heading": "Comience con su presupuesto y la preaprobación",
+      "paragraphs": [
+        "Considere sus ingresos, gastos habituales, deudas, ahorros y reservas para emergencias antes de visitar propiedades. El monto para el cual podría calificar no es necesariamente el monto que le conviene gastar. La preaprobación es una evaluación preliminar que puede incluir una revisión de ingresos, activos, deudas y crédito. No garantiza la aprobación definitiva ni el desembolso del préstamo."
+      ]
+    },
+    {
+      "heading": "Planifique sus gastos iniciales y mensuales",
+      "paragraphs": [
+        "Además de la cuota inicial, considere los costos de cierre, la mudanza y las reservas. El costo mensual total de ser propietario puede incluir capital, intereses, impuestos, seguro de vivienda, seguro hipotecario, cuotas de asociación y mantenimiento. Los impuestos y seguros varían según la propiedad y jurisdicción; compare estimados específicos."
+      ]
+    },
+    {
+      "heading": "Compare sus alternativas hipotecarias",
+      "paragraphs": [
+        "Los programas convencionales, FHA, VA y USDA tienen requisitos diferentes. Una hipoteca de tasa fija mantiene su tasa de interés; una hipoteca de tasa ajustable puede cambiar según sus condiciones. Considere los posibles cambios del pago además del inicial. También pueden existir opciones para solicitantes elegibles con distintas necesidades de documentación de ingresos."
+      ]
+    },
+    {
+      "heading": "Analice más allá de la tasa de interés",
+      "paragraphs": [
+        "Compare los estimados de préstamo (Loan Estimates) de préstamos similares, incluyendo la tasa porcentual anual (APR), cargos, dinero necesario para el cierre y costos mensuales. La APR refleja los intereses y ciertos cargos. Una tasa menor no garantiza un costo total menor. Pregunte por puntos de descuento, créditos y cuánto tiempo espera mantener el préstamo."
+      ]
+    },
+    {
+      "heading": "De la oferta al cierre",
+      "paragraphs": [
+        "El proceso puede incluir una solicitud, tasación, revisión del título y evaluación del préstamo (underwriting). Mantenga sus documentos actualizados e informe cualquier cambio financiero importante a su asesor hipotecario. Para la mayoría de las hipotecas de compra sujetas a estos requisitos, revise la declaración de cierre (Closing Disclosure), que debe recibir al menos tres días hábiles antes del cierre, y compárela con el Loan Estimate. Aclare las diferencias antes de firmar."
+      ]
+    },
+    {
+      "heading": "Su próximo paso",
+      "paragraphs": [
+        "Si está pensando comprar en Rockville, Germantown, el norte de Virginia o Washington, DC, IHL puede ayudarle a explorar sus opciones de financiamiento a su propio ritmo."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "CFPB: What is a mortgage?",
+      "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-loan-origination-fee-en-99/",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "label": "CFPB: Compare loan offers",
+      "url": "https://www.consumerfinance.gov/owning-a-home/compare/compare-loan-estimates/",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "label": "CFPB: Loan Estimate",
+      "url": "https://www.consumerfinance.gov/owning-a-home/loan-estimate/",
+      "checkedOn": "2026-12-04"
+    },
+    {
+      "label": "CFPB: Closing Disclosure",
+      "url": "https://www.consumerfinance.gov/owning-a-home/closing-disclosure/",
+      "checkedOn": "2026-12-04"
+    }
+  ]
+}
