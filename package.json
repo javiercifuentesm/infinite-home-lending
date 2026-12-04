@@ -20,8 +20,10 @@
     "verify:horizon": "tsx src/lib/verifyHorizonMonotonicity.ts",
     "process-logo": ".venv/bin/python scripts/process-ihl-logo.py",
     "verify:links": "node scripts/verify-individual-links.mjs && node scripts/verify-alma-links.mjs",
-    "knowledge:test": "node --test tests/knowledge-publishing.test.mjs",
+    "knowledge:test": "node --test tests/knowledge-publishing.test.mjs tests/import-soro-draft.test.mjs",
     "knowledge:release": "node scripts/knowledge-publishing.mjs release",
+    "knowledge:revise": "node scripts/knowledge-publishing.mjs revise",
+    "knowledge:import": "node scripts/import-soro-draft.mjs",
     "knowledge:hash": "node scripts/knowledge-publishing.mjs hash"
   },
   "dependencies": {
