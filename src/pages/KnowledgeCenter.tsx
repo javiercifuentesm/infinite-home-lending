@@ -25,7 +25,6 @@ import {
 } from "../data/knowledgeCenterRoutes";
 import { useLanguage } from "../i18n/LanguageContext";
 import { usePageMetadata } from "../hooks/usePageMetadata";
-import articleReleases from "../../content/knowledge/releases.json";
 
 const ENTRY_IMAGE_BY_ROUTE: Record<KnowledgeRouteId, { src: string; objectClass: string }> = {
   "start-here": { src: "/knowledge/knowledge-start-here.png", objectClass: "object-[center_38%]" },
@@ -169,11 +168,6 @@ export default function KnowledgeCenter() {
 
   return (
     <PageContainer className="min-h-screen bg-[#fafbfc] pb-0">
-      {articleReleases.length > 0 && <div className="mx-auto max-w-6xl px-6 pt-6 text-right">
-        <a className="text-sm text-navy underline underline-offset-4" href={`/knowledge-center/articles/${lang === "es" ? "es" : "en"}`}>
-          {lang === "es" ? "Explora nuestras guías hipotecarias" : "Explore our mortgage guides"}
-        </a>
-      </div>}
       {/* —— Hero —— */}
       <section
         id="guided-entry"
@@ -289,6 +283,26 @@ export default function KnowledgeCenter() {
               </button>
             ))}
           </motion.div>
+
+          {/* Permanent entry to native editorial library; empty indexes remain noindex. */}
+          <a href={`/knowledge-center/articles/${lang === "es" ? "es" : "en"}`} className="group mx-auto mb-12 grid max-w-3xl overflow-hidden rounded-2xl border border-gold/35 bg-[#faf8f3] shadow-[0_10px_36px_rgba(10,25,47,0.09)] transition-all duration-300 hover:-translate-y-1 hover:border-gold/70 hover:shadow-[0_18px_42px_rgba(10,25,47,0.13)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:grid-cols-[55%_45%]">
+            <div className="relative flex flex-col justify-center px-7 py-8 sm:px-9 sm:py-9">
+              <div aria-hidden="true" className="absolute left-0 top-8 bottom-8 w-[3px] rounded-r-full bg-gold" />
+              <span className="mb-4 inline-flex w-fit items-center gap-2 rounded-full border border-gold/35 bg-gold/10 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.15em] text-[#796032]">
+                <Sparkles className="h-3.5 w-3.5" aria-hidden />
+                {lang === "es" ? "Biblioteca editorial de IHL" : "The IHL editorial library"}
+              </span>
+              <h2 className="font-heading mb-2 text-[2rem] sm:text-[2.5rem] tracking-[-0.035em] leading-[1.06] font-semibold text-navy">{lang === "es" ? "Guías hipotecarias" : "Mortgage Guides"}</h2>
+              <p className="font-sans text-[14px] sm:text-[15px] leading-relaxed text-slate-600">{lang === "es" ? "Conocimiento que le acerca a su hogar. Explore nuestras guías revisadas y avance con confianza." : "Knowledge that brings you closer to home. Explore our reviewed guides and move forward with confidence."}</p>
+              <span className="mt-5 inline-flex w-fit items-center gap-3 rounded-md bg-navy px-5 py-3 font-sans text-[10px] font-bold uppercase tracking-[0.13em] text-white transition-colors group-hover:bg-[#183651]">
+                {lang === "es" ? "Explorar las guías" : "Explore the guides"} <ArrowRight className="h-4 w-4 text-gold transition-transform duration-300 group-hover:translate-x-1" aria-hidden />
+              </span>
+            </div>
+            <div className="relative min-h-[210px] overflow-hidden sm:min-h-full">
+              <img src="/knowledge/mortgage-guides-couple.webp" alt="" className="absolute inset-0 h-full w-full object-cover object-[82%_center] transition-transform duration-500 motion-safe:group-hover:scale-[1.035]" loading="lazy" />
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/15 via-transparent to-transparent" />
+            </div>
+          </a>
 
           {/* ── Smart Tools Showcase — Option C ── */}
           {/* TO REVERT: delete this block and restore KnowledgeCenter.backup.tsx */}
