@@ -55,6 +55,11 @@ test("embed state defaults protect indexing and clean up page-level edits", () =
   assert.match(embed, /script\.remove\(\)/);
 });
 
+test("Knowledge Center hides the Mortgage Insights link by default", () => {
+  const kc = read("src/pages/KnowledgeCenter.tsx");
+  assert.match(kc, /VITE_ENABLE_SORO_INSIGHTS_LINK === "true"/);
+});
+
 test("English and Spanish strings exist for every insights key", () => {
   const keys = (src) => new Set([...src.matchAll(/"((?:insights\.|knowledge\.insightsLink)[^"]*)":/g)].map((m) => m[1]));
   const en = keys(read("src/i18n/en.ts"));
