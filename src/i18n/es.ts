@@ -2596,6 +2596,28 @@ export const es = {
   "knowledge.brand.line": "Infinite Home Lending — claridad antes del compromiso.",
   "knowledge.brand.cta": "Iniciar Pre-Aprobación",
   "knowledge.brand.simulator": "Pruebe el Simulador de Estructura",
+  "knowledge.insightsLink": "Perspectivas y artículos hipotecarios",
+  "insights.meta.title": "Perspectivas y Artículos Hipotecarios",
+  "insights.meta.description":
+    "Perspectivas y artículos hipotecarios de Infinite Home Lending para compradores y propietarios en Maryland, D.C. y Virginia. Conozca sus opciones antes de decidir.",
+  "insights.eyebrow": "Centro de Conocimiento",
+  "insights.title": "Perspectivas y Artículos Hipotecarios",
+  "insights.subtitle":
+    "Perspectivas oportunas sobre el financiamiento de vivienda, explicadas con claridad — para que conozca sus opciones antes de decidir.",
+  "insights.back": "Volver al Centro de Conocimiento",
+  "insights.languageNotice":
+    "Los artículos de esta página están disponibles por ahora solo en inglés. El resto de nuestro Centro de Conocimiento está disponible en español.",
+  "insights.notice.education":
+    "Los artículos son información educativa general — no un compromiso de préstamo. Los programas, la elegibilidad y los términos varían.",
+  "insights.notice.provider":
+    "Los artículos de esta página son entregados por un servicio de publicación de terceros (Soro). Al cargarlos, su navegador se conecta a ese servicio.",
+  "insights.fallback.title": "No se pudieron cargar los artículos",
+  "insights.fallback.body":
+    "Esto puede ocurrir cuando una extensión del navegador o la red bloquea contenido de terceros. Aún puede explorar nuestro Centro de Conocimiento guiado.",
+  "insights.fallback.cta": "Explorar el Centro de Conocimiento",
+  "insights.cta.title": "¿Tiene una pregunta sobre su propia situación?",
+  "insights.cta.body": "Los artículos llegan hasta cierto punto. Conversemos sobre sus metas y sus opciones.",
+  "insights.cta.button": "Iniciar una conversación",
 
   // Mortgage Wealth Tracker
   "wt.title": "El Rastreador de Riqueza Hipotecaria",

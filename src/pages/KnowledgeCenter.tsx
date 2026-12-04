@@ -174,6 +174,11 @@ export default function KnowledgeCenter() {
           {lang === "es" ? "Explora nuestras guías hipotecarias" : "Explore our mortgage guides"}
         </a>
       </div>}
+      <div className="mx-auto max-w-6xl px-6 pt-6 text-right">
+        <Link className="text-sm text-navy underline underline-offset-4" to="/mortgage-insights">
+          {t("knowledge.insightsLink")}
+        </Link>
+      </div>
       {/* —— Hero —— */}
       <section
         id="guided-entry"
