@@ -93,9 +93,14 @@ Javier supplied and screenshot-confirmed web stream G-K85SCXC7Y6 on November 30.
 ### Audited article revisions & exact-version reapproval
 Editing a released article without reapproval still fails `npm run build` closed. To publish an approved correction or update:
 1. Update the EN and ES JSON files in `content/knowledge/articles/` and compute the new pair hash with `npm run knowledge:hash`.
-2. In `content/knowledge/approvals/<id>.json`, keep original `approvedAt` and `publishAt` intact, update `contentSha256` to the new hash, and append an entry to `revisions[]` containing `{ contentSha256, reviewedBy, approvalEvidence, reason, revisedAt }`.
-3. Run `npm run knowledge:revise -- <id>`. This preserves the original `releasedAt` timestamp in `content/knowledge/releases.json`, archives the prior hash in `previousReleases[]`, and records `lastRevisedAt`.
-4. Run `npm run knowledge:test && npm run build`. The rebuilt HTML displays the updated review date, updates `article:modified_time` and JSON-LD `dateModified`, and refreshes `<lastmod>` in `dist/sitemap.xml`.
+2. In `content/knowledge/approvals/<id>.json`, preserve the original `approvedAt`, `publishAt`, and `initialContentSha256` (the originally approved hash), update `contentSha256` to the new hash, and append a strictly monotonic entry to `revisions[]` containing `{ contentSha256, reviewedBy, approvalEvidence, reason, revisedAt }` where `revisedAt >= releasedAt`.
+3. Run `npm run knowledge:revise -- <id>`. This validates the full approval-to-release hash chain, preserves the original `releasedAt` timestamp in `content/knowledge/releases.json`, archives the prior hash in `previousReleases[]`, and records `lastRevisedAt`.
+4. Run `npm run knowledge:test && npm run build`. The rebuilt HTML displays the updated review date, guarantees `dateModified >= datePublished` across JSON-LD and `article:modified_time`, and refreshes `<lastmod>` in `dist/sitemap.xml`.
+
+### Local featured images & consultation links
+- Default social preview image (`/knowledge/knowledge-entry.jpg`, 1400×933 JPEG) and publisher logo (`/images/ihl-logo.png`, 1024×693 transparent RGBA PNG) are locally hosted in `public/` with zero third-party dependencies.
+- Approved articles may optionally include `featuredImage: { src, alt }` pointing to a locally hosted image under `public/` (e.g., `/knowledge/...` or `/images/...`, `.jpg/.jpeg/.png/.webp`); external URLs and path traversal are rejected.
+- Consultation CTAs route exclusively to IHL's protected first-party `/free-consultation` and `/free-consultation/ES` pages with UTM campaign attribution.
 
 ### Local Soro Markdown/HTML import CLI
 Use Soro's official **Copy as Markdown**, **Copy as HTML**, or **Export all (Markdown)** exports with:
@@ -104,7 +109,7 @@ Use Soro's official **Copy as Markdown**, **Copy as HTML**, or **Export all (Mar
 npm run knowledge:import -- --input /path/to/soro-export.md
 ```
 
-- Outputs an EN/ES scaffold to `.local/knowledge-drafts/` (gitignored) by default and refuses to write directly into public `content/knowledge/` so unapproved drafts never enter the public repository.
+- Outputs an EN/ES scaffold to `.local/knowledge-drafts/` (gitignored) by default and unconditionally rejects writing to any tracked repository path (no override flag exists; symlink escapes are also blocked) so unapproved drafts never enter the public repository.
 - Strips executable markup (`<script>`, `<style>`, inline handlers, raw HTML tags), extracts candidate HTTPS sources (excluding `trysoro.com`), and rejects duplicate `id`, `slug`, or normalized `title` collisions against existing repository articles.
 - Generated drafts intentionally leave `author`, `authorNmls`, `disclosure`, `checkedOn`, and the paired translation blank so `validatePair()` fails closed until human NMLS review and exact-hash approval are completed.
 

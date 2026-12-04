@@ -6,7 +6,8 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BASE = 'https://www.infinitehomelending.com';
 const DEFAULT_OG_IMAGE = '/knowledge/knowledge-entry.jpg';
-const PUBLISHER_LOGO = '/IHL_-_Logo.png';
+const PUBLISHER_LOGO = '/images/ihl-logo.png';
+const LOCAL_IMAGE_RE = /^\/[a-zA-Z0-9/_.-]+\.(?:jpg|jpeg|png|webp)$/i;
 const RELATED_PATHS = new Set(['/loan-solutions', '/about', '/ES', '/knowledge-center']);
 const SHA256_RE = /^[a-f0-9]{64}$/;
 
@@ -37,10 +38,17 @@ export const digest = (pair) =>
 
 export const articlePath = (a) => `/knowledge-center/articles/${a.lang}/${a.slug}`;
 
-export const latestModifiedAt = (approval) =>
-  Array.isArray(approval?.revisions) && approval.revisions.length > 0
-    ? approval.revisions.at(-1).revisedAt
-    : approval.approvedAt;
+export const latestModifiedAt = (approval, release = null) => {
+  const publishedAt = release?.releasedAt || approval.publishAt;
+  if (Array.isArray(approval?.revisions) && approval.revisions.length > 0) {
+    const revisedAt = approval.revisions.at(-1).revisedAt;
+    if (Date.parse(revisedAt) < Date.parse(publishedAt)) {
+      throw Error('dateModified cannot precede datePublished');
+    }
+    return revisedAt;
+  }
+  return publishedAt;
+};
 
 export function validatePair(pair, approval) {
   if (
@@ -70,9 +78,20 @@ export function validatePair(pair, approval) {
       }
     }
     if (a.ogImage !== undefined) {
-      if (typeof a.ogImage !== 'string' || !/^\/[a-zA-Z0-9/_.-]+$/.test(a.ogImage) || a.ogImage.includes('..')) {
+      if (typeof a.ogImage !== 'string' || !LOCAL_IMAGE_RE.test(a.ogImage) || a.ogImage.includes('..')) {
         throw Error('Unsupported ogImage path');
       }
+    }
+    if (a.featuredImage !== undefined) {
+      if (
+        !a.featuredImage ||
+        typeof a.featuredImage.src !== 'string' ||
+        !LOCAL_IMAGE_RE.test(a.featuredImage.src) ||
+        a.featuredImage.src.includes('..')
+      ) {
+        throw Error('Unsupported featuredImage path');
+      }
+      need(a.featuredImage.alt, 'featuredImage alt');
     }
     for (const s of a.sources) {
       need(s.label, 'source label');
@@ -97,18 +116,29 @@ export function validatePair(pair, approval) {
     if (!Array.isArray(approval.revisions) || !approval.revisions.length) {
       throw Error('Invalid revisions history');
     }
+    if (typeof approval.initialContentSha256 !== 'string' || !SHA256_RE.test(approval.initialContentSha256)) {
+      throw Error('Missing or invalid initialContentSha256 for audited revision history');
+    }
     let prevTs = Date.parse(approval.publishAt);
-    for (const rev of approval.revisions) {
+    let prevHash = approval.initialContentSha256;
+    for (let i = 0; i < approval.revisions.length; i++) {
+      const rev = approval.revisions[i];
       if (!rev || typeof rev.contentSha256 !== 'string' || !SHA256_RE.test(rev.contentSha256)) {
         throw Error('Invalid revision content hash');
+      }
+      if (rev.contentSha256 === prevHash) {
+        throw Error('Revision content hash must differ from prior version');
       }
       need(rev.reviewedBy, 'revision reviewer');
       need(rev.approvalEvidence, 'revision approval evidence');
       need(rev.reason, 'revision reason');
       if (!iso(rev.revisedAt)) throw Error('Invalid revision timestamp');
       const ts = Date.parse(rev.revisedAt);
-      if (ts < prevTs) throw Error('Revision timestamp must not precede publication or prior revision');
+      if (i === 0 ? ts < prevTs : ts <= prevTs) {
+        throw Error('Revision timestamps must be chronologically increasing and not precede publication');
+      }
       prevTs = ts;
+      prevHash = rev.contentSha256;
     }
     if (approval.revisions.at(-1).contentSha256 !== approval.contentSha256) {
       throw Error('Latest revision hash must match current approved contentSha256');
@@ -148,23 +178,39 @@ function validateReleaseReceipt(r, item) {
   ) {
     throw Error('Invalid release receipt');
   }
-  if (r.lastRevisedAt !== undefined) {
-    if (
-      !iso(r.lastRevisedAt) ||
-      Date.parse(r.lastRevisedAt) < Date.parse(r.releasedAt) ||
-      !Array.isArray(item.approval.revisions) ||
-      !item.approval.revisions.length
-    ) {
-      throw Error('Invalid revision release receipt');
+  const hasRevisions = Array.isArray(item.approval.revisions) && item.approval.revisions.length > 0;
+  if (hasRevisions) {
+    const releasedTs = Date.parse(r.releasedAt);
+    const firstRevTs = Date.parse(item.approval.revisions[0].revisedAt);
+    const latestRevTs = Date.parse(item.approval.revisions.at(-1).revisedAt);
+    if (firstRevTs < releasedTs) {
+      throw Error('Revision timestamp cannot predate actual release');
     }
-  }
-  if (r.previousReleases !== undefined) {
-    if (!Array.isArray(r.previousReleases)) throw Error('Invalid previousReleases ledger');
-    for (const prev of r.previousReleases) {
-      if (!prev || !SHA256_RE.test(prev.contentSha256) || !iso(prev.recordedAt)) {
+    if (!iso(r.lastRevisedAt) || Date.parse(r.lastRevisedAt) < releasedTs || Date.parse(r.lastRevisedAt) < latestRevTs) {
+      throw Error('Invalid revision release receipt timestamp');
+    }
+    const expectedPriorHashes = [
+      item.approval.initialContentSha256,
+      ...item.approval.revisions.slice(0, -1).map((rev) => rev.contentSha256),
+    ];
+    if (!Array.isArray(r.previousReleases) || r.previousReleases.length !== expectedPriorHashes.length) {
+      throw Error('Release history does not match approval revision history');
+    }
+    let prevRecordedTs = releasedTs;
+    const lastRevisedTs = Date.parse(r.lastRevisedAt);
+    for (let i = 0; i < r.previousReleases.length; i++) {
+      const prev = r.previousReleases[i];
+      if (!prev || prev.contentSha256 !== expectedPriorHashes[i] || !iso(prev.recordedAt)) {
         throw Error('Invalid previousReleases entry');
       }
+      const recTs = Date.parse(prev.recordedAt);
+      if (recTs < prevRecordedTs || recTs > lastRevisedTs) {
+        throw Error('previousReleases timestamps are out of chronological order');
+      }
+      prevRecordedTs = recTs;
     }
+  } else if (r.lastRevisedAt !== undefined || r.previousReleases !== undefined) {
+    throw Error('Release receipt contains revision history without matching approval revisions');
   }
 }
 
@@ -227,9 +273,21 @@ export function reviseRelease(id, root = ROOT, now = new Date()) {
   if (receipt.contentSha256 === item.approval.contentSha256) {
     throw Error('No new approved revision to record');
   }
+  const releasedTs = Date.parse(receipt.releasedAt);
+  const firstRevTs = Date.parse(item.approval.revisions[0].revisedAt);
   const latestRev = item.approval.revisions.at(-1);
+  if (firstRevTs < releasedTs) {
+    throw Error('Revision timestamp cannot predate actual release');
+  }
   if (Date.parse(latestRev.revisedAt) > now.getTime()) {
     throw Error('Latest revision timestamp is in the future');
+  }
+  const expectedCurrentHash =
+    item.approval.revisions.length === 1
+      ? item.approval.initialContentSha256
+      : item.approval.revisions.at(-2).contentSha256;
+  if (receipt.contentSha256 !== expectedCurrentHash) {
+    throw Error('Release ledger hash does not match prior approval history');
   }
   const previousReleases = Array.isArray(receipt.previousReleases) ? [...receipt.previousReleases] : [];
   previousReleases.push({
@@ -239,6 +297,7 @@ export function reviseRelease(id, root = ROOT, now = new Date()) {
   receipt.previousReleases = previousReleases;
   receipt.contentSha256 = item.approval.contentSha256;
   receipt.lastRevisedAt = now.toISOString();
+  validateReleaseReceipt(receipt, item);
   writeFileSync(path.join(root, 'content/knowledge/releases.json'), JSON.stringify(releases, null, 2) + '\n');
   return receipt;
 }
@@ -307,6 +366,7 @@ const STATIC_STYLES = [
   'p{margin:0 0 1.05em;color:#1e293b}',
   'a{color:#0a192f;text-underline-offset:4px}',
   '.byline{font-size:.875rem;color:#475569;padding:12px 0 18px;margin-bottom:24px;border-bottom:2px solid rgba(197,160,89,.45)}',
+  '.featured-media{margin:0 0 28px}.featured-media img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid rgba(10,25,47,.08)}',
   '.article-card{background:#fff;border:1px solid rgba(10,25,47,.08);border-radius:14px;padding:24px 26px;margin-bottom:20px;box-shadow:0 4px 18px rgba(10,25,47,.04)}',
   '.article-card h2{border-top:none;padding-top:0;margin-top:0}',
   '.disclosure{background:#f3efe6;border-left:3px solid #c5a059;padding:14px 18px;border-radius:0 8px 8px 0;font-size:.875rem;color:#334155;margin:28px 0}',
@@ -341,9 +401,9 @@ export function renderArticle(a, other, approval, release = null) {
   const es = a.lang === 'es';
   const url = articlePath(a);
   const alt = articlePath(other);
-  const ogImage = a.ogImage || DEFAULT_OG_IMAGE;
+  const ogImage = a.featuredImage?.src || a.ogImage || DEFAULT_OG_IMAGE;
   const publishedAt = release?.releasedAt || approval.publishAt;
-  const modifiedAt = latestModifiedAt(approval);
+  const modifiedAt = latestModifiedAt(approval, release);
   const hasRevision = Array.isArray(approval.revisions) && approval.revisions.length > 0;
   const latestReviewer = hasRevision ? approval.revisions.at(-1).reviewedBy : approval.reviewedBy;
 
@@ -412,7 +472,11 @@ export function renderArticle(a, other, approval, release = null) {
     )
     .join('')}</ol></nav><a class="lang-pill" href="${alt}" lang="${other.lang}">${es ? 'English' : 'Español'}</a></div>`;
 
-  const body = `${crumbNav}<article><p class="eyebrow">${es ? 'Centro de Conocimiento' : 'Knowledge Center'}</p><h1>${esc(a.title)}</h1><p class="byline">${esc(a.author)} · NMLS #${esc(a.authorNmls)}<br>${reviewedLine}</p>${a.sections
+  const featuredMedia = a.featuredImage
+    ? `<figure class="featured-media"><img src="${esc(a.featuredImage.src)}" alt="${esc(a.featuredImage.alt)}" loading="eager"></figure>`
+    : '';
+
+  const body = `${crumbNav}<article><p class="eyebrow">${es ? 'Centro de Conocimiento' : 'Knowledge Center'}</p><h1>${esc(a.title)}</h1><p class="byline">${esc(a.author)} · NMLS #${esc(a.authorNmls)}<br>${reviewedLine}</p>${featuredMedia}${a.sections
     .map(
       (s) =>
         `<section><h2>${esc(s.heading)}</h2>${s.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}</section>`
@@ -446,7 +510,7 @@ export function buildGuides(root = ROOT) {
         path.join(dir, 'index.html'),
         renderArticle(a, item.pair.find((b) => b.lang !== a.lang), item.approval, receipt)
       );
-      urls.push({ url: BASE + articlePath(a), date: latestModifiedAt(item.approval).slice(0, 10) });
+      urls.push({ url: BASE + articlePath(a), date: latestModifiedAt(item.approval, receipt).slice(0, 10) });
     }
   }
 

@@ -4,6 +4,7 @@ import {mkdtempSync,mkdirSync,writeFileSync,readFileSync,rmSync,existsSync} from
 import {tmpdir} from 'node:os';
 import path from 'node:path';
 import {digest,validatePair,renderArticle,releaseDue,reviseRelease,buildGuides} from '../scripts/knowledge-publishing.mjs';
+import {importSoroDraft} from '../scripts/import-soro-draft.mjs';
 const pair=(id='credit-guide')=>['en','es'].map(lang=>({id,lang,slug:`${id}-${lang}`,title:`Credit <${lang}>`,description:'Useful guidance',author:'Test author',authorNmls:'123',disclosure:'Education only.',sections:[{heading:'Question',paragraphs:['A clear answer.']}],sources:[{label:'Primary source',url:'https://www.consumerfinance.gov/',checkedOn:'2026-11-16'}]}));
 const approval=p=>({id:p[0].id,contentSha256:digest(p),reviewedBy:'Test reviewer',approvalEvidence:'Test fixture only',approvedAt:'2026-11-16T12:00:00Z',publishAt:'2026-11-20T13:00:00Z'});
 function fixture(fn){const dir=mkdtempSync(path.join(tmpdir(),'ihl-queue-'));mkdirSync(path.join(dir,'content/knowledge/articles'),{recursive:true});mkdirSync(path.join(dir,'content/knowledge/approvals'));mkdirSync(path.join(dir,'dist'));const p=pair();p.forEach(a=>writeFileSync(path.join(dir,`content/knowledge/articles/${a.lang}.json`),JSON.stringify(a)));writeFileSync(path.join(dir,'content/knowledge/releases.json'),'[]\n');writeFileSync(path.join(dir,'dist/sitemap.xml'),'<urlset><url><loc>https://www.infinitehomelending.com/</loc></url></urlset>');try{fn(dir,p);}finally{rmSync(dir,{recursive:true,force:true});}}
@@ -34,9 +35,12 @@ test('article HTML emits BreadcrumbList, enriched Article JSON-LD, Open Graph, T
   assert.ok(articleLd,'Article JSON-LD present');
   assert.equal(articleLd.publisher.url,'https://www.infinitehomelending.com');
   assert.equal(articleLd.publisher.logo['@type'],'ImageObject');
+  assert.equal(articleLd.publisher.logo.url,'https://www.infinitehomelending.com/images/ihl-logo.png');
   assert.equal(articleLd.author.identifier.propertyID,'NMLS');
   assert.equal(articleLd.author.identifier.value,'123');
   assert.equal(articleLd.datePublished,'2026-11-20T14:00:00Z');
+  assert.equal(articleLd.dateModified,'2026-11-20T14:00:00Z');
+  assert.ok(Date.parse(articleLd.dateModified)>=Date.parse(articleLd.datePublished),'dateModified never precedes datePublished');
   assert.equal(articleLd.mainEntityOfPage['@id'],'https://www.infinitehomelending.com/knowledge-center/articles/en/credit-guide-en');
   assert.ok(crumbLd,'BreadcrumbList JSON-LD present');
   assert.equal(crumbLd.itemListElement.length,4);
@@ -90,6 +94,7 @@ test('audited article revision requires exact-version reapproval, preserves orig
   const newHash=digest(p);
   const updatedApproval={
     ...approval(p),
+    initialContentSha256:originalHash,
     contentSha256:newHash,
     revisions:[{
       contentSha256:newHash,
@@ -102,7 +107,16 @@ test('audited article revision requires exact-version reapproval, preserves orig
   writeFileSync(path.join(dir,'content/knowledge/approvals/credit-guide.json'),JSON.stringify(updatedApproval));
   assert.throws(()=>buildGuides(dir),/Invalid release receipt/);
 
-  // Recording the audited revision updates releases.json while preserving original releasedAt
+  // Revision predating actual release timestamp must be rejected
+  const backdatedApproval={
+    ...updatedApproval,
+    revisions:[{...updatedApproval.revisions[0],revisedAt:'2026-11-20T12:59:59Z'}],
+  };
+  writeFileSync(path.join(dir,'content/knowledge/approvals/credit-guide.json'),JSON.stringify(backdatedApproval));
+  assert.throws(()=>reviseRelease('credit-guide',dir,new Date('2026-11-25T16:00:00Z')),/cannot predate|must be chronologically/);
+
+  // Restore valid post-release revision and record audited revision
+  writeFileSync(path.join(dir,'content/knowledge/approvals/credit-guide.json'),JSON.stringify(updatedApproval));
   const receipt=reviseRelease('credit-guide',dir,new Date('2026-11-25T16:00:00Z'));
   assert.equal(receipt.releasedAt,originalReleasedAt);
   assert.equal(receipt.contentSha256,newHash);
@@ -110,12 +124,14 @@ test('audited article revision requires exact-version reapproval, preserves orig
   assert.equal(receipt.previousReleases.length,1);
   assert.equal(receipt.previousReleases[0].contentSha256,originalHash);
 
-  // Build succeeds and emits updated dateModified, visible Updated date, and updated sitemap lastmod
+  // Build succeeds and emits updated dateModified >= datePublished, visible Updated date, and updated sitemap lastmod
   assert.equal(buildGuides(dir),1);
   const html=readFileSync(path.join(dir,'dist/knowledge-center/articles/en/credit-guide-en/index.html'),'utf8');
   assert.match(html,/Updated guidance with clarified terms\./);
   assert.match(html,/Updated 2026-11-25/);
   assert.match(html,/article:modified_time" content="2026-11-25T15:00:00Z"/);
+  const ld=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1])).find(x=>x['@type']==='Article');
+  assert.ok(Date.parse(ld.dateModified)>=Date.parse(ld.datePublished));
   const xml=readFileSync(path.join(dir,'dist/sitemap.xml'),'utf8');
   assert.match(xml,/<lastmod>2026-11-25<\/lastmod>/);
 
@@ -123,9 +139,113 @@ test('audited article revision requires exact-version reapproval, preserves orig
   assert.throws(()=>reviseRelease('credit-guide',dir,new Date('2026-11-25T17:00:00Z')),/No new approved revision/);
 }));
 
-test('revision validation rejects mismatched hash or backdated revision timestamp',()=>{
+test('revision validation rejects missing initialContentSha256, mismatched hash, non-monotonic timestamps, or pre-release revision',()=>{
   const p=pair();
   const base=approval(p);
-  assert.throws(()=>validatePair(p,{...base,revisions:[{contentSha256:'0'.repeat(64),reviewedBy:'Rev',approvalEvidence:'Ref',reason:'Fix',revisedAt:'2026-11-25T12:00:00Z'}]}),/Latest revision hash/);
-  assert.throws(()=>validatePair(p,{...base,revisions:[{contentSha256:base.contentSha256,reviewedBy:'Rev',approvalEvidence:'Ref',reason:'Fix',revisedAt:'2026-11-19T12:00:00Z'}]}),/must not precede publication/);
+  const otherHash='1'.repeat(64);
+  assert.throws(()=>validatePair(p,{...base,revisions:[{contentSha256:base.contentSha256,reviewedBy:'Rev',approvalEvidence:'Ref',reason:'Fix',revisedAt:'2026-11-25T12:00:00Z'}]}),/initialContentSha256/);
+  assert.throws(()=>validatePair(p,{...base,initialContentSha256:otherHash,revisions:[{contentSha256:'0'.repeat(64),reviewedBy:'Rev',approvalEvidence:'Ref',reason:'Fix',revisedAt:'2026-11-25T12:00:00Z'}]}),/Latest revision hash/);
+  assert.throws(()=>validatePair(p,{...base,initialContentSha256:otherHash,revisions:[{contentSha256:base.contentSha256,reviewedBy:'Rev',approvalEvidence:'Ref',reason:'Fix',revisedAt:'2026-11-19T12:00:00Z'}]}),/chronologically increasing/);
+  assert.throws(()=>validatePair(p,{...base,initialContentSha256:otherHash,revisions:[{contentSha256:'2'.repeat(64),reviewedBy:'Rev',approvalEvidence:'Ref',reason:'Fix1',revisedAt:'2026-11-25T12:00:00Z'},{contentSha256:base.contentSha256,reviewedBy:'Rev',approvalEvidence:'Ref',reason:'Fix2',revisedAt:'2026-11-25T12:00:00Z'}]}),/chronologically increasing/);
+});
+
+test('default Open Graph image, publisher logo, and Equal Housing assets exist with valid image bytes',()=>{
+  const root=new URL('../',import.meta.url);
+  const ogBytes=readFileSync(new URL('public/knowledge/knowledge-entry.jpg',root));
+  assert.equal(ogBytes[0],0xff);assert.equal(ogBytes[1],0xd8);
+  for(const rel of ['public/images/ihl-logo.png','public/equal-housing.png']){
+    const png=readFileSync(new URL(rel,root));
+    assert.equal(png.subarray(0,8).equals(Buffer.from([137,80,78,71,13,10,26,10])),true,`${rel} must be a valid PNG`);
+  }
+});
+
+test('end-to-end synthetic bilingual article lifecycle: import, review, approval, release, render, revision, and removal',()=>{
+  const dir=mkdtempSync(path.join(tmpdir(),'ihl-e2e-lifecycle-'));
+  const privateStaging=mkdtempSync(path.join(tmpdir(),'ihl-e2e-private-'));
+  try{
+    mkdirSync(path.join(dir,'content/knowledge/articles'),{recursive:true});
+    mkdirSync(path.join(dir,'content/knowledge/approvals'),{recursive:true});
+    mkdirSync(path.join(dir,'dist'),{recursive:true});
+    writeFileSync(path.join(dir,'content/knowledge/releases.json'),'[]\n');
+    const baseSitemap='<urlset><url><loc>https://www.infinitehomelending.com/</loc></url></urlset>';
+    writeFileSync(path.join(dir,'dist/sitemap.xml'),baseSitemap);
+
+    // 1. Import synthetic Soro Markdown export into private staging outside repo
+    const mdPath=path.join(privateStaging,'synthetic-soro-export.md');
+    writeFileSync(mdPath,'---\ntitle: Understanding Debt-to-Income Ratios\ndescription: Learn how lenders review monthly obligations alongside gross income.\nslug: understanding-dti-ratios\n---\n\n# Understanding Debt-to-Income Ratios\n\n## What DTI Measures\n\nYour debt-to-income ratio compares monthly debt payments to gross monthly income. See [CFPB DTI Guide](https://www.consumerfinance.gov/ask-cfpb/what-is-a-debt-to-income-ratio-en-1791/).\n');
+    const [imported]=importSoroDraft({inputPath:mdPath,outDir:privateStaging,root:dir});
+    assert.equal(imported.id,'understanding-dti-ratios');
+
+    // 2. Verify unreviewed scaffolds fail closed
+    const en=JSON.parse(readFileSync(path.join(privateStaging,'understanding-dti-ratios.en.json'),'utf8'));
+    const es=JSON.parse(readFileSync(path.join(privateStaging,'understanding-dti-ratios.es.json'),'utf8'));
+    assert.throws(()=>validatePair([en,es],null),/Missing/);
+
+    // 3. Complete human EN/ES review, local featuredImage, NMLS attribution, and primary source verification
+    en.author='Synthetic Reviewer';en.authorNmls='2831765';en.disclosure='Educational guidance only. Not a commitment to lend.';
+    en.featuredImage={src:'/knowledge/knowledge-numbers.png',alt:'Mortgage planning overview'};
+    en.sources=[{label:'CFPB DTI Guide',url:'https://www.consumerfinance.gov/ask-cfpb/what-is-a-debt-to-income-ratio-en-1791/',checkedOn:'2026-12-04'}];
+    es.slug='entender-relacion-deuda-ingresos';es.title='Cómo entender la relación deuda-ingresos';
+    es.description='Conozca cómo los prestamistas evalúan sus pagos mensuales frente a sus ingresos brutos.';
+    es.author='Synthetic Reviewer';es.authorNmls='2831765';es.disclosure='Información educativa únicamente. No es un compromiso de préstamo.';
+    es.featuredImage={src:'/knowledge/knowledge-numbers.png',alt:'Resumen de planificación hipotecaria'};
+    es.sections=[{heading:'Qué mide el DTI',paragraphs:['La relación deuda-ingresos compara sus pagos mensuales de deuda con sus ingresos brutos mensuales.']}];
+    es.sources=[{label:'Guía DTI de CFPB',url:'https://www.consumerfinance.gov/ask-cfpb/what-is-a-debt-to-income-ratio-en-1791/',checkedOn:'2026-12-04'}];
+
+    writeFileSync(path.join(dir,'content/knowledge/articles/understanding-dti-ratios.en.json'),JSON.stringify(en,null,2));
+    writeFileSync(path.join(dir,'content/knowledge/articles/understanding-dti-ratios.es.json'),JSON.stringify(es,null,2));
+
+    // 4. Exact-hash approval & release
+    const initialHash=digest([en,es]);
+    const appr={id:'understanding-dti-ratios',contentSha256:initialHash,reviewedBy:'Javier Cifuentes',approvalEvidence:'Synthetic QA #1',approvedAt:'2026-12-04T15:00:00Z',publishAt:'2026-12-04T16:00:00Z'};
+    writeFileSync(path.join(dir,'content/knowledge/approvals/understanding-dti-ratios.json'),JSON.stringify(appr,null,2));
+    assert.equal(validatePair([en,es],appr),true);
+    const rels=releaseDue(dir,new Date('2026-12-04T16:30:00Z'));
+    assert.equal(rels.length,1);
+
+    // 5. Build & verify static HTML, canonical, hreflang, sitemap, JSON-LD, OG/Twitter, local featuredImage, consultation CTA
+    assert.equal(buildGuides(dir),1);
+    const enHtml=readFileSync(path.join(dir,'dist/knowledge-center/articles/en/understanding-dti-ratios/index.html'),'utf8');
+    const esHtml=readFileSync(path.join(dir,'dist/knowledge-center/articles/es/entender-relacion-deuda-ingresos/index.html'),'utf8');
+    assert.match(enHtml,/rel="canonical" href="https:\/\/www\.infinitehomelending\.com\/knowledge-center\/articles\/en\/understanding-dti-ratios"/);
+    assert.match(enHtml,/hreflang="es" href="https:\/\/www\.infinitehomelending\.com\/knowledge-center\/articles\/es\/entender-relacion-deuda-ingresos"/);
+    assert.match(enHtml,/property="og:image" content="https:\/\/www\.infinitehomelending\.com\/knowledge\/knowledge-numbers\.png"/);
+    assert.match(enHtml,/<figure class="featured-media"><img src="\/knowledge\/knowledge-numbers\.png"/);
+    assert.match(esHtml,/\/free-consultation\/ES\?utm_source=knowledge-center&amp;utm_medium=owned-content&amp;utm_campaign=understanding-dti-ratios/);
+    const sitemap1=readFileSync(path.join(dir,'dist/sitemap.xml'),'utf8');
+    assert.match(sitemap1,/articles\/en\/understanding-dti-ratios/);
+    assert.match(sitemap1,/articles\/es\/entender-relacion-deuda-ingresos/);
+
+    // 6. Audited revision
+    en.sections[0].paragraphs.push('Lenders review both front-end housing ratio and total back-end DTI.');
+    es.sections[0].paragraphs.push('Los prestamistas revisan tanto la relación de vivienda como el DTI total.');
+    writeFileSync(path.join(dir,'content/knowledge/articles/understanding-dti-ratios.en.json'),JSON.stringify(en,null,2));
+    writeFileSync(path.join(dir,'content/knowledge/articles/understanding-dti-ratios.es.json'),JSON.stringify(es,null,2));
+    const revHash=digest([en,es]);
+    writeFileSync(path.join(dir,'content/knowledge/approvals/understanding-dti-ratios.json'),JSON.stringify({
+      ...appr,
+      initialContentSha256:initialHash,
+      contentSha256:revHash,
+      revisions:[{contentSha256:revHash,reviewedBy:'Javier Cifuentes',approvalEvidence:'Synthetic QA Rev #2',reason:'Add front-end vs back-end DTI clarity',revisedAt:'2026-12-05T14:00:00Z'}],
+    },null,2));
+    reviseRelease('understanding-dti-ratios',dir,new Date('2026-12-05T14:05:00Z'));
+    writeFileSync(path.join(dir,'dist/sitemap.xml'),baseSitemap);
+    assert.equal(buildGuides(dir),1);
+    const enRevised=readFileSync(path.join(dir,'dist/knowledge-center/articles/en/understanding-dti-ratios/index.html'),'utf8');
+    assert.match(enRevised,/front-end housing ratio/);
+    assert.match(enRevised,/Updated 2026-12-05/);
+    assert.match(readFileSync(path.join(dir,'dist/sitemap.xml'),'utf8'),/<lastmod>2026-12-05<\/lastmod>/);
+
+    // 7. Urgent removal: remove receipt, rebuild, verify files removed & indexes revert to noindex
+    writeFileSync(path.join(dir,'content/knowledge/releases.json'),'[]\n');
+    writeFileSync(path.join(dir,'dist/sitemap.xml'),baseSitemap);
+    assert.equal(buildGuides(dir),0);
+    assert.equal(existsSync(path.join(dir,'dist/knowledge-center/articles/en/understanding-dti-ratios/index.html')),false);
+    assert.equal(existsSync(path.join(dir,'dist/knowledge-center/articles/es/entender-relacion-deuda-ingresos/index.html')),false);
+    assert.doesNotMatch(readFileSync(path.join(dir,'dist/sitemap.xml'),'utf8'),/understanding-dti-ratios/);
+    assert.match(readFileSync(path.join(dir,'dist/knowledge-center/articles/en/index.html'),'utf8'),/noindex,follow/);
+  }finally{
+    rmSync(dir,{recursive:true,force:true});
+    rmSync(privateStaging,{recursive:true,force:true});
+  }
 });

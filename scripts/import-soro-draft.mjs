@@ -1,4 +1,4 @@
-import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, realpathSync, statSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -260,6 +260,34 @@ function loadExistingInventory(root) {
   return { ids, slugs, titles };
 }
 
+function resolveRealish(targetPath) {
+  const abs = path.resolve(targetPath);
+  const tail = [];
+  let cur = abs;
+  while (!existsSync(cur)) {
+    const parent = path.dirname(cur);
+    if (parent === cur) break;
+    tail.unshift(path.basename(cur));
+    cur = parent;
+  }
+  const base = existsSync(cur) ? realpathSync(cur) : cur;
+  return tail.length ? path.join(base, ...tail) : base;
+}
+
+export function assertPrivateStagingPath(outDir, root = ROOT) {
+  const realRoot = resolveRealish(root);
+  const realOut = resolveRealish(outDir);
+  const rel = path.relative(realRoot, realOut);
+  const outsideRepo = rel.startsWith('..') || path.isAbsolute(rel);
+  const insidePrivateLocal = rel === '.local' || rel.startsWith(`.local${path.sep}`);
+  if (!outsideRepo && !insidePrivateLocal) {
+    throw Error(
+      'Refusing to write unapproved drafts into tracked repository paths. Output must be inside gitignored .local/ or outside the repository.'
+    );
+  }
+  return realOut;
+}
+
 export function importSoroDraft({
   inputPath,
   outDir = DEFAULT_OUT,
@@ -267,20 +295,10 @@ export function importSoroDraft({
   lang = 'en',
   id: forcedId = '',
   slug: forcedSlug = '',
-  allowRepoPath = false,
   overwrite = false,
 }) {
   if (!['en', 'es'].includes(lang)) throw Error('Language must be "en" or "es"');
-  const resolvedOut = path.resolve(outDir);
-  const publicContentDir = path.resolve(root, 'content', 'knowledge');
-  const relToPublicContent = path.relative(publicContentDir, resolvedOut);
-  const isInsidePublicContent =
-    relToPublicContent === '' || (!relToPublicContent.startsWith('..') && !path.isAbsolute(relToPublicContent));
-  if (isInsidePublicContent && !allowRepoPath) {
-    throw Error(
-      'Refusing to write unapproved drafts into public content/knowledge/. Output to a private directory (default: .local/knowledge-drafts) until IHL editorial approval is complete.'
-    );
-  }
+  const resolvedOut = assertPrivateStagingPath(outDir, root);
 
   const resolvedInput = path.resolve(inputPath);
   if (!existsSync(resolvedInput)) throw Error(`Input not found: ${resolvedInput}`);
@@ -382,7 +400,7 @@ export function importSoroDraft({
 }
 
 function parseCliArgs(argv) {
-  const opts = { inputPath: '', outDir: DEFAULT_OUT, lang: 'en', id: '', slug: '', allowRepoPath: false, overwrite: false };
+  const opts = { inputPath: '', outDir: DEFAULT_OUT, lang: 'en', id: '', slug: '', overwrite: false };
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
     if (arg === '--input' || arg === '-i') opts.inputPath = argv[++i] || '';
@@ -391,8 +409,8 @@ function parseCliArgs(argv) {
     else if (arg === '--id') opts.id = argv[++i] || '';
     else if (arg === '--slug') opts.slug = argv[++i] || '';
     else if (arg === '--overwrite') opts.overwrite = true;
-    else if (arg === '--allow-repo-path') opts.allowRepoPath = true;
-    else if (!arg.startsWith('-') && !opts.inputPath) opts.inputPath = arg;
+    else if (arg.startsWith('-')) throw Error(`Unsupported option: ${arg}`);
+    else if (!opts.inputPath) opts.inputPath = arg;
   }
   return opts;
 }
