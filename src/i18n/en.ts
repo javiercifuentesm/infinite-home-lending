@@ -2595,6 +2595,27 @@ export const en = {
   "knowledge.brand.line": "Infinite Home Lending — clarity before commitment.",
   "knowledge.brand.cta": "Start Pre-Approval",
   "knowledge.brand.simulator": "Try the Structure Simulator",
+  "knowledge.insightsLink": "Mortgage insights & articles",
+  "insights.meta.title": "Mortgage Insights & Articles",
+  "insights.meta.description":
+    "Mortgage insights and articles from Infinite Home Lending for homebuyers and homeowners in Maryland, DC, and Virginia. Understand your options before you decide.",
+  "insights.eyebrow": "Knowledge Center",
+  "insights.title": "Mortgage Insights & Articles",
+  "insights.subtitle":
+    "Timely perspectives on home financing, explained clearly — so you can understand your options before you decide.",
+  "insights.back": "Back to the Knowledge Center",
+  "insights.languageNotice": "",
+  "insights.notice.education":
+    "Articles are general educational information — not a commitment to lend. Loan programs, eligibility, and terms vary.",
+  "insights.notice.provider":
+    "Articles on this page are delivered by a third-party publishing service (Soro). Loading them connects your browser to that service.",
+  "insights.fallback.title": "The articles couldn't be loaded",
+  "insights.fallback.body":
+    "This can happen when a browser extension or network setting blocks third-party content. You can still explore our guided Knowledge Center.",
+  "insights.fallback.cta": "Explore the Knowledge Center",
+  "insights.cta.title": "Have a question about your own situation?",
+  "insights.cta.body": "Articles can only go so far. Let's talk through your goals and your options.",
+  "insights.cta.button": "Start a conversation",
 
   // Mortgage Wealth Tracker
   "wt.title": "The Mortgage Wealth Tracker",

@@ -45,6 +45,7 @@ import NARScripts from "./pages/deal-desk/NARScripts";
 import DealRescue from "./pages/deal-desk/DealRescue";
 import SmartTools from "./pages/SmartTools";
 import KnowledgeCenter from "./pages/KnowledgeCenter";
+import MortgageInsights from "./pages/MortgageInsights";
 import { MortgageAgentProvider } from "./components/agent/MortgageAgentProvider";
 import { AgentV2Provider } from "./context/AgentV2Provider";
 import MortgageConcierge from "./components/MortgageConcierge";
@@ -127,6 +128,7 @@ const AppContent = () => {
           <Route path="/careers-asset-capture/:asset" element={<CareersAssetCapture />} />
           <Route path="/smart-tools" element={<SmartTools />} />
           <Route path="/knowledge-center" element={<KnowledgeCenter />} />
+          <Route path="/mortgage-insights" element={<MortgageInsights />} />
           <Route path="/analytics" element={<AnalyticsDashboard />} />
           <Route path="/loan-structure-simulator" element={<LoanSimulator />} />
           <Route path="/buy-vs-wait" element={<BuyVsWaitAnalyzer />} />
