@@ -299,7 +299,7 @@ export default function KnowledgeCenter() {
               </span>
             </div>
             <div className="relative min-h-[210px] overflow-hidden sm:min-h-full">
-              <img src="/knowledge/mortgage-guides-couple.webp" alt="" className="absolute inset-0 h-full w-full object-cover object-[82%_center] transition-transform duration-500 motion-safe:group-hover:scale-[1.035]" loading="lazy" />
+              <img src="/knowledge/mortgage-guides-inclusive-couple.webp" alt="" className="absolute inset-0 h-full w-full object-cover object-[82%_center] transition-transform duration-500 motion-safe:group-hover:scale-[1.035]" loading="lazy" />
               <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy/15 via-transparent to-transparent" />
             </div>
           </a>
