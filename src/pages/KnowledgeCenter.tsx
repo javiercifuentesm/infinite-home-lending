@@ -25,7 +25,6 @@ import {
 } from "../data/knowledgeCenterRoutes";
 import { useLanguage } from "../i18n/LanguageContext";
 import { usePageMetadata } from "../hooks/usePageMetadata";
-import articleReleases from "../../content/knowledge/releases.json";
 
 const ENTRY_IMAGE_BY_ROUTE: Record<KnowledgeRouteId, { src: string; objectClass: string }> = {
   "start-here": { src: "/knowledge/knowledge-start-here.png", objectClass: "object-[center_38%]" },
@@ -169,11 +168,6 @@ export default function KnowledgeCenter() {
 
   return (
     <PageContainer className="min-h-screen bg-[#fafbfc] pb-0">
-      {articleReleases.length > 0 && <div className="mx-auto max-w-6xl px-6 pt-6 text-right">
-        <a className="text-sm text-navy underline underline-offset-4" href={`/knowledge-center/articles/${lang === "es" ? "es" : "en"}`}>
-          {lang === "es" ? "Explora nuestras guías hipotecarias" : "Explore our mortgage guides"}
-        </a>
-      </div>}
       {/* —— Hero —— */}
       <section
         id="guided-entry"
@@ -289,6 +283,17 @@ export default function KnowledgeCenter() {
               </button>
             ))}
           </motion.div>
+
+          {/* Permanent entry to native editorial library; empty indexes remain noindex. */}
+          <a href={`/knowledge-center/articles/${lang === "es" ? "es" : "en"}`} className="group mx-auto mb-12 grid max-w-3xl overflow-hidden rounded-2xl border border-gold/35 bg-white shadow-[0_12px_40px_rgba(10,25,47,0.07)] transition-all hover:-translate-y-0.5 hover:shadow-[0_16px_42px_rgba(10,25,47,0.11)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold sm:grid-cols-[1fr_36%]">
+            <div className="p-6 sm:p-8">
+              <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#896b36]">{lang === "es" ? "Biblioteca editorial" : "Editorial library"}</span>
+              <h2 className="font-heading mt-2 mb-2 text-3xl font-semibold text-navy">{lang === "es" ? "Guías hipotecarias" : "Mortgage Guides"}</h2>
+              <p className="text-sm leading-relaxed text-slate-600">{lang === "es" ? "Explore artículos revisados para entender sus opciones de financiamiento, a su ritmo." : "Explore reviewed articles to understand your financing options, at your own pace."}</p>
+              <span className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-navy">{lang === "es" ? "Explorar las guías" : "Explore the guides"} <ArrowRight className="h-4 w-4 text-gold" aria-hidden /></span>
+            </div>
+            <img src="/knowledge/knowledge-entry.jpg" alt="" className="h-36 w-full object-cover sm:h-full" loading="lazy" />
+          </a>
 
           {/* ── Smart Tools Showcase — Option C ── */}
           {/* TO REVERT: delete this block and restore KnowledgeCenter.backup.tsx */}
