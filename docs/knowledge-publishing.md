@@ -82,3 +82,42 @@ The sitemap now names the real /knowledge-center route instead of the obsolete /
 ## GA4 collection
 
 Javier supplied and screenshot-confirmed web stream G-K85SCXC7Y6 on November 30. Main entry pages and generated guides load public/ihl-analytics.js, restricted to the two company hostnames and respecting Global Privacy Control. It initializes the existing property and sends generate_lead only after the consultation component confirms API success. No form values, credit, income, email, phone or notes enter the event payload. Initial page URLs retain only bounded campaign tags; referrer query strings are removed. Both advertising-personalization settings are disabled. The independent consultation host requires the same script and explicit success signal in its own retained source; the main-site component alone does not update it. QA campaign events are labeled ihl_test/debug_mode and excluded from business results. GA delivery and key-event configuration must be verified separately; installing a tag does not certify server-side CRM delivery.
+
+## Static SEO, audited revisions & Soro draft import — December 4, 2026
+
+### Structured data, social metadata & branding
+- Every static article page emits both enriched `Article` JSON-LD (`publisher.url`, `publisher.logo`, `author.identifier` NMLS, `image`, `datePublished`, `dateModified`, `mainEntityOfPage`) and `BreadcrumbList` JSON-LD (`Home → Knowledge Center → Mortgage guides → Article`).
+- Language index pages (`/knowledge-center/articles/en` and `/es`) emit `BreadcrumbList` JSON-LD, bidirectional `hreflang`, and Open Graph / Twitter metadata while keeping `noindex,follow` when empty.
+- Static pages use lightweight inline CSS aligned with IHL's navy (`#0a192f`), gold (`#c5a059`), and alabaster (`#faf9f6`) palette, preserve `/ihl-analytics.js` (GA4) and HubSpot, omit Meta Pixel, and load zero Soro runtime JavaScript.
+
+### Audited article revisions & exact-version reapproval
+Editing a released article without reapproval still fails `npm run build` closed. To publish an approved correction or update:
+1. Update the EN and ES JSON files in `content/knowledge/articles/` and compute the new pair hash with `npm run knowledge:hash`.
+2. In `content/knowledge/approvals/<id>.json`, preserve the original `approvedAt`, `publishAt`, and `initialContentSha256` (the originally approved hash), update `contentSha256` to the new hash, and append a strictly monotonic entry to `revisions[]` containing `{ contentSha256, reviewedBy, approvalEvidence, reason, revisedAt }` where `revisedAt >= releasedAt`.
+3. Run `npm run knowledge:revise -- <id>`. This validates the full approval-to-release hash chain, preserves the original `releasedAt` timestamp in `content/knowledge/releases.json`, archives the prior hash in `previousReleases[]`, and records `lastRevisedAt`.
+4. Run `npm run knowledge:test && npm run build`. The rebuilt HTML displays the updated review date, guarantees `dateModified >= datePublished` across JSON-LD and `article:modified_time`, and refreshes `<lastmod>` in `dist/sitemap.xml`.
+
+### Local featured images & consultation links
+- Default social preview image (`/knowledge/knowledge-entry.jpg`, 1400×933 JPEG) and publisher logo (`/images/ihl-logo.png`, 1024×693 transparent RGBA PNG) are locally hosted in `public/` with zero third-party dependencies.
+- Approved articles may optionally include `featuredImage: { src, alt }` pointing to a locally hosted image under `public/` (e.g., `/knowledge/...` or `/images/...`, `.jpg/.jpeg/.png/.webp`); external URLs and path traversal are rejected.
+- Consultation CTAs route exclusively to IHL's protected first-party `/free-consultation` and `/free-consultation/ES` pages with UTM campaign attribution.
+
+### Local Soro Markdown/HTML import CLI
+Use Soro's official **Copy as Markdown**, **Copy as HTML**, or **Export all (Markdown)** exports with:
+
+```bash
+npm run knowledge:import -- --input /path/to/soro-export.md
+```
+
+- Outputs an EN/ES scaffold to `.local/knowledge-drafts/` (gitignored) by default and unconditionally rejects writing to any tracked repository path (no override flag exists; symlink escapes are also blocked) so unapproved drafts never enter the public repository.
+- Strips executable markup (`<script>`, `<style>`, inline handlers, raw HTML tags), extracts candidate HTTPS sources (excluding `trysoro.com`), and rejects duplicate `id`, `slug`, or normalized `title` collisions against existing repository articles.
+- Generated drafts intentionally leave `author`, `authorNmls`, `disclosure`, `checkedOn`, and the paired translation blank so `validatePair()` fails closed until human NMLS review and exact-hash approval are completed.
+
+### Soro RSS feed evaluation
+Probing Soro's official RSS URL (`https://app.trysoro.com/api/rss/<token>`) returned `HTTP 403` (`Feed is disabled`) with `access-control-allow-origin: *` and `cache-control: public`, using the same token as the public embed. Keep the RSS feed disabled: enabling it creates an unauthenticated public endpoint and would require publishing articles inside Soro before IHL's editorial approval gate. Use manual Markdown/HTML export into `scripts/import-soro-draft.mjs` instead.
+
+### Release & rollback
+1. Verify live production commit via `vercel inspect https://www.infinitehomelending.com` before merging.
+2. Run `npm run verify:links`, `node --test tests/*.test.mjs`, `npx tsx --test tests/*.test.ts`, and `npm run build`.
+3. Validate in an isolated preview project (desktop + mobile, `/knowledge-center/articles/en`, `/es`, and HTTP `404` on nonexistent article slugs) before merging to `main`.
+4. For rollback of an infrastructure release, promote the prior `Ready` production deployment in Vercel. For urgent removal of a published article, remove only its receipt from `content/knowledge/releases.json`, rebuild, and deploy.

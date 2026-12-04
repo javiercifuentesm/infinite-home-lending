@@ -1,73 +1,595 @@
-import {createHash} from 'node:crypto';
-import {existsSync,readFileSync,readdirSync,writeFileSync,mkdirSync,rmSync} from 'node:fs';
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync, readdirSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import path from 'node:path';
-import {fileURLToPath} from 'node:url';
-const ROOT=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
-const BASE='https://www.infinitehomelending.com';
-const RELATED_PATHS=new Set(['/loan-solutions','/about','/ES','/knowledge-center']);
-const safe=s=>typeof s==='string'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s);
-const need=(v,k)=>{if(typeof v!=='string'||!v.trim())throw Error(`Missing ${k}`);};
-const iso=s=>typeof s==='string'&&/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?(?:Z|[+-]\d{2}:\d{2})$/.test(s)&&Number.isFinite(Date.parse(s));
-const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const read=p=>JSON.parse(readFileSync(p,'utf8'));
-const day=d=>new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
-export const digest=pair=>createHash('sha256').update(JSON.stringify([...pair].sort((a,b)=>a.lang.localeCompare(b.lang)))).digest('hex');
-export const articlePath=a=>`/knowledge-center/articles/${a.lang}/${a.slug}`;
-export function validatePair(pair,approval){
- if(pair.length!==2||new Set(pair.map(a=>a.lang)).size!==2||!pair.every(a=>['en','es'].includes(a.lang))||pair[0].id!==pair[1].id)throw Error('One matching EN/ES pair required');
- for(const a of pair){
-  if(!safe(a.id)||!safe(a.slug))throw Error('Unsafe ID or slug');
-  for(const k of ['title','description','author','authorNmls','disclosure'])need(a[k],k);
-  if(!/^\d+$/.test(a.authorNmls))throw Error('Invalid NMLS');
-  if(!Array.isArray(a.sections)||!a.sections.length)throw Error('Missing sections');
-  for(const s of a.sections){need(s.heading,'heading');if(!Array.isArray(s.paragraphs)||!s.paragraphs.length)throw Error('Empty section');s.paragraphs.forEach(p=>need(p,'paragraph'));}
-  if(!Array.isArray(a.sources)||!a.sources.length)throw Error('Missing sources');
-  if(a.relatedLinks!==undefined){
-   if(!Array.isArray(a.relatedLinks)||a.relatedLinks.length>4)throw Error('Invalid related links');
-   for(const link of a.relatedLinks){need(link.label,'related link label');if(!RELATED_PATHS.has(link.href))throw Error('Unsupported related link path');}
+import { fileURLToPath } from 'node:url';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const BASE = 'https://www.infinitehomelending.com';
+const DEFAULT_OG_IMAGE = '/knowledge/knowledge-entry.jpg';
+const PUBLISHER_LOGO = '/images/ihl-logo.png';
+const LOCAL_IMAGE_RE = /^\/[a-zA-Z0-9/_.-]+\.(?:jpg|jpeg|png|webp)$/i;
+const RELATED_PATHS = new Set(['/loan-solutions', '/about', '/ES', '/knowledge-center']);
+const SHA256_RE = /^[a-f0-9]{64}$/;
+
+const safe = (s) => typeof s === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s);
+const need = (v, k) => {
+  if (typeof v !== 'string' || !v.trim()) throw Error(`Missing ${k}`);
+};
+const iso = (s) =>
+  typeof s === 'string' &&
+  /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?(?:Z|[+-]\d{2}:\d{2})$/.test(s) &&
+  Number.isFinite(Date.parse(s));
+const esc = (v) =>
+  String(v).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const jsonLd = (obj) => `<script type="application/ld+json">${JSON.stringify(obj).replace(/</g, '\\u003c')}</script>`;
+const read = (p) => JSON.parse(readFileSync(p, 'utf8'));
+const day = (d) =>
+  new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'America/New_York',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  }).format(d);
+
+export const digest = (pair) =>
+  createHash('sha256')
+    .update(JSON.stringify([...pair].sort((a, b) => a.lang.localeCompare(b.lang))))
+    .digest('hex');
+
+export const articlePath = (a) => `/knowledge-center/articles/${a.lang}/${a.slug}`;
+
+export const latestModifiedAt = (approval, release = null) => {
+  const publishedAt = release?.releasedAt || approval.publishAt;
+  if (Array.isArray(approval?.revisions) && approval.revisions.length > 0) {
+    const revisedAt = approval.revisions.at(-1).revisedAt;
+    if (Date.parse(revisedAt) < Date.parse(publishedAt)) {
+      throw Error('dateModified cannot precede datePublished');
+    }
+    return revisedAt;
   }
-  for(const s of a.sources){need(s.label,'source label');const u=new URL(s.url);if(u.protocol!=='https:'||u.username||u.password)throw Error('HTTPS source required');if(!/^\d{4}-\d{2}-\d{2}$/.test(s.checkedOn))throw Error('Missing source date');}
- }
- if(!approval||approval.id!==pair[0].id||approval.contentSha256!==digest(pair))throw Error('Approval missing or exact content hash changed');
- need(approval.reviewedBy,'reviewer');need(approval.approvalEvidence,'approval evidence');
- if(!iso(approval.approvedAt)||!iso(approval.publishAt)||Date.parse(approval.approvedAt)>Date.parse(approval.publishAt))throw Error('Invalid approval/publication times');
- return true;
+  return publishedAt;
+};
+
+export function validatePair(pair, approval) {
+  if (
+    pair.length !== 2 ||
+    new Set(pair.map((a) => a.lang)).size !== 2 ||
+    !pair.every((a) => ['en', 'es'].includes(a.lang)) ||
+    pair[0].id !== pair[1].id
+  ) {
+    throw Error('One matching EN/ES pair required');
+  }
+  for (const a of pair) {
+    if (!safe(a.id) || !safe(a.slug)) throw Error('Unsafe ID or slug');
+    for (const k of ['title', 'description', 'author', 'authorNmls', 'disclosure']) need(a[k], k);
+    if (!/^\d+$/.test(a.authorNmls)) throw Error('Invalid NMLS');
+    if (!Array.isArray(a.sections) || !a.sections.length) throw Error('Missing sections');
+    for (const s of a.sections) {
+      need(s.heading, 'heading');
+      if (!Array.isArray(s.paragraphs) || !s.paragraphs.length) throw Error('Empty section');
+      s.paragraphs.forEach((p) => need(p, 'paragraph'));
+    }
+    if (!Array.isArray(a.sources) || !a.sources.length) throw Error('Missing sources');
+    if (a.relatedLinks !== undefined) {
+      if (!Array.isArray(a.relatedLinks) || a.relatedLinks.length > 4) throw Error('Invalid related links');
+      for (const link of a.relatedLinks) {
+        need(link.label, 'related link label');
+        if (!RELATED_PATHS.has(link.href)) throw Error('Unsupported related link path');
+      }
+    }
+    if (a.ogImage !== undefined) {
+      if (typeof a.ogImage !== 'string' || !LOCAL_IMAGE_RE.test(a.ogImage) || a.ogImage.includes('..')) {
+        throw Error('Unsupported ogImage path');
+      }
+    }
+    if (a.featuredImage !== undefined) {
+      if (
+        !a.featuredImage ||
+        typeof a.featuredImage.src !== 'string' ||
+        !LOCAL_IMAGE_RE.test(a.featuredImage.src) ||
+        a.featuredImage.src.includes('..')
+      ) {
+        throw Error('Unsupported featuredImage path');
+      }
+      need(a.featuredImage.alt, 'featuredImage alt');
+    }
+    for (const s of a.sources) {
+      need(s.label, 'source label');
+      const u = new URL(s.url);
+      if (u.protocol !== 'https:' || u.username || u.password) throw Error('HTTPS source required');
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(s.checkedOn)) throw Error('Missing source date');
+    }
+  }
+  if (!approval || approval.id !== pair[0].id || approval.contentSha256 !== digest(pair)) {
+    throw Error('Approval missing or exact content hash changed');
+  }
+  need(approval.reviewedBy, 'reviewer');
+  need(approval.approvalEvidence, 'approval evidence');
+  if (
+    !iso(approval.approvedAt) ||
+    !iso(approval.publishAt) ||
+    Date.parse(approval.approvedAt) > Date.parse(approval.publishAt)
+  ) {
+    throw Error('Invalid approval/publication times');
+  }
+  if (approval.revisions !== undefined) {
+    if (!Array.isArray(approval.revisions) || !approval.revisions.length) {
+      throw Error('Invalid revisions history');
+    }
+    if (typeof approval.initialContentSha256 !== 'string' || !SHA256_RE.test(approval.initialContentSha256)) {
+      throw Error('Missing or invalid initialContentSha256 for audited revision history');
+    }
+    let prevTs = Date.parse(approval.publishAt);
+    let prevHash = approval.initialContentSha256;
+    for (let i = 0; i < approval.revisions.length; i++) {
+      const rev = approval.revisions[i];
+      if (!rev || typeof rev.contentSha256 !== 'string' || !SHA256_RE.test(rev.contentSha256)) {
+        throw Error('Invalid revision content hash');
+      }
+      if (rev.contentSha256 === prevHash) {
+        throw Error('Revision content hash must differ from prior version');
+      }
+      need(rev.reviewedBy, 'revision reviewer');
+      need(rev.approvalEvidence, 'revision approval evidence');
+      need(rev.reason, 'revision reason');
+      if (!iso(rev.revisedAt)) throw Error('Invalid revision timestamp');
+      const ts = Date.parse(rev.revisedAt);
+      if (i === 0 ? ts < prevTs : ts <= prevTs) {
+        throw Error('Revision timestamps must be chronologically increasing and not precede publication');
+      }
+      prevTs = ts;
+      prevHash = rev.contentSha256;
+    }
+    if (approval.revisions.at(-1).contentSha256 !== approval.contentSha256) {
+      throw Error('Latest revision hash must match current approved contentSha256');
+    }
+  }
+  return true;
 }
-export function loadQueue(root=ROOT){
- const dir=path.join(root,'content/knowledge');const articles=readdirSync(path.join(dir,'articles')).filter(f=>f.endsWith('.json')).map(f=>read(path.join(dir,'articles',f)));
- const seen=new Set();for(const a of articles){if(!safe(a.id)||!safe(a.slug)||!['en','es'].includes(a.lang))throw Error('Unsafe article path');const key=articlePath(a);if(seen.has(key))throw Error('Duplicate URL');seen.add(key);}
- return [...new Set(articles.map(a=>a.id))].map(id=>{const f=path.join(dir,'approvals',id+'.json');return {id,pair:articles.filter(a=>a.id===id),approval:existsSync(f)?read(f):null};});
+
+export function loadQueue(root = ROOT) {
+  const dir = path.join(root, 'content/knowledge');
+  const articles = readdirSync(path.join(dir, 'articles'))
+    .filter((f) => f.endsWith('.json'))
+    .map((f) => read(path.join(dir, 'articles', f)));
+  const seen = new Set();
+  for (const a of articles) {
+    if (!safe(a.id) || !safe(a.slug) || !['en', 'es'].includes(a.lang)) throw Error('Unsafe article path');
+    const key = articlePath(a);
+    if (seen.has(key)) throw Error('Duplicate URL');
+    seen.add(key);
+  }
+  return [...new Set(articles.map((a) => a.id))].map((id) => {
+    const f = path.join(dir, 'approvals', `${id}.json`);
+    return {
+      id,
+      pair: articles.filter((a) => a.id === id),
+      approval: existsSync(f) ? read(f) : null,
+    };
+  });
 }
-function released(root,queue){
- const releases=read(path.join(root,'content/knowledge/releases.json'));if(!Array.isArray(releases))throw Error('Invalid release ledger');const seen=new Set();
- for(const r of releases){const item=queue.find(x=>x.id===r.id);if(!item||seen.has(r.id))throw Error('Missing or duplicate release');seen.add(r.id);validatePair(item.pair,item.approval);if(r.contentSha256!==item.approval.contentSha256||!iso(r.releasedAt)||Date.parse(r.releasedAt)<Date.parse(item.approval.publishAt))throw Error('Invalid release receipt');}
- return releases;
+
+function validateReleaseReceipt(r, item) {
+  validatePair(item.pair, item.approval);
+  if (
+    r.contentSha256 !== item.approval.contentSha256 ||
+    !iso(r.releasedAt) ||
+    Date.parse(r.releasedAt) < Date.parse(item.approval.publishAt)
+  ) {
+    throw Error('Invalid release receipt');
+  }
+  const hasRevisions = Array.isArray(item.approval.revisions) && item.approval.revisions.length > 0;
+  if (hasRevisions) {
+    const releasedTs = Date.parse(r.releasedAt);
+    const firstRevTs = Date.parse(item.approval.revisions[0].revisedAt);
+    const latestRevTs = Date.parse(item.approval.revisions.at(-1).revisedAt);
+    if (firstRevTs < releasedTs) {
+      throw Error('Revision timestamp cannot predate actual release');
+    }
+    if (!iso(r.lastRevisedAt) || Date.parse(r.lastRevisedAt) < releasedTs || Date.parse(r.lastRevisedAt) < latestRevTs) {
+      throw Error('Invalid revision release receipt timestamp');
+    }
+    const expectedPriorHashes = [
+      item.approval.initialContentSha256,
+      ...item.approval.revisions.slice(0, -1).map((rev) => rev.contentSha256),
+    ];
+    if (!Array.isArray(r.previousReleases) || r.previousReleases.length !== expectedPriorHashes.length) {
+      throw Error('Release history does not match approval revision history');
+    }
+    let prevRecordedTs = releasedTs;
+    const lastRevisedTs = Date.parse(r.lastRevisedAt);
+    for (let i = 0; i < r.previousReleases.length; i++) {
+      const prev = r.previousReleases[i];
+      if (!prev || prev.contentSha256 !== expectedPriorHashes[i] || !iso(prev.recordedAt)) {
+        throw Error('Invalid previousReleases entry');
+      }
+      const recTs = Date.parse(prev.recordedAt);
+      if (recTs < prevRecordedTs || recTs > lastRevisedTs) {
+        throw Error('previousReleases timestamps are out of chronological order');
+      }
+      prevRecordedTs = recTs;
+    }
+  } else if (r.lastRevisedAt !== undefined || r.previousReleases !== undefined) {
+    throw Error('Release receipt contains revision history without matching approval revisions');
+  }
 }
-export function releaseDue(root=ROOT,now=new Date()){
- const queue=loadQueue(root);for(const x of queue)if(x.approval)validatePair(x.pair,x.approval);
- const releases=released(root,queue);if(releases.some(r=>day(new Date(r.releasedAt))===day(now)))return releases;
- const due=queue.filter(x=>x.approval&&Date.parse(x.approval.publishAt)<=now.getTime()&&!releases.some(r=>r.id===x.id)).sort((a,b)=>Date.parse(a.approval.publishAt)-Date.parse(b.approval.publishAt));
- if(due.length){const x=due[0];releases.push({id:x.id,contentSha256:x.approval.contentSha256,releasedAt:now.toISOString()});writeFileSync(path.join(root,'content/knowledge/releases.json'),JSON.stringify(releases,null,2)+'\n');}
- return releases;
+
+function released(root, queue, { allowPendingRevisionId = null } = {}) {
+  const releases = read(path.join(root, 'content/knowledge/releases.json'));
+  if (!Array.isArray(releases)) throw Error('Invalid release ledger');
+  const seen = new Set();
+  for (const r of releases) {
+    const item = queue.find((x) => x.id === r.id);
+    if (!item || seen.has(r.id)) throw Error('Missing or duplicate release');
+    seen.add(r.id);
+    if (allowPendingRevisionId && r.id === allowPendingRevisionId) {
+      validatePair(item.pair, item.approval);
+      if (!iso(r.releasedAt) || Date.parse(r.releasedAt) < Date.parse(item.approval.publishAt)) {
+        throw Error('Invalid release receipt');
+      }
+    } else {
+      validateReleaseReceipt(r, item);
+    }
+  }
+  return releases;
 }
-function shell(lang,title,desc,url,body,extra=''){
- const es=lang==='es';return `<!doctype html><html lang="${lang}"><head><script defer src="/ihl-analytics.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} | Infinite Home Lending</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${BASE}${url}">${extra}<style>body{margin:0;background:#faf9f6;color:#0b2a4a;font:18px/1.7 system-ui,sans-serif}header,main,footer{max-width:800px;margin:auto;padding:24px}header{border-bottom:1px solid #dbc994}header img{width:150px;max-height:90px;object-fit:contain}h1,h2{font-family:Georgia,serif;line-height:1.2}h1{font-size:clamp(2rem,5vw,3rem)}h2{margin-top:2em}a{color:#0b2a4a;text-underline-offset:4px}.cta{display:inline-block;background:#0b2a4a;color:white;padding:12px 20px;border-radius:4px}footer,.byline{font-size:.85rem}article{margin-bottom:40px}.skip{position:absolute;left:-9999px}.skip:focus{left:10px;background:white}</style></head><body><a class="skip" href="#main">${es?'Ir al contenido':'Skip to content'}</a><header><a href="/${es?'ES':''}"><img src="/IHL_-_Logo.png" alt="Infinite Home Lending"></a></header><main id="main">${body}</main><footer>Infinite Home Lending, L.L.C. · NMLS #2831765<br><img src="/equal-housing.png" width="24" height="24" alt="${es?'Igualdad de oportunidades de vivienda':'Equal Housing Opportunity'}"><br>Tailored Lending. Infinite Possibilities.<br><a href="/privacy-policy">${es?'Privacidad':'Privacy'}</a> · <a href="/knowledge-center">${es?'Centro de conocimiento':'Knowledge Center'}</a></footer><script id="hs-script-loader" async defer src="https://js-na2.hs-scripts.com/246447376.js"></script></body></html>`;
+
+export function releaseDue(root = ROOT, now = new Date()) {
+  const queue = loadQueue(root);
+  for (const x of queue) if (x.approval) validatePair(x.pair, x.approval);
+  const releases = released(root, queue);
+  if (releases.some((r) => day(new Date(r.releasedAt)) === day(now))) return releases;
+  const due = queue
+    .filter(
+      (x) =>
+        x.approval &&
+        Date.parse(x.approval.publishAt) <= now.getTime() &&
+        !releases.some((r) => r.id === x.id)
+    )
+    .sort((a, b) => Date.parse(a.approval.publishAt) - Date.parse(b.approval.publishAt));
+  if (due.length) {
+    const x = due[0];
+    releases.push({
+      id: x.id,
+      contentSha256: x.approval.contentSha256,
+      releasedAt: now.toISOString(),
+    });
+    writeFileSync(path.join(root, 'content/knowledge/releases.json'), JSON.stringify(releases, null, 2) + '\n');
+  }
+  return releases;
 }
-export function renderArticle(a,other,approval){
- const es=a.lang==='es',url=articlePath(a),alt=articlePath(other);
- const related=a.relatedLinks?.length?`<section><h2>${es?'Conoce IHL':'Explore IHL'}</h2><ul>${a.relatedLinks.map(link=>`<li><a href="${esc(link.href)}">${esc(link.label)}</a></li>`).join('')}</ul></section>`:'';
- const schema={'@context':'https://schema.org','@type':'Article',headline:a.title,description:a.description,inLanguage:a.lang,datePublished:approval.publishAt,dateModified:approval.approvedAt,author:{'@type':'Person',name:a.author},publisher:{'@type':'Organization',name:'Infinite Home Lending, L.L.C.'},mainEntityOfPage:BASE+url};
- const extra=`<link rel="alternate" hreflang="${a.lang}" href="${BASE}${url}"><link rel="alternate" hreflang="${other.lang}" href="${BASE}${alt}"><script type="application/ld+json">${JSON.stringify(schema).replace(/</g,'\\u003c')}</script>`;
- const body=`<nav><a href="/knowledge-center/articles/${a.lang}">${es?'Guías hipotecarias':'Mortgage guides'}</a> · <a href="${alt}" lang="${other.lang}">${es?'English':'Español'}</a></nav><article><h1>${esc(a.title)}</h1><p class="byline">${esc(a.author)} · NMLS #${esc(a.authorNmls)}<br>${es?'Revisado por':'Reviewed by'} ${esc(approval.reviewedBy)} · ${esc(approval.approvedAt.slice(0,10))}</p>${a.sections.map(s=>`<section><h2>${esc(s.heading)}</h2>${s.paragraphs.map(p=>`<p>${esc(p)}</p>`).join('')}</section>`).join('')}${related}<h2>${es?'Fuentes':'Sources'}</h2><ul>${a.sources.map(s=>`<li><a href="${esc(s.url)}" rel="noopener noreferrer">${esc(s.label)}</a> (${esc(s.checkedOn)})</li>`).join('')}</ul><p>${esc(a.disclosure)}</p><a class="cta" href="${es?'/free-consultation/ES':'/free-consultation'}?utm_source=knowledge-center&amp;utm_medium=owned-content&amp;utm_campaign=${esc(a.id)}">${es?'Conversemos sobre tus opciones':'Discuss your mortgage options'}</a></article>`;
- return shell(a.lang,a.title,a.description,url,body,extra);
+
+export function reviseRelease(id, root = ROOT, now = new Date()) {
+  if (!safe(id)) throw Error('Unsafe ID');
+  const queue = loadQueue(root);
+  const item = queue.find((x) => x.id === id);
+  if (!item || !item.approval) throw Error(`Missing article or approval for ${id}`);
+  const releases = released(root, queue, { allowPendingRevisionId: id });
+  const receipt = releases.find((r) => r.id === id);
+  if (!receipt) throw Error(`Article ${id} is not yet released`);
+  if (!Array.isArray(item.approval.revisions) || !item.approval.revisions.length) {
+    throw Error('Revision requires an audited revisions entry in approvals');
+  }
+  if (receipt.contentSha256 === item.approval.contentSha256) {
+    throw Error('No new approved revision to record');
+  }
+  const releasedTs = Date.parse(receipt.releasedAt);
+  const firstRevTs = Date.parse(item.approval.revisions[0].revisedAt);
+  const latestRev = item.approval.revisions.at(-1);
+  if (firstRevTs < releasedTs) {
+    throw Error('Revision timestamp cannot predate actual release');
+  }
+  if (Date.parse(latestRev.revisedAt) > now.getTime()) {
+    throw Error('Latest revision timestamp is in the future');
+  }
+  const expectedCurrentHash =
+    item.approval.revisions.length === 1
+      ? item.approval.initialContentSha256
+      : item.approval.revisions.at(-2).contentSha256;
+  if (receipt.contentSha256 !== expectedCurrentHash) {
+    throw Error('Release ledger hash does not match prior approval history');
+  }
+  const previousReleases = Array.isArray(receipt.previousReleases) ? [...receipt.previousReleases] : [];
+  previousReleases.push({
+    contentSha256: receipt.contentSha256,
+    recordedAt: receipt.lastRevisedAt || receipt.releasedAt,
+  });
+  receipt.previousReleases = previousReleases;
+  receipt.contentSha256 = item.approval.contentSha256;
+  receipt.lastRevisedAt = now.toISOString();
+  validateReleaseReceipt(receipt, item);
+  writeFileSync(path.join(root, 'content/knowledge/releases.json'), JSON.stringify(releases, null, 2) + '\n');
+  return receipt;
 }
-export function buildGuides(root=ROOT){
- const queue=loadQueue(root),receipts=released(root,queue);const items=receipts.map(r=>queue.find(x=>x.id===r.id));
- const output=path.join(root,'dist/knowledge-center/articles');rmSync(output,{recursive:true,force:true});mkdirSync(output,{recursive:true});const urls=[];
- for(const item of items)for(const a of item.pair){const dir=path.join(root,'dist',articlePath(a));mkdirSync(dir,{recursive:true});writeFileSync(path.join(dir,'index.html'),renderArticle(a,item.pair.find(b=>b.lang!==a.lang),item.approval));urls.push({url:BASE+articlePath(a),date:item.approval.approvedAt.slice(0,10)});}
- for(const lang of ['en','es']){const es=lang==='es',title=es?'Guías hipotecarias':'Mortgage guides';const list=items.flatMap(x=>x.pair).filter(a=>a.lang===lang);const url=`/knowledge-center/articles/${lang}`;const body=`<h1>${title}</h1><p>${es?'Información para tomar decisiones con confianza.':'Practical guidance for confident home financing decisions.'}</p>${list.map(a=>`<article><h2><a href="${articlePath(a)}">${esc(a.title)}</a></h2><p>${esc(a.description)}</p></article>`).join('')}<a class="cta" href="${es?'/free-consultation/ES':'/free-consultation'}">${es?'Conversemos':'Start a conversation'}</a>`;const dir=path.join(output,lang);mkdirSync(dir,{recursive:true});writeFileSync(path.join(dir,'index.html'),shell(lang,title,title,url,body,list.length ? '' : '<meta name="robots" content="noindex,follow">'));if(list.length)urls.push({url:BASE+url});}
- const sitemap=path.join(root,'dist/sitemap.xml');let xml=readFileSync(sitemap,'utf8');if(!xml.includes('</urlset>'))throw Error('Missing sitemap urlset');for(const u of urls)if(!xml.includes(`<loc>${esc(u.url)}</loc>`))xml=xml.replace('</urlset>',`<url><loc>${esc(u.url)}</loc>${u.date?`<lastmod>${u.date}</lastmod>`:''}</url>\n</urlset>`);writeFileSync(sitemap,xml);return items.length;
+
+function buildSocialMeta({ lang, title, desc, url, ogType, ogImage = DEFAULT_OG_IMAGE, publishedAt, modifiedAt }) {
+  const fullTitle = `${title} | Infinite Home Lending`;
+  const locale = lang === 'es' ? 'es_US' : 'en_US';
+  const altLocale = lang === 'es' ? 'en_US' : 'es_US';
+  const imageUrl = BASE + ogImage;
+  const tags = [
+    `<meta property="og:type" content="${esc(ogType)}">`,
+    `<meta property="og:site_name" content="Infinite Home Lending">`,
+    `<meta property="og:locale" content="${locale}">`,
+    `<meta property="og:locale:alternate" content="${altLocale}">`,
+    `<meta property="og:title" content="${esc(fullTitle)}">`,
+    `<meta property="og:description" content="${esc(desc)}">`,
+    `<meta property="og:url" content="${BASE}${url}">`,
+    `<meta property="og:image" content="${esc(imageUrl)}">`,
+    `<meta name="twitter:card" content="summary_large_image">`,
+    `<meta name="twitter:title" content="${esc(fullTitle)}">`,
+    `<meta name="twitter:description" content="${esc(desc)}">`,
+    `<meta name="twitter:image" content="${esc(imageUrl)}">`,
+  ];
+  if (ogType === 'article' && publishedAt) {
+    tags.push(`<meta property="article:published_time" content="${esc(publishedAt)}">`);
+  }
+  if (ogType === 'article' && modifiedAt) {
+    tags.push(`<meta property="article:modified_time" content="${esc(modifiedAt)}">`);
+  }
+  return tags.join('');
 }
-if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
- switch(process.argv[2]){case 'release':console.log(`Release records: ${releaseDue().length}`);break;case 'build':console.log(`Built ${buildGuides()} bilingual topics`);break;case 'hash':for(const x of loadQueue())console.log(x.id,digest(x.pair));break;default:throw Error('Use build, release, or hash');}
+
+function buildBreadcrumbSchema(items) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: item.name,
+      item: BASE + item.path,
+    })),
+  };
+}
+
+const STATIC_STYLES = [
+  '*{box-sizing:border-box}',
+  'body{margin:0;background:#faf9f6;color:#0a192f;font:17px/1.72 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}',
+  '.skip{position:absolute;left:-9999px}.skip:focus{left:12px;top:12px;background:#fff;color:#0a192f;padding:8px 14px;border:2px solid #c5a059;border-radius:6px;z-index:10}',
+  'header.site-header{background:#fff;border-bottom:1px solid rgba(197,160,89,.35)}',
+  '.header-inner{max-width:960px;margin:auto;padding:16px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}',
+  '.brand img{height:54px;width:auto;display:block;object-fit:contain}',
+  '.site-nav{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:.9rem;font-weight:500}',
+  '.site-nav a{color:#0a192f;text-decoration:none}.site-nav a:hover{color:#9a7b3b;text-decoration:underline;text-underline-offset:4px}',
+  'main{max-width:820px;margin:0 auto;padding:32px 24px 56px}',
+  '.crumb-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:24px;font-size:.875rem;color:#475569}',
+  '.crumb-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;align-items:center}',
+  '.crumb-list li+li::before{content:"/";margin-right:6px;color:#c5a059}',
+  '.crumb-list a{color:#0a192f;text-decoration:none}.crumb-list a:hover{text-decoration:underline;text-underline-offset:3px}',
+  '.lang-pill{display:inline-block;padding:4px 12px;border:1px solid #c5a059;border-radius:999px;font-size:.8rem;font-weight:600;color:#0a192f;text-decoration:none;background:#fff}',
+  '.lang-pill:hover{background:#0a192f;color:#fff}',
+  '.eyebrow{font-size:.75rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#9a7b3b;margin:0 0 10px}',
+  'h1,h2{font-family:Georgia,"Times New Roman",serif;color:#0a192f;line-height:1.18;letter-spacing:-.015em}',
+  'h1{font-size:clamp(1.9rem,4.5vw,2.75rem);margin:0 0 14px}',
+  'h2{font-size:clamp(1.3rem,2.6vw,1.65rem);margin:2.1em 0 .6em;padding-top:.4em;border-top:1px solid rgba(10,25,47,.08)}',
+  'p{margin:0 0 1.05em;color:#1e293b}',
+  'a{color:#0a192f;text-underline-offset:4px}',
+  '.byline{font-size:.875rem;color:#475569;padding:12px 0 18px;margin-bottom:24px;border-bottom:2px solid rgba(197,160,89,.45)}',
+  '.featured-media{margin:0 0 28px}.featured-media img{width:100%;height:auto;display:block;border-radius:12px;border:1px solid rgba(10,25,47,.08)}',
+  '.article-card{background:#fff;border:1px solid rgba(10,25,47,.08);border-radius:14px;padding:24px 26px;margin-bottom:20px;box-shadow:0 4px 18px rgba(10,25,47,.04)}',
+  '.article-card h2{border-top:none;padding-top:0;margin-top:0}',
+  '.disclosure{background:#f3efe6;border-left:3px solid #c5a059;padding:14px 18px;border-radius:0 8px 8px 0;font-size:.875rem;color:#334155;margin:28px 0}',
+  '.sources{padding-left:20px;color:#334155;font-size:.92rem}.sources li{margin-bottom:8px}',
+  '.cta-box{margin-top:32px;padding:24px;background:#0a192f;color:#fff;border-radius:12px}',
+  '.cta-box p{color:rgba(255,255,255,.85);margin-bottom:14px}',
+  '.cta{display:inline-block;background:#c5a059;color:#0a192f;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:8px}',
+  '.cta:hover{background:#d4b36e}',
+  'footer.site-footer{background:#0a192f;color:rgba(255,255,255,.82);font-size:.85rem;border-top:3px solid #c5a059}',
+  '.footer-inner{max-width:960px;margin:auto;padding:28px 24px;display:flex;flex-direction:column;gap:10px}',
+  '.footer-inner a{color:#e6c989;text-decoration:none}.footer-inner a:hover{text-decoration:underline}',
+  '.footer-eq{display:flex;align-items:center;gap:8px}',
+  '@media (max-width:600px){main{padding:24px 16px 40px}.header-inner{padding:14px 16px}.brand img{height:44px}.article-card{padding:18px}}',
+].join('');
+
+function shell(lang, title, desc, url, body, extra = '', social = {}) {
+  const es = lang === 'es';
+  const socialMeta = buildSocialMeta({
+    lang,
+    title,
+    desc,
+    url,
+    ogType: social.ogType || 'website',
+    ogImage: social.ogImage || DEFAULT_OG_IMAGE,
+    publishedAt: social.publishedAt,
+    modifiedAt: social.modifiedAt,
+  });
+  return `<!doctype html><html lang="${lang}"><head><script defer src="/ihl-analytics.js"></script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(title)} | Infinite Home Lending</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${BASE}${url}">${socialMeta}${extra}<style>${STATIC_STYLES}</style></head><body><a class="skip" href="#main">${es ? 'Ir al contenido' : 'Skip to content'}</a><header class="site-header"><div class="header-inner"><a class="brand" href="/${es ? 'ES' : ''}"><img src="${PUBLISHER_LOGO}" alt="Infinite Home Lending"></a><nav class="site-nav" aria-label="${es ? 'Navegación principal' : 'Primary navigation'}"><a href="/${es ? 'ES' : ''}">${es ? 'Inicio' : 'Home'}</a><a href="/knowledge-center">${es ? 'Centro de Conocimiento' : 'Knowledge Center'}</a><a href="/contact">${es ? 'Contáctenos' : 'Contact'}</a></nav></div></header><main id="main">${body}</main><footer class="site-footer"><div class="footer-inner"><div><strong>Infinite Home Lending, L.L.C.</strong> · NMLS #2831765 · ${es ? 'Maryland, D.C. y Virginia' : 'Maryland, DC &amp; Virginia'}</div><div class="footer-eq"><img src="/equal-housing.png" width="22" height="22" alt="${es ? 'Igualdad de oportunidades de vivienda' : 'Equal Housing Opportunity'}"><span>${es ? 'Préstamos a su medida. Posibilidades infinitas.' : 'Tailored Lending. Infinite Possibilities.'}</span></div><div><a href="/privacy-policy">${es ? 'Política de privacidad' : 'Privacy Policy'}</a> · <a href="/terms-of-use">${es ? 'Términos de uso' : 'Terms of Use'}</a> · <a href="/licensing">${es ? 'Información de licencias' : 'Licensing Information'}</a> · <a href="/knowledge-center">${es ? 'Centro de Conocimiento' : 'Knowledge Center'}</a></div></div></footer><script id="hs-script-loader" async defer src="https://js-na2.hs-scripts.com/246447376.js"></script></body></html>`;
+}
+
+export function renderArticle(a, other, approval, release = null) {
+  const es = a.lang === 'es';
+  const url = articlePath(a);
+  const alt = articlePath(other);
+  const ogImage = a.featuredImage?.src || a.ogImage || DEFAULT_OG_IMAGE;
+  const publishedAt = release?.releasedAt || approval.publishAt;
+  const modifiedAt = latestModifiedAt(approval, release);
+  const hasRevision = Array.isArray(approval.revisions) && approval.revisions.length > 0;
+  const latestReviewer = hasRevision ? approval.revisions.at(-1).reviewedBy : approval.reviewedBy;
+
+  const breadcrumbs = [
+    { name: es ? 'Inicio' : 'Home', path: es ? '/ES' : '/' },
+    { name: es ? 'Centro de Conocimiento' : 'Knowledge Center', path: '/knowledge-center' },
+    { name: es ? 'Guías hipotecarias' : 'Mortgage guides', path: `/knowledge-center/articles/${a.lang}` },
+    { name: a.title, path: url },
+  ];
+
+  const articleSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: a.title,
+    description: a.description,
+    inLanguage: a.lang,
+    image: BASE + ogImage,
+    datePublished: publishedAt,
+    dateModified: modifiedAt,
+    author: {
+      '@type': 'Person',
+      name: a.author,
+      identifier: {
+        '@type': 'PropertyValue',
+        propertyID: 'NMLS',
+        value: a.authorNmls,
+      },
+    },
+    publisher: {
+      '@type': 'Organization',
+      name: 'Infinite Home Lending, L.L.C.',
+      url: BASE,
+      logo: {
+        '@type': 'ImageObject',
+        url: BASE + PUBLISHER_LOGO,
+      },
+    },
+    mainEntityOfPage: {
+      '@type': 'WebPage',
+      '@id': BASE + url,
+    },
+  };
+
+  const breadcrumbSchema = buildBreadcrumbSchema(breadcrumbs);
+  const extra =
+    `<link rel="alternate" hreflang="${a.lang}" href="${BASE}${url}">` +
+    `<link rel="alternate" hreflang="${other.lang}" href="${BASE}${alt}">` +
+    jsonLd(articleSchema) +
+    jsonLd(breadcrumbSchema);
+
+  const related = a.relatedLinks?.length
+    ? `<section><h2>${es ? 'Conoce IHL' : 'Explore IHL'}</h2><ul>${a.relatedLinks
+        .map((link) => `<li><a href="${esc(link.href)}">${esc(link.label)}</a></li>`)
+        .join('')}</ul></section>`
+    : '';
+
+  const reviewedLine = hasRevision
+    ? `${es ? 'Revisado por' : 'Reviewed by'} ${esc(latestReviewer)} · ${es ? 'Actualizado' : 'Updated'} ${esc(modifiedAt.slice(0, 10))}`
+    : `${es ? 'Revisado por' : 'Reviewed by'} ${esc(approval.reviewedBy)} · ${esc(approval.approvedAt.slice(0, 10))}`;
+
+  const crumbNav = `<div class="crumb-bar"><nav aria-label="Breadcrumb"><ol class="crumb-list">${breadcrumbs
+    .map((c, idx) =>
+      idx === breadcrumbs.length - 1
+        ? `<li aria-current="page">${esc(c.name)}</li>`
+        : `<li><a href="${esc(c.path)}">${esc(c.name)}</a></li>`
+    )
+    .join('')}</ol></nav><a class="lang-pill" href="${alt}" lang="${other.lang}">${es ? 'English' : 'Español'}</a></div>`;
+
+  const featuredMedia = a.featuredImage
+    ? `<figure class="featured-media"><img src="${esc(a.featuredImage.src)}" alt="${esc(a.featuredImage.alt)}" loading="eager"></figure>`
+    : '';
+
+  const body = `${crumbNav}<article><p class="eyebrow">${es ? 'Centro de Conocimiento' : 'Knowledge Center'}</p><h1>${esc(a.title)}</h1><p class="byline">${esc(a.author)} · NMLS #${esc(a.authorNmls)}<br>${reviewedLine}</p>${featuredMedia}${a.sections
+    .map(
+      (s) =>
+        `<section><h2>${esc(s.heading)}</h2>${s.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}</section>`
+    )
+    .join('')}${related}<section><h2>${es ? 'Fuentes' : 'Sources'}</h2><ul class="sources">${a.sources
+    .map((s) => `<li><a href="${esc(s.url)}" rel="noopener noreferrer">${esc(s.label)}</a> (${esc(s.checkedOn)})</li>`)
+    .join('')}</ul></section><aside class="disclosure">${esc(a.disclosure)}</aside><div class="cta-box"><p>${es ? '¿Tiene preguntas sobre cómo esto aplica a su situación? Conversemos sin compromiso.' : 'Have questions about how this applies to your situation? Let’s talk through your options — no obligation.'}</p><a class="cta" href="${es ? '/free-consultation/ES' : '/free-consultation'}?utm_source=knowledge-center&amp;utm_medium=owned-content&amp;utm_campaign=${esc(a.id)}">${es ? 'Conversemos sobre tus opciones' : 'Discuss your mortgage options'}</a></div></article>`;
+
+  return shell(a.lang, a.title, a.description, url, body, extra, {
+    ogType: 'article',
+    ogImage,
+    publishedAt,
+    modifiedAt,
+  });
+}
+
+export function buildGuides(root = ROOT) {
+  const queue = loadQueue(root);
+  const receipts = released(root, queue);
+  const items = receipts.map((r) => ({ item: queue.find((x) => x.id === r.id), receipt: r }));
+  const output = path.join(root, 'dist/knowledge-center/articles');
+  rmSync(output, { recursive: true, force: true });
+  mkdirSync(output, { recursive: true });
+  const urls = [];
+
+  for (const { item, receipt } of items) {
+    for (const a of item.pair) {
+      const dir = path.join(root, 'dist', articlePath(a));
+      mkdirSync(dir, { recursive: true });
+      writeFileSync(
+        path.join(dir, 'index.html'),
+        renderArticle(a, item.pair.find((b) => b.lang !== a.lang), item.approval, receipt)
+      );
+      urls.push({ url: BASE + articlePath(a), date: latestModifiedAt(item.approval, receipt).slice(0, 10) });
+    }
+  }
+
+  for (const lang of ['en', 'es']) {
+    const es = lang === 'es';
+    const otherLang = es ? 'en' : 'es';
+    const title = es ? 'Guías hipotecarias' : 'Mortgage guides';
+    const desc = es
+      ? 'Guías hipotecarias revisadas por Infinite Home Lending para ayudarle a tomar decisiones informadas.'
+      : 'Reviewed mortgage guides from Infinite Home Lending to help you make informed home financing decisions.';
+    const list = items.flatMap(({ item }) => item.pair).filter((a) => a.lang === lang);
+    const url = `/knowledge-center/articles/${lang}`;
+    const altUrl = `/knowledge-center/articles/${otherLang}`;
+    const breadcrumbs = [
+      { name: es ? 'Inicio' : 'Home', path: es ? '/ES' : '/' },
+      { name: es ? 'Centro de Conocimiento' : 'Knowledge Center', path: '/knowledge-center' },
+      { name: title, path: url },
+    ];
+    const extra =
+      (list.length ? '' : '<meta name="robots" content="noindex,follow">') +
+      `<link rel="alternate" hreflang="${lang}" href="${BASE}${url}">` +
+      `<link rel="alternate" hreflang="${otherLang}" href="${BASE}${altUrl}">` +
+      jsonLd(buildBreadcrumbSchema(breadcrumbs));
+
+    const crumbNav = `<div class="crumb-bar"><nav aria-label="Breadcrumb"><ol class="crumb-list">${breadcrumbs
+      .map((c, idx) =>
+        idx === breadcrumbs.length - 1
+          ? `<li aria-current="page">${esc(c.name)}</li>`
+          : `<li><a href="${esc(c.path)}">${esc(c.name)}</a></li>`
+      )
+      .join('')}</ol></nav><a class="lang-pill" href="${altUrl}" lang="${otherLang}">${es ? 'English' : 'Español'}</a></div>`;
+
+    const body = `${crumbNav}<p class="eyebrow">${es ? 'Centro de Conocimiento' : 'Knowledge Center'}</p><h1>${title}</h1><p>${es ? 'Información clara y revisada para tomar decisiones hipotecarias con confianza.' : 'Clear, reviewed guidance for confident home financing decisions.'}</p>${list
+      .map(
+        (a) =>
+          `<article class="article-card"><h2><a href="${articlePath(a)}">${esc(a.title)}</a></h2><p>${esc(a.description)}</p></article>`
+      )
+      .join('')}<div class="cta-box"><p>${es ? '¿Prefiere hablar directamente con un asesor?' : 'Prefer to talk directly with an advisor?'}</p><a class="cta" href="${es ? '/free-consultation/ES' : '/free-consultation'}">${es ? 'Conversemos' : 'Start a conversation'}</a></div>`;
+
+    const dir = path.join(output, lang);
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(path.join(dir, 'index.html'), shell(lang, title, desc, url, body, extra, { ogType: 'website' }));
+    if (list.length) urls.push({ url: BASE + url });
+  }
+
+  const sitemap = path.join(root, 'dist/sitemap.xml');
+  let xml = readFileSync(sitemap, 'utf8');
+  if (!xml.includes('</urlset>')) throw Error('Missing sitemap urlset');
+  for (const u of urls) {
+    if (!xml.includes(`<loc>${esc(u.url)}</loc>`)) {
+      xml = xml.replace(
+        '</urlset>',
+        `<url><loc>${esc(u.url)}</loc>${u.date ? `<lastmod>${u.date}</lastmod>` : ''}</url>\n</urlset>`
+      );
+    }
+  }
+  writeFileSync(sitemap, xml);
+  return items.length;
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  switch (process.argv[2]) {
+    case 'release':
+      console.log(`Release records: ${releaseDue().length}`);
+      break;
+    case 'revise': {
+      const id = process.argv[3];
+      if (!id) throw Error('Usage: node scripts/knowledge-publishing.mjs revise <article-id>');
+      const r = reviseRelease(id);
+      console.log(`Revised ${r.id} -> ${r.contentSha256} (${r.lastRevisedAt})`);
+      break;
+    }
+    case 'build':
+      console.log(`Built ${buildGuides()} bilingual topics`);
+      break;
+    case 'hash':
+      for (const x of loadQueue()) console.log(x.id, digest(x.pair));
+      break;
+    default:
+      throw Error('Use build, release, revise <id>, or hash');
+  }
 }
