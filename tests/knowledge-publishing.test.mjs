@@ -270,3 +270,16 @@ test('corporate article template has branded responsive hero, fallback photo, li
   }
   assert.ok(existsSync(new URL('../public/knowledge/mortgage-guides-couple.webp',import.meta.url)));
 });
+
+test('static bilingual guides load the IHL website fonts and use the Knowledge Center type scale',()=>{
+  const p=pair(), reviewed=approval(p);
+  for(const a of p){
+    const html=renderArticle(a,p.find(b=>b.lang!==a.lang),reviewed);
+    assert.match(html,/rel="stylesheet" href="https:\/\/fonts\.googleapis\.com\/css2\?family=Cormorant\+Garamond/);
+    assert.match(html,/family=Inter:wght@300;400;500;600;700/);
+    assert.match(html,/html\{font-size:clamp\(14px,1\.4vw,16px\)/);
+    assert.match(html,/editorial-hero h1\{font-family:var\(--font-heading\);font-size:2\.35rem/);
+    assert.match(html,/editorial-hero h1\{font-size:3\.25rem/);
+    assert.match(html,/editorial-reading \.editorial-section p\{font-size:17px/);
+  }
+});
