@@ -121,3 +121,8 @@ Probing Soro's official RSS URL (`https://app.trysoro.com/api/rss/<token>`) retu
 2. Run `npm run verify:links`, `node --test tests/*.test.mjs`, `npx tsx --test tests/*.test.ts`, and `npm run build`.
 3. Validate in an isolated preview project (desktop + mobile, `/knowledge-center/articles/en`, `/es`, and HTTP `404` on nonexistent article slugs) before merging to `main`.
 4. For rollback of an infrastructure release, promote the prior `Ready` production deployment in Vercel. For urgent removal of a published article, remove only its receipt from `content/knowledge/releases.json`, rebuild, and deploy.
+
+### Corporate editorial template — December 5, 2026
+- IHL Knowledge Center guides use organizational authorship in visible publishing attribution and Article JSON-LD. Individual author/reviewer identities and exact approved content hashes remain in the review/release record; do not display personal bylines on corporate guides. This does not change the approval gate.
+- Both languages inherit the same responsive navy/gold editorial hero, locally hosted featured photograph or fallback, article-specific summary, linked section contents, highlighted opening section, Smart Tools navigation, sources, disclosures and attributed consultation CTA. Use an appropriate reviewed featured image when available; future personal thought-leadership needs its own explicitly approved presentation.
+- Content, approval and release ledger are unchanged by this renderer-only change. Do not treat design updates or daily cadence as evidence of search indexing, rankings, or leads.
