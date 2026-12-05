@@ -283,3 +283,16 @@ test('static bilingual guides load the IHL website fonts and use the Knowledge C
     assert.match(html,/editorial-reading \.editorial-section p\{font-size:17px/);
   }
 });
+
+test('verified Soro internal-link destinations render on both language editions without weakening the link allowlist',()=>{
+  const p=pair();
+  for (const a of p) a.relatedLinks=['/solutions','/how-we-work','/smart-tools'].map(href=>({href,label:'IHL resource'}));
+  const reviewed=approval(p);
+  assert.equal(validatePair(p,reviewed),true);
+  for (const a of p) {
+    const html=renderArticle(a,p.find(b=>b.lang!==a.lang),reviewed);
+    for (const href of ['/solutions','/how-we-work','/smart-tools']) assert.ok(html.includes('<a href="'+href+'">IHL resource</a>'));
+  }
+  p[0].relatedLinks.push({href:'/solutions/../admin',label:'Unsafe'});
+  assert.throws(()=>validatePair(p,approval(p)),/Unsupported related link/);
+});

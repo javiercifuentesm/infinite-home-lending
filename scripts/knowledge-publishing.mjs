@@ -10,7 +10,7 @@ const EDITORIAL_IMAGE = '/knowledge/mortgage-guides-couple.webp';
 const editorialImage = (a) => a.featuredImage?.src || a.ogImage || EDITORIAL_IMAGE;
 const PUBLISHER_LOGO = '/images/ihl-logo.png';
 const LOCAL_IMAGE_RE = /^\/[a-zA-Z0-9/_.-]+\.(?:jpg|jpeg|png|webp)$/i;
-const RELATED_PATHS = new Set(['/loan-solutions', '/about', '/ES', '/knowledge-center']);
+const RELATED_PATHS = new Set(['/loan-solutions', '/about', '/ES', '/knowledge-center', '/solutions', '/how-we-work', '/smart-tools']);
 const SHA256_RE = /^[a-f0-9]{64}$/;
 
 const safe = (s) => typeof s === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s);

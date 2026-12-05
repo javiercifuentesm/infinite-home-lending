@@ -1,7 +1,14 @@
 [
   {
     "id": "home-financing-works-dmv",
-    "contentSha256": "a58ed0d7c72f28fcfda775404b7f929ba27cb933b03f3e84481a393560092124",
-    "releasedAt": "2026-12-05T14:12:11.660Z"
+    "contentSha256": "90b5357dee8431dd7b2a072ff601714dfdd6685350ef1e686bf13bf422548c26",
+    "releasedAt": "2026-12-05T14:12:11.660Z",
+    "previousReleases": [
+      {
+        "contentSha256": "a58ed0d7c72f28fcfda775404b7f929ba27cb933b03f3e84481a393560092124",
+        "recordedAt": "2026-12-05T14:12:11.660Z"
+      }
+    ],
+    "lastRevisedAt": "2026-12-05T21:37:36.182Z"
   }
 ]

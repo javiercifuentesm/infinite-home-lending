@@ -1,8 +1,18 @@
 {
   "id": "home-financing-works-dmv",
-  "contentSha256": "a58ed0d7c72f28fcfda775404b7f929ba27cb933b03f3e84481a393560092124",
+  "contentSha256": "90b5357dee8431dd7b2a072ff601714dfdd6685350ef1e686bf13bf422548c26",
   "reviewedBy": "Javier Cifuentes",
   "approvalEvidence": "IHL Soro Pilot 001 editorial approval and author confirmation, December 4, 2026",
   "approvedAt": "2026-12-04T17:52:40.624Z",
-  "publishAt": "2026-12-05T14:00:00Z"
+  "publishAt": "2026-12-05T14:00:00Z",
+  "initialContentSha256": "a58ed0d7c72f28fcfda775404b7f929ba27cb933b03f3e84481a393560092124",
+  "revisions": [
+    {
+      "contentSha256": "90b5357dee8431dd7b2a072ff601714dfdd6685350ef1e686bf13bf422548c26",
+      "reviewedBy": "Javier Cifuentes",
+      "approvalEvidence": "IHL Pilot 001 Cornerstone Review V2, exact bilingual revision approved December 5, 2026",
+      "reason": "Expand the approved guide to the IHL cornerstone editorial standard using Soro recommendations",
+      "revisedAt": "2026-12-05T21:37:35.681Z"
+    }
+  ]
 }
