@@ -37,7 +37,9 @@ test('article HTML emits BreadcrumbList, enriched Article JSON-LD, Open Graph, T
   assert.equal(articleLd.publisher.logo['@type'],'ImageObject');
   assert.equal(articleLd.publisher.logo.url,'https://www.infinitehomelending.com/images/ihl-logo.png');
   assert.equal(articleLd.author.identifier.propertyID,'NMLS');
-  assert.equal(articleLd.author.identifier.value,'123');
+  assert.equal(articleLd.author.identifier.value,'2831765');
+  assert.equal(articleLd.author['@type'],'Organization');
+  assert.equal(articleLd.author.name,'Infinite Home Lending, L.L.C.');
   assert.equal(articleLd.datePublished,'2026-11-20T14:00:00Z');
   assert.equal(articleLd.dateModified,'2026-11-20T14:00:00Z');
   assert.ok(Date.parse(articleLd.dateModified)>=Date.parse(articleLd.datePublished),'dateModified never precedes datePublished');
@@ -53,7 +55,7 @@ test('article HTML emits BreadcrumbList, enriched Article JSON-LD, Open Graph, T
     /property="og:locale" content="en_US"/,
     /property="og:locale:alternate" content="es_US"/,
     /property="og:url" content="https:\/\/www\.infinitehomelending\.com\/knowledge-center\/articles\/en\/credit-guide-en"/,
-    /property="og:image" content="https:\/\/www\.infinitehomelending\.com\/knowledge\/knowledge-entry\.jpg"/,
+    /property="og:image" content="https:\/\/www\.infinitehomelending\.com\/knowledge\/mortgage-guides-couple\.webp"/,
     /property="article:published_time" content="2026-11-20T14:00:00Z"/,
     /name="twitter:card" content="summary_large_image"/,
     /src="\/ihl-analytics\.js"/,
@@ -248,4 +250,23 @@ test('end-to-end synthetic bilingual article lifecycle: import, review, approval
     rmSync(dir,{recursive:true,force:true});
     rmSync(privateStaging,{recursive:true,force:true});
   }
+});
+
+test('corporate article template has branded responsive hero, fallback photo, linked contents and no personal byline in either language',()=>{
+  const p=pair(), reviewed=approval(p);
+  for(const a of p){
+    const html=renderArticle(a,p.find(b=>b.lang!==a.lang),reviewed);
+    const body=html.split('<body>')[1];
+    assert.match(body, /class="editorial-hero"/);
+    assert.match(body, /class="editorial-contents"/);
+    assert.match(body, /href="#section-1"/);
+    assert.match(body, /id="section-1"/);
+    assert.match(body, /class="editorial-publisher"><a href="\/about">Infinite Home Lending/);
+    assert.match(body, /src="\/knowledge\/mortgage-guides-couple.webp"/);
+    assert.match(body, /href="\/smart-tools"/);
+    assert.doesNotMatch(body, /class="byline"|Reviewed by|Revisado por/);
+    assert.ok(!body.includes('NMLS #'+a.authorNmls));
+    assert.match(body, /NMLS #2831765/);
+  }
+  assert.ok(existsSync(new URL('../public/knowledge/mortgage-guides-couple.webp',import.meta.url)));
 });
