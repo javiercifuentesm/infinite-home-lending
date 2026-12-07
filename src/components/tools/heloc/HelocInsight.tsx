@@ -22,7 +22,7 @@ export function HelocInsight({ inputs, results, activeUse }: Props) {
     text = t("tool.heloc.insight.cliffHigh")
       .replace("{io}", fmt(ioPmt))
       .replace("{pi}", fmt(piPmtVal))
-      .replace("{pct}", String(cliffPct));
+      .replace("{pct}", String(Math.round(cliffPct)));
   } else if (activeUse === "debt" && rate > 9) {
     const thresh = (rate + 3).toFixed(2);
     text = t("tool.heloc.insight.debtHighRate")

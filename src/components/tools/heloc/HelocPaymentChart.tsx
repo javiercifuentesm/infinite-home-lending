@@ -109,6 +109,7 @@ export function HelocPaymentChart({ results, chartKey }: Props) {
   return (
     <div>
       <h3 className="font-[Georgia,serif] text-lg font-medium text-[#0B2A4A]">{payChartTitle}</h3>
+      <p className="mt-2 text-[12px] leading-relaxed text-[var(--color-text-tertiary)]">{t("tool.heloc.payChart.note")}</p>
       <div className="mt-3 flex flex-wrap gap-6 text-[11px] text-[#888780]">
         <span className="inline-flex items-center gap-2">
           <span className="inline-block h-2.5 w-2.5 rounded-sm" style={{ background: GOLD }} aria-hidden />

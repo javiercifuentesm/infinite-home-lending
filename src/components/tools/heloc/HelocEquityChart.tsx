@@ -115,6 +115,7 @@ export function HelocEquityChart({ results, chartKey }: Props) {
   return (
     <div>
       <h3 className="font-[Georgia,serif] text-lg font-medium text-[#0B2A4A]">{eqChartTitle}</h3>
+      <p className="mt-2 text-[12px] leading-relaxed text-[var(--color-text-tertiary)]">{t("tool.heloc.eqChart.note")}</p>
       <div className="mt-3 flex flex-wrap gap-6 text-[11px] text-[#888780]">
         <span className="inline-flex items-center gap-2">
           <span className="inline-block h-2.5 w-2.5 rounded-sm bg-[#3B6D11]" aria-hidden />
