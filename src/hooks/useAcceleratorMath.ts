@@ -219,7 +219,9 @@ export function runCalculation(inputs: AcceleratorInputs): AcceleratorResult {
   }
 
   const monthsSaved = Math.max(0, base.months - accel.months);
-  const intSaved = Math.max(0, base.totalInterest - accel.totalInterest);
+  const baseInterest = Math.round(base.totalInterest * 100) / 100;
+  const accelInterest = Math.round(accel.totalInterest * 100) / 100;
+  const intSaved = Math.max(0, baseInterest - accelInterest);
 
   return {
     valid: true,
@@ -231,8 +233,8 @@ export function runCalculation(inputs: AcceleratorInputs): AcceleratorResult {
     paidClamped,
     elapsedYears: paidClamped,
     seasoned: paidClamped > 0,
-    totalCostBase: principal + base.totalInterest,
-    totalCostAccel: principal + accel.totalInterest,
+    totalCostBase: principal + baseInterest,
+    totalCostAccel: principal + accelInterest,
   };
 }
 

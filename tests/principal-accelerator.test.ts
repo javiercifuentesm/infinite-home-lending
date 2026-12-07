@@ -48,6 +48,7 @@ test("B: immediate lump sum is included once in total principal and interest", (
   assert.equal(result.accel.months, 334);
   cents(result.accel.totalInterest, 474007.74, "lump interest");
   cents(result.totalCostAccel, 874007.74, "total including lump once");
+  cents(result.intSaved, 59973.52, "savings agrees with rounded interest");
   assert.notEqual(Number(result.totalCostAccel.toFixed(2)), 884007.74);
   assert.equal(result.accel.lumpApplied, 10000);
   assert.equal(result.base.payment.toFixed(2), result.accel.payment.toFixed(2));

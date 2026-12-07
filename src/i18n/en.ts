@@ -639,6 +639,7 @@ export const en = {
   // Accelerator slider (Principal Accelerator)
   "tool.accelerator.slider.title": "Extra payment toward principal",
   "tool.accelerator.slider.ariaLabel": "Extra payment amount",
+  "tool.accelerator.slider.amountHint": "Type any amount, including more than $2,000. The slider adjusts amounts up to $2,000.",
   "tool.accelerator.freq.monthly": "Monthly",
   "tool.accelerator.freq.biweekly": "Bi-weekly",
   "tool.accelerator.freq.annual": "Annual lump sum",

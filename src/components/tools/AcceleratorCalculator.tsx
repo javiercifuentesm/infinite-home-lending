@@ -63,50 +63,52 @@ export default function AcceleratorCalculator() {
         <AcceleratorInputs inputs={inputs} onChange={setInputs} />
         <AcceleratorSlider inputs={inputs} onChange={setInputs} />
 
-        {valid ? null : (
+        {valid ? (
+          <>
+            <AcceleratorWowStrip
+              monthsSaved={monthsSaved}
+              payoffMonths={accel.months}
+              elapsedYears={elapsedYears}
+              intSaved={intSaved}
+            />
+
+            <AcceleratorCharts base={base} accel={accel} chartKey={chartKey} elapsedYears={paidClamped} />
+
+            <AcceleratorCompare
+              base={base}
+              accel={accel}
+              extraAmt={inputs.extra}
+              freq={inputs.freq}
+              totalCostBase={totalCostBase}
+              totalCostAccel={totalCostAccel}
+              seasoned={seasoned}
+            />
+
+            <AcceleratorMilestones
+              monthsSaved={monthsSaved}
+              intSaved={intSaved}
+              base={base}
+              accel={accel}
+              principal={inputs.bal}
+              rate={inputs.rate}
+              termMonths={termMonths}
+              extraAmt={inputs.extra}
+              freq={inputs.freq}
+            />
+
+            <AcceleratorInsight
+              extraAmt={inputs.extra}
+              monthsSaved={monthsSaved}
+              intSaved={intSaved}
+              basePayment={base.payment}
+              freq={inputs.freq}
+            />
+          </>
+        ) : (
           <p className="rounded-lg border border-[#A32D2D]/30 bg-[#A32D2D]/5 px-4 py-3 text-sm leading-relaxed text-[#A32D2D]" role="alert">
             {t("tool.accelerator.validation")}
           </p>
         )}
-
-        <AcceleratorWowStrip
-          monthsSaved={monthsSaved}
-          payoffMonths={accel.months}
-          elapsedYears={elapsedYears}
-          intSaved={intSaved}
-        />
-
-        <AcceleratorCharts base={base} accel={accel} chartKey={chartKey} elapsedYears={paidClamped} />
-
-        <AcceleratorCompare
-          base={base}
-          accel={accel}
-          extraAmt={inputs.extra}
-          freq={inputs.freq}
-          totalCostBase={totalCostBase}
-          totalCostAccel={totalCostAccel}
-          seasoned={seasoned}
-        />
-
-        <AcceleratorMilestones
-          monthsSaved={monthsSaved}
-          intSaved={intSaved}
-          base={base}
-          accel={accel}
-          principal={inputs.bal}
-          rate={inputs.rate}
-          termMonths={termMonths}
-          extraAmt={inputs.extra}
-          freq={inputs.freq}
-        />
-
-        <AcceleratorInsight
-          extraAmt={inputs.extra}
-          monthsSaved={monthsSaved}
-          intSaved={intSaved}
-          basePayment={base.payment}
-          freq={inputs.freq}
-        />
 
         <AcceleratorCTA />
 

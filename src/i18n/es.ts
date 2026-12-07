@@ -640,6 +640,7 @@ export const es = {
   // Accelerator slider (Principal Accelerator)
   "tool.accelerator.slider.title": "Pago adicional al capital",
   "tool.accelerator.slider.ariaLabel": "Monto de pago adicional",
+  "tool.accelerator.slider.amountHint": "Escriba cualquier monto, incluso más de $2,000. El control deslizante ajusta montos hasta $2,000.",
   "tool.accelerator.freq.monthly": "Mensual",
   "tool.accelerator.freq.biweekly": "Quincenal",
   "tool.accelerator.freq.annual": "Suma anual",
