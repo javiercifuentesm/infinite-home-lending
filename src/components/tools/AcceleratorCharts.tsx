@@ -21,9 +21,10 @@ type Props = {
   base: ScheduleResult;
   accel: ScheduleResult;
   chartKey: string;
+  elapsedYears?: number;
 };
 
-export function AcceleratorCharts({ base, accel, chartKey }: Props) {
+export function AcceleratorCharts({ base, accel, chartKey, elapsedYears = 0 }: Props) {
   const { t } = useLanguage();
   const legendWithout = t("tool.accelerator.compare.without");
   const legendWith = t("tool.accelerator.compare.with");
@@ -184,6 +185,9 @@ export function AcceleratorCharts({ base, accel, chartKey }: Props) {
           <Line data={balanceData} options={chartOptions as never} />
         </div>
       </div>
+      {elapsedYears > 0 ? (
+        <p className="text-[13px] leading-relaxed text-[var(--color-text-tertiary)]">{t("tool.accelerator.charts.fromToday")}</p>
+      ) : null}
     </div>
   );
 }

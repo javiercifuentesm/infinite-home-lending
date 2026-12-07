@@ -27,7 +27,7 @@ export function AcceleratorSlider({ inputs, onChange }: Props) {
     <div className="rounded-xl border border-[var(--color-border-tertiary)] bg-white p-4 shadow-sm sm:p-5">
       <div className="flex flex-col gap-2 sm:flex-row sm:items-start sm:justify-between">
         <h3 className="font-[Georgia,serif] text-lg font-medium text-[#0B2A4A]">{t("tool.accelerator.slider.title")}</h3>
-        <span className="inline-flex max-w-full rounded-lg bg-[var(--color-background-secondary)] px-2.5 py-1 text-[11px] font-medium text-[#0B2A4A]">
+        <span className="inline-flex max-w-full rounded-lg bg-[var(--color-background-secondary)] px-2.5 py-1 text-left text-xs font-medium leading-snug text-[#0B2A4A]">
           {badge}
         </span>
       </div>
@@ -59,7 +59,7 @@ export function AcceleratorSlider({ inputs, onChange }: Props) {
               key={id}
               type="button"
               onClick={() => patch({ freq: id })}
-              className={`min-h-[40px] rounded-lg border px-3 py-2 text-[12px] font-semibold transition-colors sm:px-4 sm:text-[13px] ${
+              className={`min-h-11 rounded-lg border px-3 py-2 text-sm font-semibold leading-snug transition-colors sm:px-4 ${
                 active
                   ? "border-[#0B2A4A] bg-[#0B2A4A] text-white"
                   : "border-[var(--color-border-tertiary)] bg-[var(--color-background-secondary)] text-[var(--color-text-tertiary)] hover:border-[#0B2A4A]/30"
@@ -70,6 +70,7 @@ export function AcceleratorSlider({ inputs, onChange }: Props) {
           );
         })}
       </div>
+      <p className="mt-4 text-[13px] leading-relaxed text-[var(--color-text-tertiary)]">{t("tool.accelerator.timingNote")}</p>
     </div>
   );
 }

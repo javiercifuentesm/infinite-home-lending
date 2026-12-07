@@ -45,8 +45,8 @@ export function AcceleratorInputs({ inputs, onChange }: Props) {
   return (
     <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
       <label className="block">
-        <span className="mb-1 block text-[11px] font-bold uppercase tracking-wide text-[var(--color-text-tertiary)]">
-          Loan balance ($)
+        <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-[var(--color-text-tertiary)]">
+          {t("tool.accelerator.input.bal")}
         </span>
         <div className="relative">
           <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[13px] text-slate-400">$</span>
@@ -77,7 +77,7 @@ export function AcceleratorInputs({ inputs, onChange }: Props) {
         </div>
       </label>
       <label className="block">
-        <span className="mb-1 block text-[11px] font-bold uppercase tracking-wide text-[var(--color-text-tertiary)]">
+        <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-[var(--color-text-tertiary)]">
           {t("tool.accelerator.input.rate")}
         </span>
         <div className="relative">
@@ -87,13 +87,17 @@ export function AcceleratorInputs({ inputs, onChange }: Props) {
             type="number"
             step={0.05}
             className="w-full rounded-lg border border-[var(--color-border-tertiary)] px-3 py-2.5 pr-7 text-[15px] tabular-nums text-[#0B2A4A] outline-none focus:ring-2 focus:ring-[#C6A15B]/40"
+            min={0}
             value={inputs.rate}
-            onChange={(e) => patch({ rate: num(e.target.value, inputs.rate) })}
+            onChange={(e) => {
+              const next = num(e.target.value, inputs.rate);
+              patch({ rate: next < 0 ? 0 : next });
+            }}
           />
         </div>
       </label>
       <label className="block">
-        <span className="mb-1 block text-[11px] font-bold uppercase tracking-wide text-[var(--color-text-tertiary)]">
+        <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-[var(--color-text-tertiary)]">
           {t("tool.accelerator.input.term")}
         </span>
         <input
@@ -113,7 +117,7 @@ export function AcceleratorInputs({ inputs, onChange }: Props) {
         />
       </label>
       <label className="block">
-        <span className="mb-1 block text-[11px] font-bold uppercase tracking-wide text-[var(--color-text-tertiary)]">
+        <span className="mb-1 block text-xs font-bold uppercase tracking-wide text-[var(--color-text-tertiary)]">
           {t("tool.accelerator.input.paid")}
         </span>
         <input
@@ -129,7 +133,10 @@ export function AcceleratorInputs({ inputs, onChange }: Props) {
             patch({ paid: Math.max(0, Math.min(paidMax, p)) });
           }}
         />
-        <p className="mt-1 text-[11px] text-[var(--color-text-tertiary)]">{t("tool.accelerator.input.paidNote")}</p>
+        <p className="mt-1 text-xs leading-snug text-[var(--color-text-tertiary)]">{t("tool.accelerator.input.paidNote")}</p>
+        {inputs.paid > 0 ? (
+          <p className="mt-2 text-[13px] leading-relaxed text-[#0B2A4A]">{t("tool.accelerator.input.seasonedNote")}</p>
+        ) : null}
       </label>
     </div>
   );
