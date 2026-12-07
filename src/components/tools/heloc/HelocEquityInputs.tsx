@@ -59,6 +59,7 @@ export function HelocEquityInputs({ inputs, onChange }: Props) {
             <option value={680}>{t("tool.heloc.equity.credit680")}</option>
             <option value={640}>{t("tool.heloc.equity.credit640")}</option>
           </select>
+          <p className="mt-1.5 text-[13px] text-[var(--color-text-tertiary)]">{t("tool.heloc.equity.creditNote")}</p>
         </label>
       </div>
     </div>

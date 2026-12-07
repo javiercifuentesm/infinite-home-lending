@@ -12,7 +12,7 @@ export function HelocCliffCallout({ results }: Props) {
     .replace("{io}", fmt(ioPmt))
     .replace("{pi}", fmt(piPmtVal))
     .replace("{cliff}", fmt(cliffAmount))
-    .replace("{pct}", String(cliffPct));
+    .replace("{pct}", String(Math.round(cliffPct)));
 
   return (
     <div

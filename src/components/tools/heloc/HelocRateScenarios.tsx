@@ -17,6 +17,7 @@ export function HelocRateScenarios({ results }: Props) {
   return (
     <div>
       <h3 className="font-[Georgia,serif] text-lg font-medium text-[#0B2A4A]">{t("tool.heloc.scenarios.title")}</h3>
+      <p className="mt-2 text-[12px] leading-relaxed text-[var(--color-text-tertiary)]">{t("tool.heloc.scenarios.note")}</p>
       <div className="mt-4 grid grid-cols-1 gap-4 min-[500px]:grid-cols-3">
         <div className="rounded-xl p-5" style={{ background: "var(--color-background-success)" }}>
           <p className="text-[11px] font-semibold uppercase tracking-wide text-[#3B6D11]">{t("tool.heloc.scenarios.down15")}</p>

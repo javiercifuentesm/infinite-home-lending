@@ -51,15 +51,27 @@ export default function HelocCalculator() {
         <HelocTermInputs inputs={inputs} onChange={setInputs} />
         <HelocUseCaseSelector activeUse={activeUse} onChange={setActiveUse} />
 
-        <HelocEquityHero inputs={inputs} results={results} />
-        <HelocMetrics results={results} />
-        <HelocRateScenarios results={results} />
-        <HelocCliffCallout results={results} />
-        <HelocPaymentChart results={results} chartKey={chartKey} />
-        <HelocEquityChart results={results} chartKey={chartKey} />
-        <HelocComparison results={results} />
-        <HelocUseCaseVerdict activeUse={activeUse} rate={results.rate} />
-        <HelocInsight inputs={inputs} results={results} activeUse={activeUse} />
+        <p className="text-[12px] leading-relaxed text-[var(--color-text-tertiary)]">{t("tool.heloc.assumptions")}</p>
+
+        {results.valid ? (
+          <>
+            <HelocEquityHero inputs={inputs} results={results} />
+            <HelocMetrics results={results} />
+            <HelocRateScenarios results={results} />
+            <HelocCliffCallout results={results} />
+            <HelocPaymentChart results={results} chartKey={chartKey} />
+            <HelocEquityChart results={results} chartKey={chartKey} />
+            <HelocComparison results={results} />
+            <p className="text-[12px] leading-relaxed text-[var(--color-text-tertiary)]">{t("tool.heloc.risk")}</p>
+            <HelocUseCaseVerdict activeUse={activeUse} rate={results.rate} />
+            <HelocInsight inputs={inputs} results={results} activeUse={activeUse} />
+          </>
+        ) : (
+          <p role="alert" className="text-[13px] font-medium leading-relaxed text-[#854F0B]">
+            {t("tool.heloc.validation")}
+          </p>
+        )}
+
         <HelocCTA />
 
         <p className="text-center text-[10px] leading-relaxed text-[var(--color-text-tertiary)]">{t("tool.heloc.disclaimer")}</p>

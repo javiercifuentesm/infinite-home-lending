@@ -35,7 +35,7 @@ export const PAGE_METADATA = {
   helocPlanner: {
     title: "HELOC Planner",
     description:
-      "Estimate HELOC limits, rate scenarios, and payment cliffs for MD, DC, and VA homeowners. Compare HELOC vs equity loan vs cash-out refi for your specific goal.",
+      "Educational estimate of a modeled HELOC line, a payment cliff, and a hypothetical comparison with a home equity loan and a cash-out refinance. Not a loan offer or a qualification.",
     canonical: `${SITE}/tools/heloc-planner`,
     ogTitle: "HELOC Planner — Infinite Home Lending",
   },
