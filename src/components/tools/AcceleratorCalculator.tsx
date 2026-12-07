@@ -27,17 +27,17 @@ export default function AcceleratorCalculator() {
   });
 
   const {
+    valid,
     base,
     accel,
     monthsSaved,
-    yearsSaved,
-    moSaved,
     intSaved,
-    basePayoff,
-    accelPayoff,
-    effectiveReturn,
     termMonths,
     paidClamped,
+    elapsedYears,
+    seasoned,
+    totalCostBase,
+    totalCostAccel,
   } = results;
 
   const chartKey = useMemo(() => JSON.stringify(inputs), [inputs]);
@@ -63,55 +63,58 @@ export default function AcceleratorCalculator() {
         <AcceleratorInputs inputs={inputs} onChange={setInputs} />
         <AcceleratorSlider inputs={inputs} onChange={setInputs} />
 
-        <AcceleratorWowStrip
-          yearsSaved={yearsSaved}
-          moSaved={moSaved}
-          intSaved={intSaved}
-          accelPayoff={accelPayoff}
-          paidYrs={paidClamped}
-        />
+        {valid ? (
+          <>
+            <AcceleratorWowStrip
+              monthsSaved={monthsSaved}
+              payoffMonths={accel.months}
+              elapsedYears={elapsedYears}
+              intSaved={intSaved}
+            />
 
-        <AcceleratorCharts base={base} accel={accel} chartKey={chartKey} />
+            <AcceleratorCharts base={base} accel={accel} chartKey={chartKey} elapsedYears={paidClamped} />
 
-        <AcceleratorCompare
-          base={base}
-          accel={accel}
-          principal={inputs.bal}
-          extraAmt={inputs.extra}
-          freq={inputs.freq}
-          basePayoff={basePayoff}
-          accelPayoff={accelPayoff}
-        />
+            <AcceleratorCompare
+              base={base}
+              accel={accel}
+              extraAmt={inputs.extra}
+              freq={inputs.freq}
+              totalCostBase={totalCostBase}
+              totalCostAccel={totalCostAccel}
+              seasoned={seasoned}
+            />
 
-        <AcceleratorMilestones
-          monthsSaved={monthsSaved}
-          yearsSaved={yearsSaved}
-          moSaved={moSaved}
-          intSaved={intSaved}
-          effectiveReturn={effectiveReturn}
-          basePayoff={basePayoff}
-          accelPayoff={accelPayoff}
-          base={base}
-          accel={accel}
-          principal={inputs.bal}
-          rate={inputs.rate}
-          termMonths={termMonths}
-          extraAmt={inputs.extra}
-          freq={inputs.freq}
-        />
+            <AcceleratorMilestones
+              monthsSaved={monthsSaved}
+              intSaved={intSaved}
+              base={base}
+              accel={accel}
+              principal={inputs.bal}
+              rate={inputs.rate}
+              termMonths={termMonths}
+              extraAmt={inputs.extra}
+              freq={inputs.freq}
+            />
 
-        <AcceleratorInsight
-          extraAmt={inputs.extra}
-          monthsSaved={monthsSaved}
-          intSaved={intSaved}
-          yearsSaved={yearsSaved}
-          basePayment={base.payment}
-          freq={inputs.freq}
-        />
+            <AcceleratorInsight
+              extraAmt={inputs.extra}
+              monthsSaved={monthsSaved}
+              intSaved={intSaved}
+              basePayment={base.payment}
+              freq={inputs.freq}
+            />
+          </>
+        ) : (
+          <p className="rounded-lg border border-[#A32D2D]/30 bg-[#A32D2D]/5 px-4 py-3 text-sm leading-relaxed text-[#A32D2D]" role="alert">
+            {t("tool.accelerator.validation")}
+          </p>
+        )}
 
         <AcceleratorCTA />
 
-        <p className="text-center text-[11px] leading-relaxed text-[var(--color-text-tertiary)]">{t("tool.accelerator.disclaimer")}</p>
+        <p className="px-1 text-left text-[13px] leading-relaxed text-[var(--color-text-tertiary)] sm:text-center">
+          {t("tool.accelerator.disclaimer")}
+        </p>
       </section>
     </div>
   );
