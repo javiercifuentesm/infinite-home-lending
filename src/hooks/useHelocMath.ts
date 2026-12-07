@@ -47,9 +47,6 @@ export type HelocResult = {
   cashRate: number;
   cashPmt: number;
   cashTotalInt: number;
-  /** Lower modeled interest under the stated assumptions. Not a recommendation. */
-  helocWins: boolean;
-  heWins: boolean;
   schedule: ScheduleRow[];
   totalMonths: number;
   drawYrs: number;
@@ -128,6 +125,11 @@ export function chartYFmt(v: number): string {
   return "$" + Math.round(v);
 }
 
+/** A percent increase is undefined when the draw-period payment is zero. */
+export function cliffShowsPercent(ioPmt: number): boolean {
+  return ioPmt > 0.005;
+}
+
 export function fmtPct(n: number): string {
   if (!Number.isFinite(n)) return "0%";
   return `${displayCents(n).toFixed(2)}%`;
@@ -170,8 +172,6 @@ function emptyResult(inputs: HelocInputs): HelocResult {
     cashRate: 0,
     cashPmt: 0,
     cashTotalInt: 0,
-    helocWins: false,
-    heWins: false,
     schedule: [],
     totalMonths: 0,
     drawYrs: inputs.drawYrs,
@@ -244,9 +244,6 @@ export function runCalculation(inputs: HelocInputs & { cltvPct?: number }): Helo
   const cashPmt = piPmt(cashBalance, cashRate, CASH_MONTHS);
   const cashTotalInt = cashPmt * CASH_MONTHS - cashBalance;
 
-  const helocWins = totalInt <= heTotalInt && totalInt <= cashTotalInt;
-  const heWins = heTotalInt < totalInt && heTotalInt <= cashTotalInt;
-
   const drawMonths = drawYrs * 12;
   const totalMonths = drawMonths + repayMonths;
   const r = rate / 100 / 12;
@@ -255,14 +252,22 @@ export function runCalculation(inputs: HelocInputs & { cltvPct?: number }): Helo
 
   for (let mo = 1; mo <= totalMonths; mo++) {
     const inDraw = mo <= drawMonths;
-    const pmt = inDraw ? ioPmt : piPmtVal;
-    if (!inDraw && actualDraw > 0) {
-      const intP = helBal * r;
-      const prinP = pmt - intP;
-      helBal = helBal - prinP;
-      if (helBal < 0.005) helBal = 0;
-    } else if (inDraw) {
+    let pmt = inDraw ? ioPmt : piPmtVal;
+    if (inDraw) {
       helBal = actualDraw;
+    } else if (actualDraw > 0) {
+      const intP = helBal * r;
+      const payoff = helBal + intP;
+      const isLast = mo === totalMonths;
+      if (isLast || pmt >= payoff - 1e-8) {
+        pmt = payoff;
+        helBal = 0;
+      } else {
+        helBal = helBal - (pmt - intP);
+      }
+    } else {
+      pmt = 0;
+      helBal = 0;
     }
     schedule.push({
       mo,
@@ -295,8 +300,6 @@ export function runCalculation(inputs: HelocInputs & { cltvPct?: number }): Helo
     cashRate,
     cashPmt,
     cashTotalInt,
-    helocWins,
-    heWins,
     schedule,
     totalMonths,
     drawYrs,

@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
+  cliffShowsPercent,
   defaultHelocInputs,
   displayCents,
   fmt,
@@ -9,6 +10,7 @@ import {
   piPmt,
   runCalculation,
   totalInterest,
+  type HelocResult,
   type HelocInputs,
 } from "../src/hooks/useHelocMath.ts";
 
@@ -77,6 +79,52 @@ test("a draw above the modeled line is identified and is not the amount amortize
   assert.notEqual(displayCents(over.totalInt), displayCents(totalInterest(200000, 8, 10, 20)));
   assert.equal(over.ioPmt, interestOnlyPmt(162000, 8));
   assert.equal(over.schedule[0].helBal, 162000);
+});
+
+function reconcile(result: HelocResult) {
+  const r = result.rate / 100 / 12;
+  let bal = result.actualDraw;
+  let interest = 0;
+  let principal = 0;
+  for (const row of result.schedule) {
+    if (row.inDraw) {
+      interest += row.pmt;
+      assert.ok(Math.abs(row.helBal - result.actualDraw) < 1e-6);
+      assert.ok(Math.abs(row.pmt - result.ioPmt) < 1e-6);
+    } else {
+      const intP = bal * r;
+      const prinP = row.pmt - intP;
+      assert.ok(prinP <= bal + 1e-6, `principal ${prinP} exceeds balance ${bal}`);
+      interest += intP;
+      principal += prinP;
+      bal -= prinP;
+      assert.ok(Math.abs(bal - row.helBal) < 1e-4);
+    }
+  }
+  assert.equal(result.schedule.at(-1)?.helBal, 0);
+  assert.ok(Math.abs(bal) < 1e-6);
+  assert.ok(Math.abs(interest - result.totalInt) < 0.01, `chart interest ${interest} vs total ${result.totalInt}`);
+  assert.ok(Math.abs(principal - result.actualDraw) < 0.01, `principal ${principal}`);
+}
+
+test("$75,000 at 0% shows a dollar repayment change and a zero ending balance", () => {
+  const zeroRate = runCalculation(benchmark({ rate: 0 }));
+  assert.equal(zeroRate.valid, true);
+  assert.equal(zeroRate.ioPmt, 0);
+  assert.equal(fmt(zeroRate.ioPmt), "$0");
+  assert.equal(zeroRate.piPmtVal, 312.5);
+  assert.equal(fmt(zeroRate.piPmtVal), "$312.50");
+  assert.equal(zeroRate.totalInt, 0);
+  assert.equal(fmt(zeroRate.totalInt), "$0");
+  assert.equal(zeroRate.cliffAmount, 312.5);
+  assert.equal(cliffShowsPercent(zeroRate.ioPmt), false);
+  assert.equal(zeroRate.schedule.at(-1)?.helBal, 0);
+  assert.equal(zeroRate.schedule.at(-1)?.pmt, 312.5);
+  const repay = zeroRate.schedule.filter((row) => !row.inDraw);
+  assert.equal(repay.length, 240);
+  cents(repay.reduce((sum, row) => sum + row.pmt, 0), 75000, "repayment principal");
+  reconcile(zeroRate);
+  reconcile(runCalculation(benchmark()));
 });
 
 test("zero rate, zero draw, and a mortgage above the hypothetical limit stay finite", () => {
@@ -176,5 +224,29 @@ test("English and Spanish HELOC copy stays in parity and drops categorical claim
   assert.match(es, /tasa fija hipotética 0\.50 puntos/);
   assert.match(es, /tasa fija hipotética 1\.50 puntos/);
   assert.match(en, /not an approved credit line/i);
-  assert.match(es, /no una línea de crédito aprobada/i);
+  assert.match(es, /no es una línea de crédito aprobada/i);
+  assert.match(en, /Line-limit CLTV/);
+  assert.match(en, /After-draw CLTV is \{after\}/);
+  assert.match(es, /CLTV del límite de línea/);
+  assert.match(es, /El CLTV tras el retiro es \{after\}/);
+  assert.match(en, /Both the property value and the first-mortgage balance are held constant/);
+  assert.match(es, /Tanto el valor de la propiedad como el saldo de la primera hipoteca se mantienen constantes/);
+  assert.match(en, /incremental modeled draw of \{incremental\}/);
+  assert.match(en, /replacement balance of \{replacement\}/);
+  assert.match(es, /retiro incremental modelado de \{incremental\}/);
+  assert.match(es, /saldo de reemplazo de \{replacement\}/);
+  assert.match(en, /Lowest overall cost cannot be determined without the existing first-mortgage terms, fees, and a comparable timeframe/);
+  assert.match(es, /El costo total más bajo no se puede determinar sin los términos de la primera hipoteca existente, los cargos y un plazo comparable/);
+  assert.equal(/highlighted border|borde resaltado|lower modeled interest|interés modelado más bajo/i.test(lines(en) + lines(es)), false);
+  assert.equal(/\{pct\}/.test(lines(en).split("cliff.bodyDollar")[1]?.split("\n")[0] ?? ""), false);
+  assert.equal(/\{pct\}|0%/.test(
+    (lines(en).match(/"tool\.heloc\.cliff\.bodyDollar": "([^"]+)"/)?.[1] ?? "") +
+    (lines(es).match(/"tool\.heloc\.cliff\.bodyDollar": "([^"]+)"/)?.[1] ?? ""),
+  ), false);
+
+  const comparison = readFileSync(new URL("../src/components/tools/heloc/HelocComparison.tsx", import.meta.url), "utf8");
+  assert.equal(comparison.includes("#27500A"), false);
+  assert.equal(comparison.includes("#A32D2D"), false);
+  assert.equal(comparison.includes("border-2"), false);
+  assert.equal(comparison.includes("helocWins"), false);
 });

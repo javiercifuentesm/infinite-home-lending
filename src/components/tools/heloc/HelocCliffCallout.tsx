@@ -1,5 +1,5 @@
 import type { HelocResult } from "../../../hooks/useHelocMath";
-import { fmt } from "../../../hooks/useHelocMath";
+import { cliffShowsPercent, fmt } from "../../../hooks/useHelocMath";
 import { useLanguage } from "../../../i18n/LanguageContext";
 
 type Props = { results: HelocResult };
@@ -7,7 +7,8 @@ type Props = { results: HelocResult };
 export function HelocCliffCallout({ results }: Props) {
   const { t } = useLanguage();
   const { drawYrs, ioPmt, piPmtVal, cliffAmount, cliffPct } = results;
-  const body = t("tool.heloc.cliff.body")
+  const template = cliffShowsPercent(ioPmt) ? "tool.heloc.cliff.body" : "tool.heloc.cliff.bodyDollar";
+  const body = t(template)
     .replace("{drawYrs}", String(drawYrs))
     .replace("{io}", fmt(ioPmt))
     .replace("{pi}", fmt(piPmtVal))

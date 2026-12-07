@@ -12,7 +12,8 @@ export function HelocEquityHero({ inputs, results }: Props) {
   const { maxLine, equity, cltvAfter, equityRemaining, exceedsLimit, requestedDraw, actualDraw } = results;
   const basedLine = t("tool.heloc.hero.basedOn")
     .replace("{cltv}", String(inputs.cltv))
-    .replace("{value}", fmt(inputs.hv));
+    .replace("{value}", fmt(inputs.hv))
+    .replace("{after}", fmtPct(cltvAfter));
   const overLine = exceedsLimit
     ? t("tool.heloc.hero.overLimit").replace("{requested}", fmt(requestedDraw)).replace("{modeled}", fmt(actualDraw))
     : "";
