@@ -1,4 +1,4 @@
-import type { PowerMapInputs } from "../../../hooks/usePowerMapMath";
+import { DEFAULT_POWER_ASSUMPTIONS, type PowerAssumptions, type PowerMapInputs } from "../../../hooks/usePowerMapMath";
 import { useLanguage } from "../../../i18n/LanguageContext";
 import { DollarInput } from "../shared/FormattedInput";
 
@@ -16,6 +16,15 @@ export function PMFinancialInputs({ inputs, onChange }: Props) {
   const set = <K extends keyof PowerMapInputs>(key: K, value: PowerMapInputs[K]) =>
     onChange({ ...inputs, [key]: value });
 
+  const a = inputs.assumptions ?? DEFAULT_POWER_ASSUMPTIONS;
+  const setAssumption = (key: keyof PowerAssumptions, value: number, max: number, min = 0) =>
+    set("assumptions", { ...a, [key]: Math.max(min, Math.min(max, Number.isFinite(value) ? value : min)) });
+  const assumptionFields: { key: keyof PowerAssumptions; max: number; min?: number; step: number }[] = [
+    { key: "dtiPct", max: 50, min: 1, step: 1 }, { key: "downPct", max: 99, min: 1, step: .5 },
+    { key: "closingPct", max: 15, step: .5 }, { key: "taxPct", max: 10, step: .05 },
+    { key: "insurancePct", max: 10, step: .05 }, { key: "mortgageInsurancePct", max: 5, step: .05 },
+    { key: "monthlyHOA", max: 10000, step: 25 },
+  ];
   return (
     <section className="rounded-xl border border-slate-200/90 bg-white p-5 shadow-sm sm:p-6">
       <div className="mb-4 flex items-center gap-2">
@@ -78,6 +87,19 @@ export function PMFinancialInputs({ inputs, onChange }: Props) {
           <p className="mt-1 text-[11px] text-slate-500">{t("tool.pm.inputs.savingsRateNote")}</p>
         </div>
       </div>
+      <details open className="mt-5 rounded-lg border border-slate-200 bg-slate-50 p-4">
+        <summary className="cursor-pointer text-sm font-semibold text-[#0B2A4A]">{t("tool.pm.assumptions.title")}</summary>
+        <p className="my-3 text-xs text-slate-600">{t("tool.pm.assumptions.note")}</p>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {assumptionFields.map(({key, max, min = 0, step}) => (
+            <div key={key}>
+              <label htmlFor={`pm-${key}`} className={labelClass}>{t(`tool.pm.assumptions.${key}`)}</label>
+              <input type="number" id={`pm-${key}`} min={min} max={max} step={step} value={a[key]} className={fieldClass}
+                onChange={e => setAssumption(key, e.target.valueAsNumber, max, min)} />
+            </div>
+          ))}
+        </div>
+      </details>
     </section>
   );
 }

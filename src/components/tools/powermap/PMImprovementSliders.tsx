@@ -59,15 +59,15 @@ export function PMImprovementSliders({ inputs, onChange }: Props) {
           <div className={labelRow}>
             <span className={labelText}>{t("tool.pm.sliders.debt")}</span>
             <span className={valueText}>
-              {debtPayoff > 0 ? `${fmtShort(debtPayoff)}${t("tool.pm.sliders.moReduced")}` : t("tool.pm.sliders.debtNone")}
+              {debtPayoff > 0 ? `${fmtShort(Math.min(debtPayoff, inputs.debts))}${t("tool.pm.sliders.moReduced")}` : t("tool.pm.sliders.debtNone")}
             </span>
           </div>
           <input
             type="range"
             min={0}
-            max={1000}
+            max={Math.min(1000, inputs.debts)}
             step={100}
-            value={debtPayoff}
+            value={Math.min(debtPayoff, inputs.debts)}
             onChange={(e) => set("debtPayoff", parseInt(e.target.value, 10))}
             className={rangeClass}
             aria-label={t("tool.pm.sliders.debt")}

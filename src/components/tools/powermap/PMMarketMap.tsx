@@ -1,5 +1,5 @@
 import type { PowerMapResults } from "../../../hooks/usePowerMapMath";
-import { fmtK } from "../../../hooks/usePowerMapMath";
+import { ACCESSIBILITY_BUFFER, fmtK } from "../../../hooks/usePowerMapMath";
 import { useLanguage } from "../../../i18n/LanguageContext";
 
 type Props = { results: PowerMapResults };
@@ -9,7 +9,7 @@ export function PMMarketMap({ results }: Props) {
   const { currentPrice, marketsWithStatus, unlockedCount, improvedCount } = results;
 
   const sub =
-    currentPrice < 350000
+    unlockedCount === 0
       ? t("tool.pm.map.subBuilding")
           .replace("{current}", fmtK(currentPrice))
           .replace("{improved}", String(improvedCount))
@@ -28,9 +28,10 @@ export function PMMarketMap({ results }: Props) {
       <h3 className="font-[Georgia,serif] text-[13px] font-medium text-[#0B2A4A]">{t("tool.pm.map.title")}</h3>
       <p className="mt-2 text-[11px] leading-relaxed text-slate-500">{sub}</p>
 
+      <p className="mt-2 text-[11px] leading-relaxed text-slate-600">{t("tool.pm.map.bufferNote")}</p>
       <div className="mt-6 flex flex-col gap-3">
         {marketsWithStatus.map((m) => {
-          const threshold = m.price * 1.05;
+          const threshold = m.price * ACCESSIBILITY_BUFFER;
           const shortfall = Math.max(0, Math.round(threshold - currentPrice));
           const locked = m.status === "locked";
 

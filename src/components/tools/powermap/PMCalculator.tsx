@@ -11,6 +11,7 @@ import { PMMarketMap } from "./PMMarketMap";
 import { PMImpactGrid } from "./PMImpactGrid";
 import { PMRoadmap } from "./PMRoadmap";
 import { PMInsight } from "./PMInsight";
+import { PMPaymentCalculator } from "./PMPaymentCalculator";
 import { PMCTA } from "./PMCTA";
 
 const defaultInputs: PowerMapInputs = {
@@ -47,7 +48,8 @@ export default function PMCalculator() {
       </SmartToolIntro>
 
       <section className="mt-10 space-y-8">
-        <PMFinancialInputs inputs={inputs} onChange={setInputs} />
+        <PMPaymentCalculator />
+        <PMFinancialInputs inputs={inputs} onChange={next => setInputs({...next, debtPayoff: Math.min(next.debtPayoff, next.debts)})} />
         <PMImprovementSliders inputs={inputs} onChange={setInputs} />
 
         <PMPowerHero results={results} />
