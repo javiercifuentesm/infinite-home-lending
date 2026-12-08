@@ -1,0 +1,198 @@
+{
+  "id": "home-purchase-mortgage-calculator",
+  "lang": "es",
+  "slug": "calculadora-hipoteca-compra-vivienda",
+  "title": "¿Cómo usar una calculadora hipotecaria para comprar vivienda en el DMV?",
+  "description": "Aprende a usar una calculadora hipotecaria para comparar pagos, tasas, plazos, cuotas iniciales y gastos de vivienda en el área DMV.",
+  "author": "Infinite Home Lending, L.L.C.",
+  "authorNmls": "2831765",
+  "disclosure": "Información educativa general. No constituye un compromiso de otorgar crédito ni garantía de aprobación. La disponibilidad, condiciones y elegibilidad están sujetas a los requisitos del prestamista y programa. Infinite Home Lending, L.L.C. | NMLS #2831765 | Igualdad de Oportunidades de Vivienda.",
+  "sections": [
+    {
+      "heading": "¿Para qué sirve una calculadora hipotecaria al comprar vivienda?",
+      "paragraphs": [
+        "Una calculadora hipotecaria te permite convertir un posible precio de compra y ciertas condiciones de financiamiento en un pago mensual estimado. Es especialmente útil antes de elegir una propiedad, porque puedes experimentar con distintos montos de préstamo y comparar los resultados con el presupuesto de tu hogar. Las herramientas más completas también permiten considerar impuestos, seguros y cuotas de asociación. Sus resultados son cifras de planificación, no una aprobación ni una oferta de crédito.",
+        "En Infinite Home Lending, L.L.C., recomendamos a quienes buscan vivienda en Maryland, Virginia y Washington, DC que utilicen estas herramientas para explorar escenarios. En vez de ingresar el precio de una casa y quedarse con el primer resultado, vale la pena cambiar un dato a la vez. ¿Cuánto variaría la mensualidad si eligieras otra propiedad? ¿Qué conseguirías con una cuota inicial más alta? ¿Podrías mantener tus demás compromisos si aumenta el costo del seguro?",
+        "Guarda los datos que utilizaste junto con cada resultado. Dos calculadoras pueden mostrar pagos distintos para una misma casa porque incorporan supuestos diferentes sobre la tasa, el plazo o los gastos. No necesariamente existe un error de cálculo. Lo primero es asegurarte de que ambas herramientas estén respondiendo a la misma pregunta."
+      ]
+    },
+    {
+      "heading": "Identifica el precio y el monto que necesitas financiar",
+      "paragraphs": [
+        "Algunas calculadoras solicitan el precio de compra y la cuota inicial; otras piden directamente el monto del préstamo. Empieza con el precio de la vivienda que estás considerando y resta la cantidad que deseas aportar al precio. La diferencia corresponde al préstamo base antes de otros financiamientos o cargos financiados. Si la herramienta solicita un porcentaje, divide tu aporte previsto entre el precio y multiplica por cien.",
+        "Verifica si la herramienta ya restó la cuota inicial para calcular el préstamo. Si vuelves a descontar ese aporte, calcularás un préstamo inferior al que corresponde. En cambio, si ingresas el precio completo como monto financiado, estarás calculando un préstamo más grande. Cuando existan cargos que el programa permita financiar o un segundo préstamo, confirma el saldo inicial real y cualquier pago adicional.",
+        "Para analizar una propiedad concreta, utiliza un precio razonable para la posible operación. Si apenas estás explorando diferentes barrios, escoge precios representativos y marca los resultados como preliminares. Guarda por separado cada escenario; así podrás actualizar una casa sin trasladar por equivocación sus cifras a otra."
+      ]
+    },
+    {
+      "heading": "Comprende el pago de capital e intereses",
+      "paragraphs": [
+        "El capital es la cantidad que recibes prestada y los intereses representan el costo de utilizar ese dinero. En una hipoteca típica a tasa fija que se amortiza completamente, la cuota de capital e intereses se calcula para pagar el saldo inicial al finalizar el plazo, siempre que efectúes los pagos conforme a lo acordado.",
+        "Para una ilustración a tasa fija, ingresa en la calculadora el saldo, la tasa contractual y el plazo que hayas elegido como supuestos. La fórmula habitual de amortización convierte la tasa anual en una tasa mensual decimal y utiliza el número de pagos mensuales programados. Guarda el resultado de capital e intereses por separado de los demás gastos de vivienda. Tus supuestos sirven para planificar, no representan condiciones vigentes, una cotización ni una indicación de elegibilidad.",
+        "No confundas la tasa de interés del préstamo con la tasa porcentual anual, conocida como APR. Esta última incorpora ciertos cargos financieros además del interés y facilita la comparación de costos entre ofertas documentadas. Para calcular capital e intereses con la fórmula habitual de amortización debes utilizar la tasa de interés contractual, no sustituirla por la APR. Si los campos de la herramienta no son claros, averigua cómo realiza el cálculo."
+      ]
+    },
+    {
+      "heading": "Añade los demás componentes del costo de vivienda",
+      "paragraphs": [
+        "Capital, intereses, impuestos sobre la propiedad y seguro de vivienda son las cuatro categorías conocidas en inglés como PITI. Dependiendo de la estructura de financiamiento, también puede corresponder un seguro hipotecario. Algunos gastos de impuestos y seguros se cobran con el pago hipotecario mediante una cuenta de reserva administrada por el acreedor hipotecario o administrador del préstamo, llamada escrow; otros pueden pagarse directamente.",
+        "Supongamos que un presupuesto familiar ficticio incluye $450 mensuales de impuestos, $125 de seguro de vivienda y $300 de cuotas de asociación. Estos gastos ajenos al crédito suman $875 al mes. Si corresponde un seguro hipotecario, agrega ese costo según la estructura del préstamo. Verifica cuáles gastos se cobrarían junto con la hipoteca y cuáles pagarías directamente. Son cifras inventadas con fines educativos, no cotizaciones para una propiedad específica.",
+        "Observa la diferencia entre la cifra inicial y el gasto completo. Si una herramienta no incluye un campo para las cuotas de condominio o asociación de propietarios, añádelas en una hoja aparte. No supongas que son cero. Confirma si existe una asociación y si hay otros cargos periódicos asociados con la propiedad.",
+        "También necesitas prever servicios públicos, mantenimiento y reparaciones. Estos gastos no forman parte del pago de capital e intereses. Si la casa requiere pronto un techo nuevo o reparaciones al sistema de calefacción, reserva recursos para ello. Una mensualidad hipotecaria correctamente calculada puede seguir siendo insuficiente para describir los costos reales de vivir en esa casa."
+      ]
+    },
+    {
+      "heading": "Personaliza las cifras de cada propiedad en el área DMV",
+      "paragraphs": [
+        "Los valores predeterminados de una calculadora sirven para una primera aproximación, pero podrían darte una idea equivocada al comparar una casa independiente en el condado de Montgomery, un condominio en Washington, DC y una casa adosada en el norte de Virginia. La jurisdicción, la valoración de la propiedad, las características del seguro y las cuotas comunitarias pueden cambiar el resultado.",
+        "Consulta los registros de impuestos disponibles y solicita una estimación apropiada para la compra. La factura actual del vendedor podría reflejar exenciones u otras circunstancias que no se transfieren al comprador. Comprueba además si la calculadora solicita impuestos anuales o mensuales: $5,400 al año equivalen a $450 al mes en un presupuesto simplificado.",
+        "Pide estimaciones de seguro teniendo en cuenta las características de la vivienda y la cobertura necesaria. La póliza de la asociación de un condominio no determina por sí sola qué cobertura individual necesitarás. Consulta sobre el seguro contra inundaciones cuando corresponda, los cargos de la asociación, los servicios que incluye y la posibilidad de cuotas extraordinarias. Si alguna cuota ya cubre un servicio, procura no contabilizarlo dos veces.",
+        "Distingue los datos confirmados de los supuestos pendientes. Una estimación prudente puede ayudarte a prepararte, pero sigue siendo una estimación. Antes de tomar una decisión sobre una oferta, conviene actualizar las cifras con información de la propiedad y no basarse exclusivamente en valores promedio."
+      ]
+    },
+    {
+      "heading": "Cambia la tasa para explorar el margen de tu presupuesto",
+      "paragraphs": [
+        "Una de las ventajas de la calculadora es que permite analizar la sensibilidad del pago a la tasa de interés. Conserva el saldo inicial y el plazo que elegiste, y utiliza una tasa fija hipotética más alta en otro escenario. Compara los resultados de capital e intereses y registra la diferencia en tu presupuesto de vivienda sin modificar los otros gastos. Así podrás aislar el efecto de una variable sin confundirlo con un cambio de propiedad o monto financiado.",
+        "El ejemplo no pretende anticipar los movimientos de las tasas ni comparar dos ofertas reales. Las condiciones que finalmente puedas obtener dependerán de la operación, los criterios aplicables, el prestamista y el mercado, entre otros factores. Cuando cambias el monto o el producto también podrían variar los cargos y el seguro hipotecario. En este caso cambiamos solamente la tasa para entender su efecto.",
+        "Prepara dos escenarios: uno inicial y otro que represente un pago mayor. Evalúa si el segundo permitiría seguir cubriendo tus gastos y metas de ahorro. Si el presupuesto queda demasiado ajustado, habrás obtenido información importante antes de comprometerte con una vivienda. Más adelante podrás sustituir las tasas ficticias por condiciones pertinentes a tu situación con ayuda de un profesional hipotecario."
+      ]
+    },
+    {
+      "heading": "Compara los plazos desde dos perspectivas",
+      "paragraphs": [
+        "Un plazo de amortización menor exige liquidar más capital cada mes. Compara un plazo corto con uno más largo utilizando el mismo saldo inicial y la misma tasa fija hipotética que hayas elegido. Por lo general, el plazo menor produce un pago programado de capital e intereses más alto, sin incluir los otros gastos de vivienda. Evalúa ambos resultados junto con tu presupuesto.",
+        "Compara los intereses programados de ambos escenarios suponiendo que conservas cada préstamo durante todo su plazo y realizas los pagos según el calendario previsto, sin aportes adicionales a capital. Por lo general, el plazo menor genera menos intereses totales si mantienes el saldo y la tasa iguales. Esto no representa ahorros garantizados ni ofertas equivalentes: en la práctica, los préstamos de diferente plazo pueden tener distintas tasas, cargos y requisitos.",
+        "Si piensas mudarte en algunos años, también puede resultar útil comparar los saldos pendientes en ese momento. Mantener una cuota obligatoria más alta puede reducir tu margen para otros proyectos o gastos imprevistos. Un plazo más largo puede ofrecer un pago obligatorio menor, pero eso no significa que resulte necesariamente más económico. Considera tanto el compromiso mensual como el horizonte de tiempo."
+      ]
+    },
+    {
+      "heading": "Utiliza la tabla de amortización para entender tu saldo",
+      "paragraphs": [
+        "Una tabla de amortización muestra cómo se distribuye cada pago programado entre capital e intereses, además del saldo que queda pendiente. En un modelo mensual a tasa fija, el interés del primer mes equivale al saldo inicial multiplicado por la tasa contractual anual y dividido entre los meses del año. Resta ese interés del pago programado de capital e intereses para obtener la reducción del capital y descuenta dicha reducción del saldo inicial para conocer el nuevo saldo.",
+        "A medida que disminuye el saldo de una hipoteca típica a tasa fija y completamente amortizable, normalmente se reduce la parte del pago destinada a intereses y aumenta la destinada a capital. Esto te ayuda a entender el avance del préstamo, pero no equivale a calcular el patrimonio neto de la vivienda, que también depende del valor de mercado y de otras obligaciones garantizadas por la propiedad.",
+        "El saldo de capital tampoco es necesariamente el monto exacto que se requiere para liquidar el préstamo en una fecha determinada. Los intereses acumulados y otros conceptos aplicables pueden afectar esa cifra. Algunas calculadoras permiten simular aportes adicionales a capital. Antes de basarte en esas proyecciones, consulta las condiciones del préstamo, posibles restricciones de prepago y la forma de aplicar correctamente esos abonos. No confundas un pago adicional voluntario con una reducción de la cuota obligatoria."
+      ]
+    },
+    {
+      "heading": "Analiza la cuota inicial sin olvidar los ahorros disponibles",
+      "paragraphs": [
+        "Regresa al precio de la vivienda que estás considerando. Simula una cuota inicial mayor para observar cómo un saldo inicial más bajo afecta el pago programado de capital e intereses, sin financiamiento adicional ni cargos financiados. Conserva la tasa y el plazo para aislar el efecto del monto prestado.",
+        "La comparación conserva la tasa y el plazo para aislar el efecto del monto prestado. No nos dice cuál sería el cambio real en el seguro hipotecario, los cargos o las condiciones del crédito. Esos elementos requieren una evaluación adicional. Al aportar más dinero al precio, la familia también conservaría menos ahorros para la mudanza, las reparaciones o las emergencias.",
+        "La cuota inicial no representa todo el efectivo necesario para cerrar la compra. Los gastos de cierre, los pagos anticipados y los depósitos iniciales de escrow, cuando correspondan, pueden aumentar el costo de la operación. Los créditos permitidos y los montos ya pagados pueden modificar el efectivo pendiente. Lleva un cálculo separado de los fondos necesarios y de los ahorros que conservarías bajo cada escenario."
+      ]
+    },
+    {
+      "heading": "Capacidad de pago personal y elegibilidad no son lo mismo",
+      "paragraphs": [
+        "Una calculadora de pagos no determina cuánto financiamiento aprobará un prestamista. La evaluación requiere verificar ingresos, obligaciones, activos, crédito, características de la propiedad y requisitos del programa. La relación entre deudas e ingresos, llamada DTI en inglés, compara las obligaciones mensuales que cuentan para la evaluación con los ingresos mensuales brutos que pueden utilizarse para calificar. No existe un único límite aplicable a todos los préstamos.",
+        "Para evaluar lo que puedes sostener con tranquilidad, considera también el dinero que recibes después de las deducciones, alimentación, transporte, cuidado infantil, salud y metas de ahorro. Algunos gastos importantes para tu familia no reciben el mismo tratamiento en el DTI que una obligación financiera como un préstamo de auto. Una proporción favorable en una herramienta en línea no demuestra por sí sola que puedas mantener un determinado nivel de gasto.",
+        "Si una calculadora combina estimaciones de pago con un precio máximo sugerido, revisa qué ingresos, deudas y gastos utiliza. El resultado debe servirte para preparar preguntas, no como autorización para gastar esa cantidad. Tu presupuesto debe permitirte responder a cambios de circunstancias y necesidades imprevistas."
+      ]
+    },
+    {
+      "heading": "Convierte tus cálculos en una conversación hipotecaria",
+      "paragraphs": [
+        "Cuando quieras evaluar alternativas específicas, reúne el precio, cuota inicial prevista, monto financiado, plazo, tasa utilizada como supuesto, impuestos, seguro de vivienda, seguro hipotecario estimado y cuotas de la asociación. Incluye el gasto mensual con el que te sentirías cómodo y los ahorros que deseas conservar. No envíes documentos financieros sensibles a una herramienta en línea cuya seguridad no hayas verificado.",
+        "En las operaciones hipotecarias sujetas a este requisito, el documento Loan Estimate, o estimación del préstamo, proporciona información detallada después de presentar la solicitud. Revisa el monto, tipo y condiciones del préstamo, pago proyectado, impuestos y seguros estimados, costos de cierre y efectivo necesario. Comprueba si la tasa está asegurada mediante un acuerdo de bloqueo (rate lock) y qué gastos se pagarían por fuera de escrow. Si el préstamo tiene tasa ajustable u otras características variables, consulta cómo podría cambiar el pago.",
+        "Al comparar documentos reales, procura que el monto, producto, plazo y momento de la comparación sean equivalentes. Una mensualidad más baja podría resultar de una cuota inicial distinta, una característica temporal de pago o gastos que no se han incluido. Pregunta también por los puntos, créditos del prestamista y otros costos. La calculadora ayuda a plantear los escenarios; la documentación del financiamiento permite analizarlos con mayor precisión."
+      ]
+    },
+    {
+      "heading": "Preguntas frecuentes",
+      "paragraphs": [
+        "¿La calculadora me dice exactamente cuánto pagaré? No. Puede estimar con precisión capital e intereses para una estructura estándar definida, pero el gasto total depende de las condiciones verificadas y los costos de la propiedad. Los impuestos, seguros y cuotas pueden cambiar después de cerrar.",
+        "¿Por qué dos calculadoras muestran resultados diferentes? Compara el saldo financiado, la tasa, el plazo, las entradas anuales o mensuales, los redondeos, el seguro hipotecario y los gastos incluidos. Si coinciden, verifica si alguna herramienta aplica otra estructura de amortización.",
+        "¿Puedo usar una calculadora de tasa fija si considero una hipoteca de tasa ajustable? Solo como ilustración limitada de determinados supuestos. Una calculadora de tasa fija no muestra futuros ajustes salvo que contemple expresamente esa función. Consulta las reglas de ajuste y los pagos proyectados del producto real.",
+        "¿Cuándo debo actualizar las cifras? Cada vez que cambie el precio, la cuota inicial, el plazo o la tasa utilizada, y cuando recibas información nueva sobre los costos de la propiedad. Compara dos viviendas con sus propios gastos y no con una estimación común.",
+        "En IHL podemos ayudarte en inglés o español a organizar estos escenarios y explorar alternativas de financiamiento. Comienza con la calculadora Homebuying Power Map de Smart Tools de IHL y trae los resultados a una conversación. Lo importante no es encontrar una cifra que se vea atractiva en la pantalla, sino entender qué significa, qué información falta y qué necesitas confirmar para avanzar con mayor claridad."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "CFPB: Capital e intereses frente al pago total",
+      "url": "https://www.consumerfinance.gov/ask-cfpb/on-a-mortgage-whats-the-difference-between-my-principal-and-interest-payment-and-my-total-monthly-payment-en-1941/",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "label": "CFPB: Cuotas de asociación",
+      "url": "https://www.consumerfinance.gov/ask-cfpb/are-condoco-op-fees-or-homeowners-association-dues-included-in-my-monthly-mortgage-payment-en-1945/",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "label": "CFPB: Cómo comparar hipotecas",
+      "url": "https://www.consumerfinance.gov/consumer-tools/mortgages/shopping-for-a-mortgage/",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "label": "CFPB: ¿Qué es una estimación del préstamo?",
+      "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-loan-estimate-en-1995/",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "label": "CFPB: Compara y negocia ofertas de préstamo",
+      "url": "https://www.consumerfinance.gov/owning-a-home/compare/compare-loan-estimates/",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "label": "CFPB: Determina tu cuota inicial",
+      "url": "https://www.consumerfinance.gov/owning-a-home/prepare/determine-your-down-payment/",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "label": "CFPB: Cómo se calculan los pagos hipotecarios mensuales",
+      "url": "https://www.consumerfinance.gov/ask-cfpb/how-do-mortgage-lenders-calculate-monthly-payments-en-1965/",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "label": "CFPB: Guía para interpretar la estimación del préstamo",
+      "url": "https://www.consumerfinance.gov/owning-a-home/loan-estimate/",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "label": "CFPB: Relación entre deudas e ingresos",
+      "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-debt-to-income-ratio-en-1791/",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "label": "CFPB: Reglamento Z: divulgaciones de la estimación del préstamo",
+      "url": "https://www.consumerfinance.gov/rules-policy/regulations/1026/2026-04-08/37/",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "label": "CFPB: Cómo se amortiza una hipoteca",
+      "url": "https://www.consumerfinance.gov/ask-cfpb/how-does-paying-down-a-mortgage-work-en-1943/",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "label": "CFPB: Monto de liquidación frente al saldo pendiente",
+      "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-a-payoff-amount-and-is-it-the-same-as-my-current-balance-en-205/",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "label": "CFPB: Capacidad de pago frente a elegibilidad",
+      "url": "https://www.consumerfinance.gov/ask-cfpb/how-can-i-figure-out-if-i-can-afford-to-buy-a-home-and-take-out-a-mortgage-en-118/",
+      "checkedOn": "2026-12-07"
+    },
+    {
+      "label": "CFPB: Lista de comprobación del pago mensual (en español)",
+      "url": "https://files.consumerfinance.gov/f/documents/cfpb_mortgage-payment_checklist_es.pdf",
+      "checkedOn": "2026-12-07"
+    }
+  ],
+  "relatedLinks": [
+    {
+      "label": "Usa la calculadora hipotecaria Homebuying Power Map",
+      "href": "/tools/homebuying-power-map"
+    },
+    {
+      "label": "Cómo trabajamos",
+      "href": "/how-we-work"
+    }
+  ],
+  "featuredImage": {
+    "src": "/knowledge/home-purchase-mortgage-calculator.png",
+    "alt": "Manos usando una calculadora junto a una computadora con una ilustración de presupuesto y una maqueta de casa"
+  }
+}

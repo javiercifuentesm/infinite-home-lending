@@ -10,7 +10,7 @@ const EDITORIAL_IMAGE = '/knowledge/mortgage-guides-couple.webp';
 const editorialImage = (a) => a.featuredImage?.src || a.ogImage || EDITORIAL_IMAGE;
 const PUBLISHER_LOGO = '/images/ihl-logo.png';
 const LOCAL_IMAGE_RE = /^\/[a-zA-Z0-9/_.-]+\.(?:jpg|jpeg|png|webp)$/i;
-const RELATED_PATHS = new Set(['/loan-solutions', '/about', '/ES', '/knowledge-center', '/solutions', '/how-we-work', '/smart-tools']);
+const RELATED_PATHS = new Set(['/loan-solutions', '/about', '/ES', '/knowledge-center', '/solutions', '/how-we-work', '/smart-tools', '/tools/homebuying-power-map']);
 const SHA256_RE = /^[a-f0-9]{64}$/;
 
 const safe = (s) => typeof s === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s);
@@ -516,7 +516,7 @@ export function renderArticle(a, other, approval, release = null) {
     )
     .join('')}${related}<section><h2>${es ? 'Fuentes' : 'Sources'}</h2><ul class="sources">${a.sources
     .map((s) => `<li><a href="${esc(s.url)}" rel="noopener noreferrer">${esc(s.label)}</a> (${esc(s.checkedOn)})</li>`)
-    .join('')}</ul></section><aside class="disclosure">${esc(a.disclosure)}</aside><div class="cta-box"><p>${es ? '¿Tiene preguntas sobre cómo esto aplica a su situación? Conversemos sin compromiso.' : 'Have questions about how this applies to your situation? Let’s talk through your options — no obligation.'}</p><a class="cta" href="${es ? '/free-consultation/ES' : '/free-consultation'}?utm_source=knowledge-center&amp;utm_medium=owned-content&amp;utm_campaign=${esc(a.id)}">${es ? 'Conversemos sobre tus opciones' : 'Discuss your mortgage options'}</a></div></div></div></article>`;
+    .join('')}</ul></section><aside class="disclosure">${esc(a.disclosure)}</aside><div class="cta-box"><p>${es ? '¿Tienes preguntas sobre cómo esto aplica a tu situación? Conversemos sin compromiso.' : 'Have questions about how this applies to your situation? Let’s talk through your options — no obligation.'}</p><a class="cta" href="${es ? '/free-consultation/ES' : '/free-consultation'}?utm_source=knowledge-center&amp;utm_medium=owned-content&amp;utm_campaign=${esc(a.id)}">${es ? 'Conversemos sobre tus opciones' : 'Discuss your mortgage options'}</a></div></div></div></article>`;
 
   return shell(a.lang, a.title, a.description, url, body, extra, {
     ogType: 'article',
