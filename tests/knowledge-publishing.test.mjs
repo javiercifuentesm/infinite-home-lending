@@ -296,3 +296,13 @@ test('verified Soro internal-link destinations render on both language editions 
   p[0].relatedLinks.push({href:'/solutions/../admin',label:'Unsafe'});
   assert.throws(()=>validatePair(p,approval(p)),/Unsupported related link/);
 });
+
+test('specific Homebuying Power Map route is permitted and Spanish consultation uses tú',()=>{
+  const p=pair(); for(const a of p) a.relatedLinks=[{label:'Calculator',href:'/tools/homebuying-power-map'}];
+  const a=approval(p); assert.equal(validatePair(p,a),true);
+  const html=renderArticle(p[1],p[0],a);
+  assert.match(html,/href="\/tools\/homebuying-power-map"/);
+  assert.match(html,/¿Tienes preguntas sobre cómo esto aplica a tu situación\?/);
+  assert.doesNotMatch(html,/¿Tiene preguntas/);
+  p[0].relatedLinks[0].href='/tools/unregistered'; assert.throws(()=>validatePair(p,approval(p)),/Unsupported related link/);
+});

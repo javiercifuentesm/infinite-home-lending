@@ -20,5 +20,10 @@
     "id": "maximum-financing-amount-home-purchase",
     "contentSha256": "2772ecc0c22f81854b70da42c6172f498638c3e363344d4fc154269abecbb73c",
     "releasedAt": "2026-12-07T15:05:06.329Z"
+  },
+  {
+    "id": "home-purchase-mortgage-calculator",
+    "contentSha256": "6b96030cb45b299d4e6831037274ddfcc1fa2150f78af10470052ee8a602463c",
+    "releasedAt": "2026-12-08T16:25:56.863Z"
   }
 ]
