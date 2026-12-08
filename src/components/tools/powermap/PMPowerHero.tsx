@@ -21,6 +21,7 @@ export function PMPowerHero({ results }: Props) {
   const improvedSub = t("tool.pm.hero.improvedSub").replace("{rate}", impRate.toFixed(3)).replace("{score}", String(impScore));
 
   return (
+    <div className="space-y-3">
     <div className="grid gap-px overflow-hidden rounded-xl bg-white/10 sm:grid-cols-3" style={{ background: "#0B2A4A" }}>
       <div className="px-5 py-6 sm:px-6">
         <p className="text-[10px] font-semibold uppercase tracking-[0.12em]" style={{ color: "rgba(255,255,255,0.5)" }}>
@@ -55,6 +56,15 @@ export function PMPowerHero({ results }: Props) {
           {gainZero ? t("tool.pm.hero.gainedZeroHint") : t("tool.pm.hero.gainedSub")}
         </p>
       </div>
+    </div>
+    <div className="rounded-lg border border-slate-200 bg-white p-4 text-sm">
+      <h3 className="font-semibold text-[#0B2A4A]">{t("tool.pm.summary.title")}</h3>
+      <dl className="mt-2 grid gap-3 sm:grid-cols-2">
+        {([["dti", results.current.incomeLimit], ["cash", results.current.cashLimit], ["paymentBudget", results.current.paymentBudget], ["cashRequired", results.current.cashRequired]] as const).map(([key, value])=>
+          <div key={key}><dt className="text-xs text-slate-600">{t(`tool.pm.summary.${key}`)}</dt><dd className="font-semibold text-[#0B2A4A]">{fmtK(value)}</dd></div>)}
+      </dl>
+      <p className="mt-3 text-xs text-slate-600">{t("tool.pm.summary.limiting")}</p>
+    </div>
     </div>
   );
 }

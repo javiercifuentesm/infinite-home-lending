@@ -14,6 +14,7 @@ export function PMImpactGrid({ inputs, results }: Props) {
     debtImpactPrice,
     incomeImpactPrice,
     m12Savings,
+    savingsImpactPrice,
     baseRate,
     impRate,
   } = results;
@@ -47,7 +48,7 @@ export function PMImpactGrid({ inputs, results }: Props) {
       border: "#C6A15B",
       label: t("tool.pm.impact.savings"),
       value: fmtK(m12Savings),
-      sub: t("tool.pm.impact.savingsSub"),
+      sub: t("tool.pm.impact.savingsSub") + " · " + t("tool.pm.impact.savingsPower") + " " + fmtK(savingsImpactPrice),
     },
     {
       id: "income",

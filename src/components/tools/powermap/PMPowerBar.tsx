@@ -7,8 +7,9 @@ export function PMPowerBar({ results }: Props) {
   const { t } = useLanguage();
   const { currentPrice, improvedPrice } = results;
 
-  const wImproved = Math.min(98, Math.round((improvedPrice / 1_000_000) * 100));
-  const wCurrent = Math.min(95, Math.round((currentPrice / 1_000_000) * 100));
+  const scale = Math.max(1_000_000, Math.ceil(improvedPrice / 250_000) * 250_000);
+  const wImproved = improvedPrice / scale * 100;
+  const wCurrent = currentPrice / scale * 100;
 
   return (
     <div className="rounded-xl border border-slate-200/90 bg-white p-5 shadow-sm sm:p-6">
@@ -33,11 +34,7 @@ export function PMPowerBar({ results }: Props) {
       </div>
 
       <div className="mt-2 flex justify-between text-[10px] text-slate-500">
-        <span>$200k</span>
-        <span>$400k</span>
-        <span>$600k</span>
-        <span>$800k</span>
-        <span>$1M+</span>
+        {[0, .25, .5, .75, 1].map(f => <span key={f}>${Math.round(scale*f/1000).toLocaleString("en-US")}k</span>)}
       </div>
 
       <div className="mt-4 flex flex-wrap gap-4 text-[11px] text-slate-500">
