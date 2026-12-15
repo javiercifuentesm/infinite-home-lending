@@ -306,3 +306,26 @@ test('specific Homebuying Power Map route is permitted and Spanish consultation 
   assert.doesNotMatch(html,/¿Tiene preguntas/);
   p[0].relatedLinks[0].href='/tools/unregistered'; assert.throws(()=>validatePair(p,approval(p)),/Unsupported related link/);
 });
+
+test('worksheet format keeps localized links, emphasis and tables without enabling raw markup', () => {
+  const pair = ['en','es'].map((lang) => ({
+    id:'test-worksheet', lang, slug:'test-worksheet', title:'Worksheet Test',description:'Hypothetical example',author:'IHL',authorNmls:'2831765',disclosure:'Educational only.',
+    sections:[{heading:'Example',paragraphs:[`**Check** [Guide](/knowledge-center/articles/${lang}/other-guide) <script>no()</script>`, '| Item | Value |\n|---|---:|\n| Fee | $25 |']}],
+    sources:[{label:'Example Source',url:'https://example.com/',checkedOn:'2026-12-14'}],
+    editorial:{format:'worksheet-v1',callout:{heading:'Plan',text:'Review your figures.',link_label:'Tools',url:'/smart-tools'},cta:{label:'Discuss',text:'Review your options.',url:`/free-consultation${lang==='es'?'/ES':''}?utm_source=knowledge-center&utm_medium=owned-content&utm_campaign=test-worksheet`},sourceNote:'Verification date'},
+  }));
+  const approval={id:'test-worksheet',contentSha256:digest(pair),reviewedBy:'Test',approvalEvidence:'Fixture',approvedAt:'2026-12-14T22:31:52Z',publishAt:'2026-12-15T15:00:00Z'};
+  validatePair(pair,approval);
+  for (const [i, a] of pair.entries()) {
+    const html=renderArticle(a,pair[1-i],approval);
+    assert.ok(html.includes('<th scope="col">Item</th>'));
+    assert.ok(html.includes('<td>$25</td>'));
+    assert.ok(html.includes('<strong>Check</strong>'));
+    assert.ok(html.includes(`href="/knowledge-center/articles/${a.lang}/other-guide"`));
+    assert.ok(html.includes('&lt;script&gt;no()&lt;/script&gt;'));
+  }
+  pair[0].sections[0].paragraphs[0]='[unsafe](javascript:unsafe)';
+  assert.throws(()=>validatePair(pair,{...approval,contentSha256:digest(pair)}),/Unregistered worksheet article link/);
+  pair[0].sections[0].paragraphs[0]='| Bad | Table |\n|---|---|\n| missing |';
+  assert.throws(()=>validatePair(pair,{...approval,contentSha256:digest(pair)}),/Malformed worksheet table/);
+});
