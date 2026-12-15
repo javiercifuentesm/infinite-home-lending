@@ -1,0 +1,193 @@
+{
+  "id": "mortgage-loan-origination-fee-calculator",
+  "lang": "es",
+  "slug": "calculadora-cargos-originacion-hipotecaria",
+  "title": "Calculadora de cargos de originación hipotecaria: cómo estimar y comparar tus costos de cierre",
+  "description": "Aprende a calcular los cargos de originación, distinguir los puntos de descuento de otros costos y comparar estimaciones hipotecarias en el DMV.",
+  "author": "Infinite Home Lending, L.L.C.",
+  "authorNmls": "2831765",
+  "disclosure": "Contenido exclusivamente educativo. Los ejemplos son hipotéticos y no constituyen ofertas de crédito, cotizaciones de cargos, aprobaciones ni compromisos de financiamiento. Las condiciones, la elegibilidad y los cargos varían. Infinite Home Lending, L.L.C. | NMLS #2831765. Igualdad de oportunidades de vivienda.",
+  "sections": [
+    {
+      "heading": "Empieza por el monto del préstamo, no por el precio de la vivienda",
+      "paragraphs": [
+        "Cuando revisas una estimación hipotecaria, un porcentaje puede parecer pequeño hasta que lo conviertes en dólares. Un cargo equivalente al uno por ciento de una hipoteca hipotética de $400,000 representa $4,000. Pero esa operación no basta para determinar si una oferta es competitiva ni cuánto dinero necesitarás para el cierre. También debes entender qué cubre el cargo, si ya está incluido en otra cifra y qué condiciones te ofrece el prestamista a cambio.",
+        "En Infinite Home Lending, L.L.C., creemos que debes poder comprender estos números sin tener que descifrar una lista interminable de términos desconocidos. Para quienes consideran comprar en Maryland, Virginia o Washington, DC, un buen punto de partida es una hoja de cálculo sencilla que distinga los cargos del prestamista y de originación de los demás gastos de la transacción.",
+        "Una calculadora de cargos de originación hipotecaria te ayuda a convertir un porcentaje o cargo fijo en un monto en dólares. Esta guía te explica cómo preparar esa hoja de cálculo utilizando tu propia estimación del préstamo (Loan Estimate), con más contexto en [nuestra guía sobre el proceso de originación hipotecaria](/knowledge-center/articles/es/proceso-originacion-prestamo-hipotecario). Los ejemplos son hipotéticos y omiten intencionalmente cotizaciones de tasas de interés. Ilustran operaciones aritméticas, no cargos reales disponibles en IHL u otro prestamista. Consulta la divulgación oficial de tu préstamo para confirmar las cifras aplicables."
+      ]
+    },
+    {
+      "heading": "¿Qué es un cargo de originación hipotecaria?",
+      "paragraphs": [
+        "La originación de una hipoteca comprende las actividades necesarias para gestionar y otorgar el financiamiento. Según el proveedor y la transacción, estas actividades pueden incluir la preparación de la solicitud, la evaluación de documentos, la revisión del riesgo crediticio, la coordinación del préstamo y su desembolso. Algunos prestamistas presentan un solo cargo de originación y otros detallan varios conceptos por separado. El nombre de un cargo no determina por sí solo su clasificación.",
+        "En muchas hipotecas residenciales de crédito cerrado, el formulario estandarizado Loan Estimate (estimación del préstamo) agrupa los cargos que paga el consumidor por la originación del crédito en la Sección A de la segunda página. Esta es la sección que debes revisar primero cuando comparas cargos de originación. Puede incluir puntos de descuento, cargos de procesamiento, evaluación crediticia u otros conceptos, en lugar de una sola línea llamada originación. No todas las hipotecas utilizan este formulario; por ejemplo, una línea de crédito sobre el valor acumulado de la vivienda o una hipoteca inversa emplean otros documentos informativos.",
+        "Es importante diferenciar las actividades relacionadas con la originación de la forma en que se remunera al prestamista o al intermediario hipotecario. Un cargo de originación pagado por el consumidor no necesariamente describe toda la remuneración vinculada con la transacción. Una modalidad de remuneración pagada por el prestamista podría no aparecer como cargo de originación pagado por el consumidor en el Loan Estimate. Pide a tu asesor que te explique la modalidad correspondiente a tu caso y no presupongas que la ausencia de un cargo directo significa que todo el financiamiento es gratuito."
+      ]
+    },
+    {
+      "heading": "Fórmula básica para calcular el cargo de originación",
+      "paragraphs": [
+        "Si te presentan un cargo expresamente calculado como porcentaje del monto del préstamo, convierte el porcentaje a su equivalente decimal antes de multiplicar. El uno por ciento equivale a 0.01; tres cuartos de uno por ciento equivalen a 0.0075. Después utiliza el monto del préstamo al cual corresponde el cargo según la estimación.",
+        "**Cargo porcentual = monto aplicable del préstamo × tasa del cargo en formato decimal.**",
+        "Por ejemplo, con una tasa del cargo de 0.75%: $400,000 × 0.0075 = $3,000. Si además aparecen un cargo de procesamiento de $600 y otro de evaluación de $400, y ninguno de ellos está incluido dentro del cargo porcentual anterior, los tres suman $4,000. Comprueba que el total coincida con los conceptos detallados.",
+        "| Monto hipotético aplicable | Porcentaje ilustrativo | Cargo porcentual |\n|---|---:|---:|\n| $250,000 | 0.50% | $1,250 |\n| $350,000 | 0.75% | $2,625 |\n| $400,000 | 1.00% | $4,000 |\n| $550,000 | 0.50% | $2,750 |",
+        "Estos ejemplos matemáticos no representan un rango de cargos habituales del mercado. Los cargos reales pueden ser fijos, porcentuales o estructurados de otra manera. Si el financiamiento incluye ciertos cargos financiados, confirma qué monto se utiliza para calcular un cargo específico, en lugar de suponer automáticamente que corresponde al precio de compra o al saldo final del préstamo."
+      ]
+    },
+    {
+      "heading": "Prepara tu propia hoja de cálculo en cinco pasos",
+      "paragraphs": [
+        "Primero, anota el monto aplicable del préstamo que aparece en la cotización o documento informativo. Si el contrato de compra es de $500,000, pero planeas obtener un préstamo de $400,000 antes de incorporar cualquier concepto financiado aplicable, esas dos cifras tienen funciones diferentes. El precio de compra normalmente no es la base de un cargo expresado como porcentaje del préstamo hipotecario.",
+        "Segundo, registra cada cargo de originación que aparezca por separado e identifica si se trata de una cantidad fija en dólares o de un porcentaje. Cuando se indique un porcentaje, calcula su equivalente en dólares. Si el documento ya presenta esa cantidad, utiliza tu operación para verificarla, no para agregar un segundo cargo.",
+        "Tercero, registra por separado los puntos de descuento, cuando existan. Un punto equivale al uno por ciento del monto del préstamo. También pueden aparecer fracciones de un punto. Los puntos que figuren dentro de los cargos de originación forman parte del total de la Sección A, por lo que debes contabilizarlos una sola vez.",
+        "Cuarto, suma cada concepto individual de la Sección A que corresponda al consumidor. Compara el resultado con el total de dicha sección. Si no coinciden, pregunta al prestamista cuál fue la base del cálculo y si el documento se modificó. No sustituyas el documento oficial por tu propia estimación.",
+        "Quinto, pasa a los demás gastos de cierre y créditos. Solo entonces puedes comenzar a entender el dinero total que necesitarás. Guarda cada oferta con su fecha, el estado de fijación de la tasa y las condiciones del préstamo que se utilizaron para prepararla. Así podrás comparar escenarios equivalentes posteriormente."
+      ]
+    },
+    {
+      "heading": "Puntos de descuento frente a otros cargos de originación",
+      "paragraphs": [
+        "Los puntos de descuento son un costo inicial asociado con obtener una tasa de interés más baja en una oferta determinada. Otros cargos de originación pueden estar relacionados con servicios administrativos o de financiamiento. Ambos pueden formar parte de la Sección A, pero no necesariamente tienen la misma finalidad.",
+        "Imagina un préstamo ilustrativo de $400,000 con $1,000 en cargos fijos de originación y 0.625 puntos. Los puntos cuestan $2,500 y, si esos son los únicos dos conceptos, el total de la Sección A es de $3,500. Una oferta equivalente con los mismos cargos fijos y sin puntos tendría un total de $1,000 en esa sección. Los $2,500 adicionales representan un precio que debes evaluar en relación con el beneficio de las condiciones ofrecidas, no automáticamente un cargo administrativo adicional.",
+        "Para evaluar una opción real con puntos, solicita la alternativa comparable sin puntos utilizando las mismas condiciones y obtén los pagos reales de capital e intereses de cada una. Un cálculo sencillo del punto de equilibrio consiste en dividir el costo inicial adicional por la reducción mensual del pago, si existe. Por ejemplo, si dos estimaciones escritas muestran una diferencia de $2,500 en costos iniciales y una reducción mensual de $50, el punto de equilibrio simple es de 50 meses. Este ejemplo no especifica una tasa ni un producto hipotecario y no mide el costo de oportunidad, la diferencia entre saldos de capital ni un futuro refinanciamiento. Si esperas vender pronto, podrías valorar la liquidez disponible de forma distinta a alguien que espera conservar el financiamiento por más tiempo."
+      ]
+    },
+    {
+      "heading": "¿Dónde aparecen los demás costos de cierre?",
+      "paragraphs": [
+        "Los cargos de originación son solo una categoría. El Loan Estimate estandarizado también distingue otros costos del préstamo, incluidos los servicios para los cuales no puedes elegir al proveedor y aquellos para los que sí puedes buscarlo. Otros gastos pueden incluir cargos gubernamentales por registro y transferencia, conceptos prepagados, depósitos iniciales en cuentas de reserva y otros costos de la transacción. Las categorías y cantidades exactas dependen del préstamo y de la propiedad.",
+        "Una prima de seguro de vivienda pagada por adelantado, por ejemplo, no es lo mismo que un cargo de procesamiento del prestamista. El dinero inicial destinado a una cuenta de reserva para impuestos y seguros tampoco es equivalente a un cargo administrativo. Ambos pueden afectar el monto necesario en el cierre, pero cumplen propósitos económicos distintos. Considera si unos costos totales aparentemente menores se deben a diferencias en los impuestos estimados, el seguro o la fecha de cierre, en lugar de una diferencia en el precio del crédito.",
+        "En el DMV, los costos de transferencia y registro pueden variar por jurisdicción, y el contrato puede distribuir ciertos cargos de manera diferente. Solicita una estimación específica de la propiedad y del cierre: incluso con condiciones de financiamiento idénticas, dos propiedades pueden generar estimaciones distintas."
+      ]
+    },
+    {
+      "heading": "Créditos del prestamista y efectivo necesario para cerrar",
+      "paragraphs": [
+        "Un crédito del prestamista puede compensar gastos de cierre elegibles, y algunas opciones con créditos implican aceptar condiciones distintas de tasa de interés. En el Loan Estimate, revisa ese crédito y los costos totales de cierre resultantes. No vuelvas a restar un crédito si el total que utilizas como punto de partida ya lo incluye.",
+        "Esta es una hoja simplificada de cierre para una compra hipotética. En el ejemplo no hay cargos financiados, préstamos adicionales, créditos del vendedor ni ajustes de liquidación.",
+        "| Concepto | Monto |\n|---|---:|\n| Precio del contrato | $500,000 |\n| Hipoteca base | $400,000 |\n| Aporte inicial | $100,000 |\n| Cargos de originación de la Sección A | $3,500 |\n| Otros gastos estimados del préstamo y cierre | $7,500 |\n| Gastos brutos de cierre | $11,000 |\n| Crédito del prestamista | −$2,000 |\n| Gastos netos estimados de cierre | $9,000 |\n| Depósito ya pagado y acreditado | −$10,000 |\n| Efectivo restante ilustrativo para el cierre | $99,000 |",
+        "La operación es $100,000 más $9,000 menos $10,000, lo que equivale a $99,000. El depósito forma parte del dinero que ya aportaste y no constituye un descuento adicional. En una transacción real, otros créditos, prorrateos, conceptos financiados o ajustes pueden alterar el resultado. Revisa la tabla oficial de cálculo del efectivo para el cierre en lugar de suponer que este modelo simplificado reproduce todas las liquidaciones.",
+        "Un crédito que reduzca el efectivo requerido puede ser útil si deseas conservar tus reservas, pero una cantidad inicial menor no necesariamente significa que el préstamo sea menos costoso con el tiempo. Pregunta cómo influye el crédito en las condiciones de precio y revisa los términos resultantes."
+      ]
+    },
+    {
+      "heading": "Cómo comparar dos estimaciones del préstamo",
+      "paragraphs": [
+        "Imagina que dos estimaciones para el mismo monto hipotecario muestran las siguientes cifras. Para efectos de este ejemplo, suponemos que los demás costos y créditos son idénticos.",
+        "| Cargo | Estimación A | Estimación B |\n|---|---:|---:|\n| Cargos fijos de originación | $900 | $1,500 |\n| Puntos de descuento | $2,500 | $0 |\n| Total de la Sección A | $3,400 | $1,500 |\n| Otros costos de cierre | $7,500 | $7,500 |\n| Créditos del prestamista | $0 | $0 |\n| Gastos estimados totales de cierre | $10,900 | $9,000 |",
+        "La estimación B requiere $1,900 menos en el cierre. Es una conclusión matemática, no una recomendación. Si la estimación A incluye una tasa diferente u otras condiciones distintas, podría generar un resultado económico diferente durante el período en el que realmente conserves el préstamo. El monto, el producto, el plazo, el período de fijación de la tasa, el uso de la propiedad y las demás condiciones deben coincidir en la medida de lo posible.",
+        "Revisa también la tercera página de cada estimación. La tasa porcentual anual (APR, por sus siglas en inglés) refleja la tasa de interés junto con ciertos cargos financieros, expresados de forma anual. No es idéntica a la tasa de interés del préstamo y no incluye todos los gastos de cierre. Examina también los datos comparativos a cinco años y el capital pagado que aparecen en la estimación. Estas cifras ayudan a comparar costos iniciales distintos, pero no sustituyen una evaluación según cuánto tiempo esperas conservar el préstamo.",
+        "Pide a cada proveedor que te explique las diferencias que no logres identificar. Si los impuestos o seguros estimados difieren considerablemente, aclara las condiciones antes de declarar que una oferta es mejor. Una estimación más precisa no implica necesariamente un financiamiento más costoso."
+      ]
+    },
+    {
+      "heading": "Por qué pueden cambiar los cargos antes del cierre",
+      "paragraphs": [
+        "Una hoja de cálculo preliminar no equivale a un Loan Estimate oficial. Determinados cargos informados en la estimación oficial generalmente no pueden aumentar salvo que exista una excepción válida; otros conceptos tienen distintas reglas de tolerancia. La posibilidad de emitir una estimación revisada depende de los hechos y de las disposiciones aplicables.",
+        "Por ejemplo, un cambio importante en el préstamo solicitado o en la información que afecta la transacción podría justificar una divulgación revisada en ciertas circunstancias. Eso no significa que todo cambio en los costos esté permitido simplemente porque se emitió una nueva estimación. Si cambia un cargo, solicita una explicación clara del motivo y la divulgación revisada.",
+        "Antes de formalizar el préstamo, revisa el Closing Disclosure (divulgación de cierre) cuando corresponda y compara la Sección A y las cifras del efectivo necesario para cerrar con la estimación pertinente. Verifica que estén reflejados los créditos acordados. Plantea cualquier diferencia cuanto antes, en vez de esperar al momento de firmar. Tu asesor hipotecario puede ayudarte a entender los cambios y la Oficina para la Protección Financiera del Consumidor (CFPB) ofrece orientación sobre qué hacer cuando los cargos son distintos."
+      ]
+    },
+    {
+      "heading": "Errores que pueden llevarte a interpretar mal una estimación",
+      "paragraphs": [
+        "El primer error común es considerar todos los gastos de cierre como ingresos del prestamista. Una liquidación puede incluir impuestos, seguros, depósitos en cuentas de reserva y cargos correspondientes a proveedores independientes. El segundo error es sumar dos veces los puntos de descuento porque aparecen como porcentaje y como monto en dólares. Se trata de dos maneras de expresar un mismo cargo.",
+        "El tercero es pensar que un préstamo anunciado sin cargo de originación no tiene costo. Otros cargos y condiciones de precio todavía pueden variar. El cuarto es confiar en la cotización de otra persona: los requisitos, la propiedad, el tipo de préstamo y las condiciones de precio pueden cambiar las cifras.",
+        "Finalmente, evita negociar un solo concepto sin examinar el resto. Una reducción en un cargo puede coincidir con un cambio en otra parte de la oferta. Solicita alternativas por escrito y compara la transacción completa, en lugar de centrarte en una sola frase atractiva."
+      ]
+    },
+    {
+      "heading": "Una conversación práctica con tu asesor hipotecario",
+      "paragraphs": [
+        "Cuando recibas una cotización, pregunta cuáles cargos aparecen en la Sección A, cuáles se calculan mediante porcentajes y si existen puntos opcionales. Solicita alternativas con condiciones comparables y pide el costo en dólares de cualquier diferencia de precio. Conversa sobre el efectivo disponible, tus reservas para emergencias y cuánto tiempo esperas conservar el préstamo. Si compras en la región del DMV, solicita asimismo una estimación específica de liquidación cuando conozcas la dirección de la propiedad.",
+        "No necesitas conocer todos los términos técnicos antes de empezar. Lleva la estimación escrita y cualquier oferta de otro prestamista, e identifica las cifras que no entiendas. El objetivo es tomar una decisión financiera informada, no convencerte de que un cargo es aceptable solo porque ya has invertido tiempo en la transacción."
+      ]
+    },
+    {
+      "heading": "Preguntas frecuentes",
+      "paragraphs": [
+        "**¿Puedo calcular un cargo de originación antes de solicitar una hipoteca?** Puedes ilustrar un porcentaje o cargo fijo utilizando un monto hipotético, pero únicamente los documentos reales del proveedor permiten establecer los cargos cotizados para tus circunstancias.",
+        "**¿Un punto siempre equivale al uno por ciento?** Un punto de descuento hipotecario representa el uno por ciento del monto del préstamo. Su efecto sobre la tasa no es fijo entre prestamistas ni productos. Solicita las opciones comparables reales.",
+        "**¿Todos los prestamistas deben cobrar un cargo de originación?** Las estructuras de precio varían, y un cargo específico puede no aparecer en todas las ofertas. Compara las condiciones escritas generales y el desglose completo de los gastos de cierre.",
+        "**¿Puedo utilizar la misma hoja para un refinanciamiento?** La aritmética puede ayudarte si se presenta un cargo fijo o porcentual, pero el efectivo de cierre y los cálculos de cancelación de la deuda son distintos a los de una compra. Algunos productos utilizan otros formularios. Confirma qué documentos corresponden.",
+        "**¿El total más bajo de la Sección A garantiza la mejor oferta?** No. Considera las condiciones del financiamiento, los créditos, otros costos, el efectivo necesario y el período en el que esperas conservar la hipoteca."
+      ]
+    },
+    {
+      "heading": "Da el siguiente paso con claridad",
+      "paragraphs": [
+        "Lee nuestra guía sobre [cómo usar una calculadora hipotecaria para comprar vivienda en el DMV](/knowledge-center/articles/es/calculadora-hipoteca-compra-vivienda) para considerar los cargos iniciales estimados junto con tu presupuesto mensual de vivienda. Usa esa información para prepararte para una conversación sobre estimaciones reales y opciones de financiamiento."
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "label": "CFPB: Servicios y cargos de originación hipotecaria",
+      "url": "https://www.consumerfinance.gov/ask-cfpb/what-are-mortgage-origination-services-what-is-an-origination-fee-en-155/",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "label": "CFPB: Puntos de descuento y créditos del prestamista",
+      "url": "https://www.consumerfinance.gov/ask-cfpb/how-should-i-use-lender-credits-and-points-also-called-discount-points-en-136/",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "label": "CFPB: Tasa de interés hipotecaria frente a APR",
+      "url": "https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-mortgage-interest-rate-and-an-apr-en-135/",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "label": "CFPB: Cómo elegir una oferta de préstamo",
+      "url": "https://www.consumerfinance.gov/owning-a-home/compare/",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "label": "CFPB: Cambios entre la estimación del préstamo y la divulgación de cierre",
+      "url": "https://www.consumerfinance.gov/ask-cfpb/my-rate-or-the-fees-changed-between-my-loan-estimate-and-my-closing-disclosure-what-do-i-do-en-184/",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "label": "CFPB: Reglamento Z: contenido de la estimación del préstamo, 12 CFR 1026.37",
+      "url": "https://www.consumerfinance.gov/rules-policy/regulations/1026/37/",
+      "checkedOn": "2026-12-11"
+    },
+    {
+      "label": "CFPB: Reglamento Z: plazos de divulgación y estimaciones revisadas, 12 CFR 1026.19",
+      "url": "https://www.consumerfinance.gov/rules-policy/regulations/1026/19/",
+      "checkedOn": "2026-12-11"
+    }
+  ],
+  "relatedLinks": [
+    {
+      "label": "Cómo trabajamos",
+      "href": "/how-it-works"
+    },
+    {
+      "label": "Explora opciones de financiamiento",
+      "href": "/solutions"
+    },
+    {
+      "label": "Centro de conocimiento hipotecario",
+      "href": "/knowledge-center"
+    }
+  ],
+  "featuredImage": {
+    "src": "/knowledge/mortgage-loan-origination-fee-calculator.png",
+    "alt": "Calculadora, documentos ilustrativos de una estimación hipotecaria, maqueta de casa y libreta azul marino sobre un escritorio marfil"
+  },
+  "editorial": {
+    "format": "worksheet-v1",
+    "callout": {
+      "heading": "Planifica con confianza",
+      "text": "Explora nuestras herramientas hipotecarias gratuitas y comprende tus opciones.",
+      "link_label": "Explora las herramientas",
+      "url": "/smart-tools"
+    },
+    "cta": {
+      "text": "¿Tienes preguntas sobre cómo se aplica a tu situación? Conversemos sobre tus opciones, sin compromiso.",
+      "label": "Conversemos sobre tus opciones",
+      "url": "/free-consultation/ES?utm_source=knowledge-center&utm_medium=owned-content&utm_campaign=mortgage-loan-origination-fee-calculator"
+    },
+    "sourceNote": "Las fechas corresponden a la verificación de las fuentes, no necesariamente a su publicación original."
+  }
+}

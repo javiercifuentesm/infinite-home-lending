@@ -10,7 +10,7 @@ const EDITORIAL_IMAGE = '/knowledge/mortgage-guides-couple.webp';
 const editorialImage = (a) => a.featuredImage?.src || a.ogImage || EDITORIAL_IMAGE;
 const PUBLISHER_LOGO = '/images/ihl-logo.png';
 const LOCAL_IMAGE_RE = /^\/[a-zA-Z0-9/_.-]+\.(?:jpg|jpeg|png|webp)$/i;
-const RELATED_PATHS = new Set(['/loan-solutions', '/about', '/ES', '/knowledge-center', '/solutions', '/how-we-work', '/smart-tools', '/tools/homebuying-power-map']);
+const RELATED_PATHS = new Set(['/loan-solutions', '/about', '/ES', '/knowledge-center', '/solutions', '/how-we-work', '/how-it-works', '/smart-tools', '/tools/homebuying-power-map']);
 const SHA256_RE = /^[a-f0-9]{64}$/;
 
 const safe = (s) => typeof s === 'string' && /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(s);
@@ -52,6 +52,36 @@ export const latestModifiedAt = (approval, release = null) => {
   return publishedAt;
 };
 
+const worksheetArticlePath = /^\/knowledge-center\/articles\/(en|es)\/[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const worksheetCTAPath = (a) =>
+  (a.lang === 'es' ? '/free-consultation/ES' : '/free-consultation') +
+  '?utm_source=knowledge-center&utm_medium=owned-content&utm_campaign=' + a.id;
+
+function renderWorksheetInline(raw, lang) {
+  const token = /\*\*([^*]+)\*\*|\[([^\]\n]+)\]\(([^\s)]+)\)/g;
+  let markup = '', cursor = 0;
+  for (const m of raw.matchAll(token)) {
+    markup += esc(raw.slice(cursor, m.index));
+    if (m[1]) markup += `<strong>${esc(m[1])}</strong>`;
+    else {
+      if (worksheetArticlePath.exec(m[3])?.[1] !== lang) throw Error('Unregistered worksheet article link');
+      markup += `<a href="${esc(m[3])}">${esc(m[2])}</a>`;
+    }
+    cursor = m.index + m[0].length;
+  }
+  return markup + esc(raw.slice(cursor));
+}
+function renderWorksheetBlock(raw, lang) {
+  if (!raw.startsWith('|')) return `<p>${renderWorksheetInline(raw, lang)}</p>`;
+  const [header, delimiter, ...body] = raw.trim().split('\n').map((row) => {
+    if (!row.startsWith('|') || !row.endsWith('|')) throw Error('Malformed worksheet table row');
+    return row.slice(1, -1).split('|').map((value) => value.trim());
+  });
+  if (header.length < 2 || !delimiter?.every((v) => /^:?-{3,}:?$/.test(v)) || !body.length ||
+    [delimiter, ...body].some((row) => row.length !== header.length)) throw Error('Malformed worksheet table');
+  return `<div class="worksheet-table" tabindex="0" role="region" aria-label="${lang === 'es' ? 'Tabla del ejemplo' : 'Example table'}"><table><thead><tr>${header.map((v) => `<th scope="col">${renderWorksheetInline(v,lang)}</th>`).join('')}</tr></thead><tbody>${body.map((row) => `<tr>${row.map((v) => `<td>${renderWorksheetInline(v,lang)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+}
+
 export function validatePair(pair, approval) {
   if (
     pair.length !== 2 ||
@@ -70,6 +100,15 @@ export function validatePair(pair, approval) {
       need(s.heading, 'heading');
       if (!Array.isArray(s.paragraphs) || !s.paragraphs.length) throw Error('Empty section');
       s.paragraphs.forEach((p) => need(p, 'paragraph'));
+    }
+    if (a.editorial !== undefined) {
+      const w = a.editorial;
+      if (w?.format !== 'worksheet-v1' || w.callout?.url !== '/smart-tools' ||
+        w.cta?.url !== worksheetCTAPath(a)) throw Error('Invalid worksheet format or destinations');
+      for (const v of [w.callout.heading, w.callout.text, w.callout.link_label, w.cta.text, w.cta.label, w.sourceNote]) {
+        need(v, 'worksheet text');
+      }
+      for (const section of a.sections) section.paragraphs.forEach((p) => renderWorksheetBlock(p,a.lang));
     }
     if (!Array.isArray(a.sources) || !a.sources.length) throw Error('Missing sources');
     if (a.relatedLinks !== undefined) {
@@ -406,6 +445,7 @@ const STATIC_STYLES = [
   '.site-nav{font-family:var(--font-sans);font-size:11px;font-weight:600;letter-spacing:.14em}.crumb-bar{font-size:13px}.editorial-hero .eyebrow,.editorial-kicker{font-family:var(--font-sans);font-size:11px;font-weight:600;letter-spacing:.14em}',
   // Article display follows the Knowledge Center page title, intro, and section/context typography.
   '.editorial-hero h1{font-family:var(--font-heading);font-size:2.35rem;font-weight:600;line-height:1.06;letter-spacing:-.035em}.editorial-deck{font-family:var(--font-sans);font-size:1.125rem;font-weight:300;line-height:1.625}.editorial-reading h2,.editorial-reading .editorial-section h2{font-family:var(--font-heading);font-size:1.875rem;font-weight:600;line-height:1.1;letter-spacing:-.03em}.editorial-reading .editorial-section p{font-family:var(--font-sans);font-size:16px;line-height:1.65;font-weight:400}.editorial-publisher,.editorial-contents ol{font-size:13px}.editorial-resources p:not(.editorial-kicker),.editorial-resources a{font-size:14px}.editorial-reading .sources{font-size:14px}.editorial-reading .disclosure{font-size:13px;line-height:1.65}',
+  '.worksheet-table{max-width:100%;overflow-x:auto;margin:1.2em 0;background:white;border:1px solid #dfd8c9;border-radius:8px}.worksheet-table table{border-collapse:collapse;width:100%;font:inherit;font-size:.88rem}.worksheet-table th,.worksheet-table td{padding:10px 12px;text-align:left;border-bottom:1px solid #e7e2d8;vertical-align:top}.worksheet-table th{background:#0b2a4a;color:#fff}.worksheet-table tbody tr:nth-child(even){background:#faf7f0}.worksheet-table td:not(:first-child){white-space:nowrap}.worksheet-table:focus-visible{outline:2px solid #0b2a4a}.source-note{font-size:.85rem;color:#526071}',
   '@media(min-width:640px){.editorial-hero h1{font-size:3rem}.editorial-deck{font-size:1.25rem}.editorial-reading h2,.editorial-reading .editorial-section h2{font-size:2.25rem}.editorial-reading .editorial-section p{font-size:17px}}@media(min-width:1024px){.editorial-hero h1{font-size:3.25rem}}',
 ].join('');
 
@@ -507,16 +547,17 @@ export function renderArticle(a, other, approval, release = null) {
     : '');
   const featuredMedia = `<figure class="featured-media"><img src="${esc(ogImage)}" alt="${esc(imageAlt)}" loading="eager" fetchpriority="high"></figure>`;
   const contents = `<nav class="editorial-contents" aria-label="${es ? 'Contenido de la guía' : 'Guide contents'}"><p class="editorial-kicker">${es ? 'EN ESTA GUÍA' : 'IN THIS GUIDE'}</p><ol>${a.sections.map((s, i) => `<li><a href="#section-${i + 1}">${esc(s.heading)}</a></li>`).join('')}</ol></nav>`;
-  const toolsPanel = `<aside class="editorial-resources"><p class="editorial-kicker">${es ? 'PLANIFIQUE CON CONFIANZA' : 'PLAN WITH CONFIDENCE'}</p><p>${es ? 'Explore nuestras herramientas hipotecarias gratuitas y conozca sus opciones.' : 'Explore our free mortgage tools and understand your options.'}</p><a href="/smart-tools">${es ? 'Explorar herramientas' : 'Explore Smart Tools'} &rarr;</a></aside>`;
+  const worksheet = a.editorial?.format === 'worksheet-v1' ? a.editorial : null;
+  const toolsPanel = worksheet ? `<aside class="editorial-resources"><p class="editorial-kicker">${esc(worksheet.callout.heading)}</p><p>${esc(worksheet.callout.text)}</p><a href="/smart-tools">${esc(worksheet.callout.link_label)} &rarr;</a></aside>` : `<aside class="editorial-resources"><p class="editorial-kicker">${es ? 'PLANIFIQUE CON CONFIANZA' : 'PLAN WITH CONFIDENCE'}</p><p>${es ? 'Explore nuestras herramientas hipotecarias gratuitas y conozca sus opciones.' : 'Explore our free mortgage tools and understand your options.'}</p><a href="/smart-tools">${es ? 'Explorar herramientas' : 'Explore Smart Tools'} &rarr;</a></aside>`;
 
   const body = `${crumbNav}<article class="editorial-article"><header class="editorial-hero"><div class="editorial-hero-copy"><p class="eyebrow">${es ? 'LA BIBLIOTECA EDITORIAL DE IHL' : 'THE IHL EDITORIAL LIBRARY'}</p><h1>${esc(a.title)}</h1><p class="editorial-deck">${esc(a.description)}</p><div class="editorial-publisher">${publisherLine}</div></div>${featuredMedia}</header><div class="editorial-layout"><div class="editorial-sidebar">${contents}${toolsPanel}</div><div class="editorial-reading">${a.sections
     .map(
       (s, i) =>
-        `<section id="section-${i + 1}" class="editorial-section"><h2>${esc(s.heading)}</h2>${s.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('')}</section>`
+        `<section id="section-${i + 1}" class="editorial-section"><h2>${esc(s.heading)}</h2>${s.paragraphs.map((p) => worksheet ? renderWorksheetBlock(p, a.lang) : `<p>${esc(p)}</p>`).join('')}</section>`
     )
-    .join('')}${related}<section><h2>${es ? 'Fuentes' : 'Sources'}</h2><ul class="sources">${a.sources
+    .join('')}${related}<section><h2>${es ? 'Fuentes' : 'Sources'}</h2>${worksheet ? `<p class="source-note">${esc(worksheet.sourceNote)}</p>` : ''}<ul class="sources">${a.sources
     .map((s) => `<li><a href="${esc(s.url)}" rel="noopener noreferrer">${esc(s.label)}</a> (${esc(s.checkedOn)})</li>`)
-    .join('')}</ul></section><aside class="disclosure">${esc(a.disclosure)}</aside><div class="cta-box"><p>${es ? '¿Tienes preguntas sobre cómo esto aplica a tu situación? Conversemos sin compromiso.' : 'Have questions about how this applies to your situation? Let’s talk through your options — no obligation.'}</p><a class="cta" href="${es ? '/free-consultation/ES' : '/free-consultation'}?utm_source=knowledge-center&amp;utm_medium=owned-content&amp;utm_campaign=${esc(a.id)}">${es ? 'Conversemos sobre tus opciones' : 'Discuss your mortgage options'}</a></div></div></div></article>`;
+    .join('')}</ul></section><aside class="disclosure">${esc(a.disclosure)}</aside><div class="cta-box"><p>${worksheet ? esc(worksheet.cta.text) : es ? '¿Tienes preguntas sobre cómo esto aplica a tu situación? Conversemos sin compromiso.' : 'Have questions about how this applies to your situation? Let’s talk through your options — no obligation.'}</p><a class="cta" href="${es ? '/free-consultation/ES' : '/free-consultation'}?utm_source=knowledge-center&amp;utm_medium=owned-content&amp;utm_campaign=${esc(a.id)}">${worksheet ? esc(worksheet.cta.label) : es ? 'Conversemos sobre tus opciones' : 'Discuss your mortgage options'}</a></div></div></div></article>`;
 
   return shell(a.lang, a.title, a.description, url, body, extra, {
     ogType: 'article',

@@ -30,5 +30,10 @@
     "id": "mortgage-loan-origination-process",
     "contentSha256": "b8917d7a05cfa52d9b0a5874cfdc1daf1e3cb95e83f82be331ce233545f2f939",
     "releasedAt": "2026-12-09T15:00:00.664Z"
+  },
+  {
+    "id": "mortgage-loan-origination-fee-calculator",
+    "contentSha256": "b7ce151de0f26b6c8cc0d323663f2577ee3c4b8ea92261791283f66555329b4c",
+    "releasedAt": "2026-12-15T15:00:00.000Z"
   }
 ]
