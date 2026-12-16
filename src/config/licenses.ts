@@ -64,14 +64,20 @@ export function joinList(items: string[], locale: "en" | "es"): string {
   return locale === "es" ? `${head} y ${last}` : `${head}, and ${last}`;
 }
 
-/** Compact company licensing footprint for footers, derived from active license records. */
+/** Company licensing line for footers, derived from active license records. */
 export function getLicensedInFooterText(locale: "en" | "es"): string {
-  const activeStateAbbreviations = licenses
-    .filter((license) => license.status === "active")
-    .map((license) => license.state);
+  const active = new Set(
+    licenses.filter((license) => license.status === "active").map((license) => license.state),
+  );
 
-  const states = joinList(activeStateAbbreviations, locale);
-  return locale === "es" ? `Licenciado en ${states}.` : `Licensed in ${states}.`;
+  if (active.has("MD") && active.has("DC") && active.has("VA")) {
+    return locale === "es"
+      ? "Con licencia en Maryland, Washington, DC y Virginia."
+      : "Licensed in Maryland, Washington, DC, and Virginia.";
+  }
+
+  const states = joinList([...active], locale);
+  return locale === "es" ? `Con licencia en ${states}.` : `Licensed in ${states}.`;
 }
 
 export function formatStateLicenseLine(record: LicenseRecord, locale: "en" | "es"): string {

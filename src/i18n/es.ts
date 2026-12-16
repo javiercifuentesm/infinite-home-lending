@@ -17,29 +17,29 @@ export const es = {
     "Sarah es nuestra Concierge Hipotecaria de IHL. No es una asesora hipotecaria con licencia. La información proporcionada es únicamente con fines educativos.",
 
   "trustBar.nmls": "NMLS #2831765",
-  "trustBar.region": "Washington, D.C. y Maryland",
+  "trustBar.region": "Con licencia en Maryland, Washington, DC y Virginia.",
   "trustBar.equalHousing": "Prestamista de Vivienda Equitativa",
 
   "home.meta.title": "Inicio",
   "home.meta.description":
-    "Asesoría hipotecaria premium en Washington, D.C. y Maryland. Compare opciones de préstamo, use calculadoras inteligentes y reciba orientación clara según sus metas—no solo una tasa.",
+    "Asesoría hipotecaria premium en Maryland, Washington, DC y Virginia. Compare opciones de préstamo, use calculadoras inteligentes y reciba orientación clara según sus metas—no solo una tasa.",
   "about.meta.title": "Nosotros",
   "about.meta.description":
     "Conozca quién es Infinite Home Lending, por qué existe y cómo nuestro enfoque de asesoría ayuda a los prestatarios a navegar el financiamiento de vivienda con claridad y confianza.",
   "solutions.meta.title": "Soluciones de Préstamo",
   "solutions.meta.description":
-    "Compare préstamos convencionales, FHA, VA, USDA, refinanciamiento, HELOC y opciones especializadas en Washington, D.C. y Maryland antes de elegir una estructura.",
+    "Compare préstamos convencionales, FHA, VA, USDA, refinanciamiento, HELOC y opciones especializadas en Maryland, Washington, DC y Virginia antes de elegir una estructura.",
   "howItWorks.meta.description":
-    "Descubra cómo Infinite Home Lending guía a prestatarios en Washington, D.C. y Maryland desde la primera llamada hasta el cierre—con hitos claros y apoyo directo del asesor.",
+    "Descubra cómo Infinite Home Lending guía a prestatarios en Maryland, Washington, DC y Virginia desde la primera llamada hasta el cierre—con hitos claros y apoyo directo del asesor.",
   "contact.meta.title": "Contáctenos",
   "contact.meta.description":
-    "Contacte a Infinite Home Lending sobre compra, refinanciamiento o capital en Washington, D.C. y Maryland. Comparta sus metas y reciba próximos pasos claros de asesores licenciados.",
+    "Contacte a Infinite Home Lending sobre compra, refinanciamiento o capital en Maryland, Washington, DC y Virginia. Comparta sus metas y reciba próximos pasos claros de asesores licenciados.",
   "smartTools.meta.title": "Herramientas Inteligentes",
   "smartTools.meta.description":
-    "Calculadoras hipotecarias gratuitas para compradores y propietarios en Washington, D.C. y Maryland. Modele pagos, patrimonio, costos de esperar e impacto del crédito antes de solicitar.",
+    "Calculadoras hipotecarias gratuitas para compradores y propietarios en Maryland, Washington, DC y Virginia. Modele pagos, patrimonio, costos de esperar e impacto del crédito antes de solicitar.",
   "knowledge.meta.title": "Centro de Conocimiento",
   "knowledge.meta.description":
-    "Guías hipotecarias para Washington, D.C. y Maryland—compra, refinanciamiento, tipos de préstamo y números explicados sin jerga. Encuentre respuestas claras antes de decidir.",
+    "Guías hipotecarias para Maryland, Washington, DC y Virginia—compra, refinanciamiento, tipos de préstamo y números explicados sin jerga. Encuentre respuestas claras antes de decidir.",
 
   // Footer
   "footer.tagline": "Asesoría hipotecaria de alto nivel, diseñada alrededor de su vida — no solo de su tasa. Atendemos Maryland, D.C. y Virginia",
@@ -57,11 +57,11 @@ export const es = {
   "footer.contact": "Contacto",
   "footer.smartTools": "Herramientas inteligentes",
   "footer.dealDesk": "Deal Desk",
-  "dealDesk.partnerCTA.serviceArea": "Para profesionales inmobiliarios con licencia en Washington, D.C. y Maryland.",
+  "dealDesk.partnerCTA.serviceArea": "Para profesionales inmobiliarios con licencia en Maryland, Washington, DC y Virginia.",
   "footer.calculators": "Calculadoras",
   "footer.startPreApproval": "Iniciar pre-aprobación",
   "footer.rights": "Todos los derechos reservados.",
-  "footer.nmls": "Licenciado en MD, DC y VA.",
+  "footer.nmls": "Con licencia en Maryland, Washington, DC y Virginia.",
   "footer.nmlsConsumerAccessPrefix": "Información de licencias disponible a través de ",
   "footer.nmlsConsumerAccessLink": "NMLS Consumer Access",
   "footer.loanDisclaimer": "Todos los préstamos están sujetos a aprobación de crédito. Las tasas y condiciones pueden cambiar sin previo aviso.",
@@ -353,8 +353,7 @@ export const es = {
   "contact.purchase.property.address.placeholder": "Calle, ciudad, estado",
   "contact.purchase.property.where.question": "¿Dónde planea comprar?",
   "contact.purchase.property.where.body": "Esto nos ayuda a entender su mercado y guiarle con más precisión.",
-  "contact.purchase.property.comingSoon": "Próximamente",
-  "contact.purchase.property.expanding": "Licenciado en Washington, D.C. y Maryland.",
+  "contact.purchase.property.expanding": "Con licencia en Maryland, Washington, DC y Virginia.",
   "contact.purchase.property.county.question": "¿En qué condado está interesado?",
   "contact.purchase.property.county.placeholder": "Seleccione un condado",
   "contact.purchase.property.city.question": "¿Qué ciudad o área?",
@@ -508,7 +507,7 @@ export const es = {
   "smartTools.eyebrow": "Infinite Home Lending",
   "smartTools.title": "Herramientas Inteligentes",
   "smartTools.subtitle": "Herramientas interactivas diseñadas para brindar claridad en decisiones hipotecarias reales.",
-  "smartTools.builtFor": "Diseñado para Washington, D.C. y Maryland",
+  "smartTools.builtFor": "Diseñado para Maryland, Washington, DC y Virginia",
   "smartTools.featuredTool": "Herramienta Destacada",
   "smartTools.allTools": "Todas las Herramientas",
   "smartTools.mostUsed": "Más Utilizada",
@@ -2975,7 +2974,7 @@ export const es = {
   "compliance.licensing.states.title": "Licencias estatales",
   "compliance.licensing.states.item1": "Licencia de Corredor Hipotecario de Washington, D.C. (activa)",
   "compliance.licensing.states.item2": "Licencia Hipotecaria de Maryland (activa)",
-  "compliance.licensing.states.item3": "Licencia de Virginia pendiente de aprobación",
+  "compliance.licensing.states.item3": "Licencia de Corredor de Virginia (activa) · MC-8214",
   "compliance.licensing.mlo.title": "Originadores de préstamos hipotecarios",
   "compliance.licensing.mlo.p1":
     "Los siguientes profesionales hipotecarios con licencia están asociados con Infinite Home Lending:",
@@ -3180,7 +3179,7 @@ export const es = {
   "advisor.alma.about.principles.3.body":
     "Desde la primera conversación hasta el cierre, siempre debe saber en qué etapa se encuentra y qué sigue.",
   "advisor.alma.about.credibility.languages": "Inglés y Español",
-  "advisor.alma.about.credibility.region": "Washington, D.C. y Maryland",
+  "advisor.alma.about.credibility.region": "Maryland, Washington, DC y Virginia",
   "advisor.alma.about.audiences.heading": "A QUIÉN AYUDO",
   "advisor.alma.about.audiences.intro":
     "Ya sea que esté comprando su primera vivienda, buscando su próximo hogar, refinanciando, invirtiendo o explorando una manera diferente de calificar, mi función es ayudarle a entender el camino que tiene frente a usted.",
