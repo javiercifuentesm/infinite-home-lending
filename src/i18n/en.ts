@@ -17,7 +17,7 @@ export const en = {
     "Sarah is our IHL Mortgage Concierge — not a licensed advisor. Information is educational only.",
 
   "trustBar.nmls": "NMLS #2831765",
-  "trustBar.region": "Washington, DC & Maryland",
+  "trustBar.region": "Licensed in Maryland, Washington, DC, and Virginia.",
   "trustBar.equalHousing": "Equal Housing Lender",
 
   "home.meta.title": "Home",
@@ -33,10 +33,10 @@ export const en = {
     "See how Infinite Home Lending guides MD, DC, and VA borrowers from first call to closing—with clear milestones, proactive updates, and advisor-led support.",
   "contact.meta.title": "Contact Us",
   "contact.meta.description":
-    "Contact Infinite Home Lending for purchase, refinance, or equity questions in Washington, DC & Maryland. Share your goals and get clear next steps from licensed advisors.",
+    "Contact Infinite Home Lending for purchase, refinance, or equity questions in Maryland, Washington, DC, and Virginia. Share your goals and get clear next steps from licensed advisors.",
   "smartTools.meta.title": "Smart Tools",
   "smartTools.meta.description":
-    "Free interactive mortgage calculators for Washington, DC & Maryland buyers and homeowners. Model payments, equity, waiting costs, and credit impact before you apply.",
+    "Free interactive mortgage calculators for buyers and homeowners in Maryland, Washington, DC, and Virginia. Model payments, equity, waiting costs, and credit impact before you apply.",
   "knowledge.meta.title": "Knowledge Center",
   "knowledge.meta.description":
     "Mortgage guides for Maryland, DC, and Virginia—buying, refinancing, loan types, and numbers explained without jargon. Find clear answers before you decide.",
@@ -57,11 +57,11 @@ export const en = {
   "footer.contact": "Contact",
   "footer.smartTools": "Smart Tools",
   "footer.dealDesk": "Deal Desk",
-  "dealDesk.partnerCTA.serviceArea": "For licensed real estate professionals in Washington, DC & Maryland.",
+  "dealDesk.partnerCTA.serviceArea": "For licensed real estate professionals in Maryland, Washington, DC, and Virginia.",
   "footer.calculators": "Calculators",
   "footer.startPreApproval": "Start Pre-Approval",
   "footer.rights": "All rights reserved.",
-  "footer.nmls": "Licensed in MD, DC, and VA.",
+  "footer.nmls": "Licensed in Maryland, Washington, DC, and Virginia.",
   "footer.nmlsConsumerAccessPrefix": "Licensing details available via ",
   "footer.nmlsConsumerAccessLink": "NMLS Consumer Access",
   "footer.loanDisclaimer": "All loans subject to credit approval. Rates and terms subject to change without notice.",
@@ -352,8 +352,7 @@ export const en = {
   "contact.purchase.property.address.placeholder": "Street, city, state",
   "contact.purchase.property.where.question": "Where are you planning to buy?",
   "contact.purchase.property.where.body": "This helps us understand your market and guide you more precisely.",
-  "contact.purchase.property.comingSoon": "Coming soon",
-  "contact.purchase.property.expanding": "Licensed in Washington, DC & Maryland.",
+  "contact.purchase.property.expanding": "Licensed in Maryland, Washington, DC, and Virginia.",
   "contact.purchase.property.county.question": "Which county are you interested in?",
   "contact.purchase.property.county.placeholder": "Select a county",
   "contact.purchase.property.city.question": "Which city or area?",
@@ -507,7 +506,7 @@ export const en = {
   "smartTools.eyebrow": "Infinite Home Lending",
   "smartTools.title": "Smart Tools",
   "smartTools.subtitle": "Interactive tools designed to bring clarity to real mortgage decisions.",
-  "smartTools.builtFor": "Built for Washington, DC & Maryland",
+  "smartTools.builtFor": "Built for Maryland, Washington, DC, and Virginia",
   "smartTools.featuredTool": "Featured Tool",
   "smartTools.allTools": "All Tools",
   "smartTools.mostUsed": "Most Used",
@@ -2969,7 +2968,7 @@ export const en = {
   "compliance.licensing.states.title": "State Licensing",
   "compliance.licensing.states.item1": "Washington, D.C. Mortgage Broker License (active)",
   "compliance.licensing.states.item2": "Maryland Mortgage Lender License (active)",
-  "compliance.licensing.states.item3": "Virginia License Pending Approval",
+  "compliance.licensing.states.item3": "Virginia Broker License (active) · MC-8214",
   "compliance.licensing.mlo.title": "Mortgage Loan Originators",
   "compliance.licensing.mlo.p1":
     "The following licensed mortgage professionals are associated with Infinite Home Lending:",
@@ -3171,7 +3170,7 @@ export const en = {
   "advisor.alma.about.principles.3.body":
     "From first conversation through closing, you should always know where things stand and what comes next.",
   "advisor.alma.about.credibility.languages": "English & Spanish",
-  "advisor.alma.about.credibility.region": "Washington, D.C. & Maryland",
+  "advisor.alma.about.credibility.region": "Maryland, Washington, DC, and Virginia",
   "advisor.alma.about.audiences.heading": "WHO I HELP",
   "advisor.alma.about.audiences.intro":
     "Whether you are buying your first home, moving into your next one, refinancing, investing, or exploring a different way to qualify, my role is to help you understand the path in front of you.",
