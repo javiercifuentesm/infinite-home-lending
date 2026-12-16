@@ -64,14 +64,23 @@ function renderWorksheetInline(raw, lang) {
     markup += esc(raw.slice(cursor, m.index));
     if (m[1]) markup += `<strong>${esc(m[1])}</strong>`;
     else {
-      if (worksheetArticlePath.exec(m[3])?.[1] !== lang) throw Error('Unregistered worksheet article link');
-      markup += `<a href="${esc(m[3])}">${esc(m[2])}</a>`;
+      const onsite = m[3].startsWith(BASE + '/') ? m[3].slice(BASE.length) : m[3];
+      const consultation = lang === 'es' ? '/free-consultation/ES/' : '/free-consultation/';
+      if (worksheetArticlePath.exec(onsite)?.[1] !== lang && onsite !== '/how-it-works' && onsite !== consultation) {
+        throw Error('Unregistered worksheet article link');
+      }
+      markup += `<a href="${esc(onsite)}">${esc(m[2])}</a>`;
     }
     cursor = m.index + m[0].length;
   }
   return markup + esc(raw.slice(cursor));
 }
 function renderWorksheetBlock(raw, lang) {
+  if (raw.startsWith('- ')) {
+    const lines = raw.split('\n');
+    if (!lines.every((line) => line.startsWith('- '))) throw Error('Malformed worksheet list');
+    return '<ul>' + lines.map((line) => '<li>' + renderWorksheetInline(line.slice(2), lang) + '</li>').join('') + '</ul>';
+  }
   if (!raw.startsWith('|')) return `<p>${renderWorksheetInline(raw, lang)}</p>`;
   const [header, delimiter, ...body] = raw.trim().split('\n').map((row) => {
     if (!row.startsWith('|') || !row.endsWith('|')) throw Error('Malformed worksheet table row');
