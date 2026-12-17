@@ -13,9 +13,9 @@ const FOUNDERS = [
   },
   {
     name: "Alma Jaramillo",
-    role: "Co-Founder",
+    role: "Co-Founder & Lending Director",
     src: COFOUNDER_SRC,
-    alt: "Alma Jaramillo, Co-Founder of Infinite Home Lending",
+    alt: "Alma Jaramillo, Co-Founder & Lending Director of Infinite Home Lending",
     objectPosition: "center",
   },
 ] as const;

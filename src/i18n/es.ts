@@ -2434,20 +2434,20 @@ export const es = {
   "about.founders.intro2":
     "Su visión fue crear una correduría hipotecaria basada en relaciones, confianza y éxito a largo plazo, donde los clientes se sientan apoyados, informados y empoderados durante todo el camino de financiamiento de vivienda.",
   "about.founders.javier.name": "Javier Cifuentes",
-  "about.founders.javier.role": "Fundador",
+  "about.founders.javier.role": "Fundador y Director General",
   "about.founders.javier.statement":
     "Ayudar a individuos y familias a navegar decisiones hipotecarias importantes con claridad, estrategia y confianza.",
-  "about.founders.javier.imageAlt": "Javier Cifuentes, Fundador de Infinite Home Lending",
+  "about.founders.javier.imageAlt": "Javier Cifuentes, Fundador y Director General de Infinite Home Lending",
   "about.founders.javier.highlight1": "Más de 24 años de experiencia en préstamos hipotecarios",
   "about.founders.javier.highlight2": "Liderazgo en ventas hipotecarias y desarrollo de equipos",
   "about.founders.javier.highlight3": "Experiencia en financiamiento estratégico y asesoría",
   "about.founders.javier.highlight4": "Educación al cliente y orientación para la toma de decisiones",
   "about.founders.javier.highlight5": "Enfoque centrado en relaciones a largo plazo",
   "about.founders.alma.name": "Alma Jaramillo",
-  "about.founders.alma.role": "Co-Fundadora",
+  "about.founders.alma.role": "Co-Fundadora y Directora de Préstamos",
   "about.founders.alma.statement":
     "Construir relaciones de confianza mediante orientación personalizada, comunicación clara y un compromiso con el éxito del cliente.",
-  "about.founders.alma.imageAlt": "Alma Jaramillo, Co-Fundadora de Infinite Home Lending",
+  "about.founders.alma.imageAlt": "Alma Jaramillo, Co-Fundadora y Directora de Préstamos de Infinite Home Lending",
   "about.founders.alma.highlight1": "Más de 20 años de experiencia en hipotecas y banca",
   "about.founders.alma.highlight2": "Orientación de financiamiento personalizada",
   "about.founders.alma.highlight3": "Análisis de prestatarios complejos e ingresos",
@@ -2533,7 +2533,7 @@ export const es = {
   "about.founders.alma.bio.p4":
     "Fluida en inglés y español, Alma ha pasado su carrera sirviendo a prestatarios en Maryland, Washington, D.C. y Virginia con el tipo de comprensión bilingüe y bicultural que no se puede enseñar en un entrenamiento de cumplimiento — solo se gana a través de dos décadas de estar presente para las personas.",
   "about.founders.alma.bio.p5":
-    "Como Co-Fundadora de Infinite Home Lending, Alma aporta ese mismo estándar a cada interacción con el cliente: estructura antes que velocidad, comprensión antes que compromiso, y un nivel de cuidado que convierte una transacción en una relación.",
+    "Como Co-Fundadora y Directora de Préstamos de Infinite Home Lending, Alma aporta ese mismo estándar a cada interacción con el cliente: estructura antes que velocidad, comprensión antes que compromiso, y un nivel de cuidado que convierte una transacción en una relación.",
 
   "about.quote.text":
     "Creemos que cada prestatario merece orientación reflexiva, comunicación transparente y soluciones adaptadas a sus metas únicas.",
@@ -2981,7 +2981,7 @@ export const es = {
   "compliance.licensing.mlo.javier.name": "Javier Cifuentes",
   "compliance.licensing.mlo.javier.role": "Fundador y Director General",
   "compliance.licensing.mlo.alma.name": "Alma Jaramillo",
-  "compliance.licensing.mlo.alma.role": "Co-Fundadora",
+  "compliance.licensing.mlo.alma.role": "Co-Fundadora y Directora de Préstamos",
   "compliance.licensing.consumerAccess.title": "NMLS Consumer Access",
   "compliance.licensing.consumerAccess.p1":
     "La información de licencias de Infinite Home Lending y sus originadores de préstamos hipotecarios puede verificarse a través de NMLS Consumer Access, la base de datos pública oficial del Nationwide Multistate Licensing System.",
@@ -3045,8 +3045,8 @@ export const es = {
   "advisor.footer.applyNow": "Solicitar Ahora",
 
   // Advisor — Alma Jaramillo
-  "advisor.alma.title": "Directora de Préstamos",
-  "advisor.alma.hero.eyebrow": "ALMA JARAMILLO · DIRECTORA DE PRÉSTAMOS",
+  "advisor.alma.title": "Co-Fundadora y Directora de Préstamos",
+  "advisor.alma.hero.eyebrow": "ALMA JARAMILLO · CO-FUNDADORA Y DIRECTORA DE PRÉSTAMOS",
   "advisor.alma.hero.headline": "Una hipoteca debe comenzar por entenderle.",
   "advisor.alma.hero.body":
     "Ya sea que esté comprando, refinanciando, invirtiendo o explorando una manera diferente de calificar, le ayudaré a entender sus opciones, evaluar los diferentes caminos y encontrar una estrategia alineada con sus metas.",
@@ -3054,9 +3054,9 @@ export const es = {
     "Le ayudaré a entender sus opciones hipotecarias y encontrar un camino alineado con sus metas.",
   "advisor.alma.hero.reassurance":
     "¿No sabe por dónde empezar? Está bien. Podemos comenzar con una conversación.",
-  "advisor.alma.seo.title": "Alma Jaramillo | Directora de Préstamos | Infinite Home Lending",
+  "advisor.alma.seo.title": "Alma Jaramillo | Co-Fundadora y Directora de Préstamos | Infinite Home Lending",
   "advisor.alma.seo.description":
-    "Trabaje con Alma Jaramillo, Directora de Préstamos en Infinite Home Lending. Orientación personalizada para comprar, refinanciar y calificar — en inglés y español.",
+    "Trabaje con Alma Jaramillo, Co-Fundadora y Directora de Préstamos en Infinite Home Lending. Orientación personalizada para comprar, refinanciar y calificar — en inglés y español.",
 
   // Advisor homepage — shared CTAs
   "advisor.home.cta.exploreSolution": "Explorar una solución",
@@ -3199,9 +3199,9 @@ export const es = {
   "advisor.alma.about.closing.body":
     "No necesita saber qué programa hipotecario necesita antes de hablar conmigo. Cuénteme qué desea lograr y podemos comenzar por ahí.",
   "advisor.alma.about.seo.title":
-    "Sobre Alma Jaramillo | Directora de Préstamos | Infinite Home Lending",
+    "Sobre Alma Jaramillo | Co-Fundadora y Directora de Préstamos | Infinite Home Lending",
   "advisor.alma.about.seo.description":
-    "Conozca a Alma Jaramillo, Directora de Préstamos en Infinite Home Lending, y descubra su enfoque personal y educativo para ayudar a los clientes a entender sus opciones hipotecarias.",
+    "Conozca a Alma Jaramillo, Co-Fundadora y Directora de Préstamos en Infinite Home Lending, y descubra su enfoque personal y educativo para ayudar a los clientes a entender sus opciones hipotecarias.",
 
   // Advisor Loan Solutions — shared
   "advisor.loanSolutions.eyebrow": "SOLUCIONES HIPOTECARIAS",
@@ -3337,7 +3337,7 @@ export const es = {
   "advisor.alma.contact.seo.title":
     "Contacto Alma Jaramillo | Programe una conversación | Infinite Home Lending",
   "advisor.alma.contact.seo.description":
-    "Programe una conversación con Alma Jaramillo, Directora de Préstamos en Infinite Home Lending. Elija un horario que le funcione — en inglés o español.",
+    "Programe una conversación con Alma Jaramillo, Co-Fundadora y Directora de Préstamos en Infinite Home Lending. Elija un horario que le funcione — en inglés o español.",
 
   // Advisor Resources — educational modal chrome (shared educational copy: data/resourceModalSummaries.ts)
   "advisor.resources.modal.close": "Cerrar",
