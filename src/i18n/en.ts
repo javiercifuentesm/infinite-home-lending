@@ -2433,20 +2433,20 @@ export const en = {
   "about.founders.intro2":
     "Their vision was to create a mortgage brokerage built on relationships, trust, and long-term success—one where clients feel supported, informed, and empowered throughout the home financing journey.",
   "about.founders.javier.name": "Javier Cifuentes",
-  "about.founders.javier.role": "Founder",
+  "about.founders.javier.role": "Founder & Managing Director",
   "about.founders.javier.statement":
     "Helping individuals and families navigate important mortgage decisions with clarity, strategy, and confidence.",
-  "about.founders.javier.imageAlt": "Javier Cifuentes, Founder of Infinite Home Lending",
+  "about.founders.javier.imageAlt": "Javier Cifuentes, Founder & Managing Director of Infinite Home Lending",
   "about.founders.javier.highlight1": "24+ years of mortgage lending experience",
   "about.founders.javier.highlight2": "Mortgage sales leadership and team development",
   "about.founders.javier.highlight3": "Strategic financing and advisory expertise",
   "about.founders.javier.highlight4": "Client education and decision-making guidance",
   "about.founders.javier.highlight5": "Long-term relationship-focused approach",
   "about.founders.alma.name": "Alma Jaramillo",
-  "about.founders.alma.role": "Co-Founder",
+  "about.founders.alma.role": "Co-Founder & Lending Director",
   "about.founders.alma.statement":
     "Building trusted relationships through personalized guidance, clear communication, and a commitment to client success.",
-  "about.founders.alma.imageAlt": "Alma Jaramillo, Co-Founder of Infinite Home Lending",
+  "about.founders.alma.imageAlt": "Alma Jaramillo, Co-Founder & Lending Director of Infinite Home Lending",
   "about.founders.alma.highlight1": "20+ years of mortgage and banking experience",
   "about.founders.alma.highlight2": "Personalized financing guidance",
   "about.founders.alma.highlight3": "Complex borrower and income analysis",
@@ -2532,7 +2532,7 @@ export const en = {
   "about.founders.alma.bio.p4":
     "Fluent in English and Spanish, Alma has spent her career serving borrowers across Maryland, Washington, D.C., and Virginia with the kind of bilingual, bicultural understanding that can't be taught in a compliance training — only earned through two decades of showing up for people.",
   "about.founders.alma.bio.p5":
-    "As Co-Founder of Infinite Home Lending, Alma brings that same standard to every client interaction: structure before speed, understanding before commitment, and a level of care that turns a transaction into a relationship.",
+    "As Co-Founder & Lending Director of Infinite Home Lending, Alma brings that same standard to every client interaction: structure before speed, understanding before commitment, and a level of care that turns a transaction into a relationship.",
 
   "about.quote.text":
     "We believe every borrower deserves thoughtful guidance, transparent communication, and solutions tailored to their unique goals.",
@@ -2975,7 +2975,7 @@ export const en = {
   "compliance.licensing.mlo.javier.name": "Javier Cifuentes",
   "compliance.licensing.mlo.javier.role": "Founder & Managing Director",
   "compliance.licensing.mlo.alma.name": "Alma Jaramillo",
-  "compliance.licensing.mlo.alma.role": "Co-Founder",
+  "compliance.licensing.mlo.alma.role": "Co-Founder & Lending Director",
   "compliance.licensing.consumerAccess.title": "NMLS Consumer Access",
   "compliance.licensing.consumerAccess.p1":
     "Licensing information for Infinite Home Lending and its mortgage loan originators may be verified through NMLS Consumer Access, the official public database for the Nationwide Multistate Licensing System.",
@@ -3039,8 +3039,8 @@ export const en = {
   "advisor.footer.applyNow": "Apply Now",
 
   // Advisor — Alma Jaramillo
-  "advisor.alma.title": "Lending Director",
-  "advisor.alma.hero.eyebrow": "ALMA JARAMILLO · LENDING DIRECTOR",
+  "advisor.alma.title": "Co-Founder & Lending Director",
+  "advisor.alma.hero.eyebrow": "ALMA JARAMILLO · CO-FOUNDER & LENDING DIRECTOR",
   "advisor.alma.hero.headline": "A mortgage should begin with understanding you.",
   "advisor.alma.hero.body":
     "Whether you're buying, refinancing, investing, or exploring a different way to qualify, I'll help you understand your options, weigh the tradeoffs, and find a path built around your goals.",
@@ -3048,9 +3048,9 @@ export const en = {
     "I'll help you understand your mortgage options and find a path built around your goals.",
   "advisor.alma.hero.reassurance":
     "Not sure where to start? That's okay. We can start with a conversation.",
-  "advisor.alma.seo.title": "Alma Jaramillo | Lending Director | Infinite Home Lending",
+  "advisor.alma.seo.title": "Alma Jaramillo | Co-Founder & Lending Director | Infinite Home Lending",
   "advisor.alma.seo.description":
-    "Work with Alma Jaramillo, Lending Director at Infinite Home Lending. Personalized guidance for buying, refinancing, and qualifying — in English and Spanish.",
+    "Work with Alma Jaramillo, Co-Founder & Lending Director at Infinite Home Lending. Personalized guidance for buying, refinancing, and qualifying — in English and Spanish.",
 
   // Advisor homepage — shared CTAs
   "advisor.home.cta.exploreSolution": "Explore a Solution",
@@ -3190,9 +3190,9 @@ export const en = {
   "advisor.alma.about.closing.body":
     "You do not need to know which mortgage program you need before we talk. Tell me what you are trying to accomplish, and we can start there.",
   "advisor.alma.about.seo.title":
-    "About Alma Jaramillo | Lending Director | Infinite Home Lending",
+    "About Alma Jaramillo | Co-Founder & Lending Director | Infinite Home Lending",
   "advisor.alma.about.seo.description":
-    "Meet Alma Jaramillo, Lending Director with Infinite Home Lending, and learn about her personal, educational approach to helping clients understand their mortgage options.",
+    "Meet Alma Jaramillo, Co-Founder & Lending Director with Infinite Home Lending, and learn about her personal, educational approach to helping clients understand their mortgage options.",
 
   // Advisor Loan Solutions — shared
   "advisor.loanSolutions.eyebrow": "LOAN SOLUTIONS",
@@ -3325,7 +3325,7 @@ export const en = {
   "advisor.alma.contact.seo.title":
     "Contact Alma Jaramillo | Schedule a Conversation | Infinite Home Lending",
   "advisor.alma.contact.seo.description":
-    "Schedule a conversation with Alma Jaramillo, Lending Director at Infinite Home Lending. Choose a time that works for you — in English or Spanish.",
+    "Schedule a conversation with Alma Jaramillo, Co-Founder & Lending Director at Infinite Home Lending. Choose a time that works for you — in English or Spanish.",
 
   // Advisor Resources — educational modal chrome (shared educational copy: data/resourceModalSummaries.ts)
   "advisor.resources.modal.close": "Close",
