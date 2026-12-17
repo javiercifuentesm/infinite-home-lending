@@ -35,5 +35,10 @@
     "id": "mortgage-loan-origination-fee-calculator",
     "contentSha256": "b7ce151de0f26b6c8cc0d323663f2577ee3c4b8ea92261791283f66555329b4c",
     "releasedAt": "2026-12-15T15:00:00.000Z"
+  },
+  {
+    "id": "mortgage-preapproval-guide-dmv",
+    "contentSha256": "9af89a63935c059a81f31c0b96f2dd9d3653a01fd613a014fe4312d0add320e4",
+    "releasedAt": "2026-12-17T15:00:00.000Z"
   }
 ]
