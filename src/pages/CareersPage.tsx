@@ -530,7 +530,7 @@ export default function CareersPage() {
                 className="mt-2 text-[11px] uppercase tracking-[0.12em]"
                 style={{ color: "rgba(46,46,46,0.5)" }}
               >
-                Founder & Managing Director · Co-Founder & Lending Director
+                Co-Founders
               </p>
               <p className="mt-1 text-sm" style={lightBody}>
                 Infinite Home Lending
