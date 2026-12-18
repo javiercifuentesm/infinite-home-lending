@@ -104,7 +104,7 @@ export function CareersFooter() {
           </div>
           <p className="mt-4 text-[10px] leading-relaxed" style={{ color: "rgba(46,46,46,0.4)" }}>
             All loans subject to credit approval. Rates and terms subject to change without notice.
-            Equal Housing Lender.
+            Equal Housing Opportunity.
           </p>
         </div>
       </div>
