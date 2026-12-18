@@ -1,6 +1,5 @@
 (function () {
   'use strict';
-  // Public company domain only, matching Google Analytics. Honor Global Privacy Control.
   if (window.__ihlMetricoolInitialized) return;
   var allowedHost = ['www.infinitehomelending.com', 'infinitehomelending.com'].indexOf(window.location.hostname) !== -1;
   var privacyOptOut = navigator.globalPrivacyControl === true;
@@ -11,6 +10,10 @@
   window.__ihlMetricoolInitialized = true;
 
   var HASH = 'c9fe5a1a36ab2df1e3eee1f8a9148f16';
+  // Reviewed in Chrome on December 18, 2026. This version sends only inside t().
+  // A different response is not executed.
+  var KNOWN_TRACKER = 'beTracker={t:function(a){"undefined"==typeof a&&(a={}),a.u=document.location.href,a.bw=window.innerWidth,a.bh=window.innerHeight,document.referrer&&""!=document.referrer&&(a.ref=document.referrer);var b=[];for(var c in a)a.hasOwnProperty(c)&&b.push(encodeURIComponent(c)+"="+encodeURIComponent(a[c]));var d=new Image;d.src="https://tracker.metricool.com/c3po.jpg?"+b.join("&")}};';
+  var KNOWN_FUNCTION = 'function(a){"undefined"==typeof a&&(a={}),a.u=document.location.href,a.bw=window.innerWidth,a.bh=window.innerHeight,document.referrer&&""!=document.referrer&&(a.ref=document.referrer);var b=[];for(var c in a)a.hasOwnProperty(c)&&b.push(encodeURIComponent(c)+"="+encodeURIComponent(a[c]));var d=new Image;d.src="https://tracker.metricool.com/c3po.jpg?"+b.join("&")}';
   var campaignKeys = {
     utm_source: true,
     utm_medium: true,
@@ -28,9 +31,6 @@
       /^\/careers-asset-capture(\/|$)/i.test(pathname);
   }
 
-  // Metricool's published tracker copies document.location.href and document.referrer.
-  // It documents no field for a replacement URL, so a page view is sent only when both
-  // are already limited to a path and standard campaign labels.
   function addressIsSafe(url) {
     if (url.hash || url.username || url.password) return false;
     var safe = true;
@@ -64,6 +64,7 @@
 
   function send() {
     if (!window.beTracker || typeof window.beTracker.t !== 'function') return;
+    if (Function.prototype.toString.call(window.beTracker.t).replace(/\s/g, '') !== KNOWN_FUNCTION.replace(/\s/g, '')) return;
     if (!pageIsTrackable()) return;
     var href = window.location.href;
     if (href === lastTracked) return;
@@ -71,19 +72,30 @@
     window.beTracker.t({ hash: HASH });
   }
 
-  function track() {
-    if (!pageIsTrackable()) return;
+  function executeKnownTracker(code) {
+    if (code !== KNOWN_TRACKER) return;
+    var script = document.createElement('script');
+    script.text = code;
+    document.head.appendChild(script);
+    send();
+  }
+
+  function loadKnownTracker() {
     if (window.beTracker) {
       send();
       return;
     }
-    if (loading) return;
+    if (loading || typeof window.fetch !== 'function') return;
     loading = true;
-    var script = document.createElement('script');
-    script.async = true;
-    script.src = 'https://tracker.metricool.com/resources/be.js';
-    script.onload = function () { send(); };
-    document.head.appendChild(script);
+    window.fetch('https://tracker.metricool.com/resources/be.js', { credentials: 'omit', cache: 'no-store' })
+      .then(function (response) { return response.ok ? response.text() : ''; })
+      .then(executeKnownTracker)
+      .catch(function () {});
+  }
+
+  function track() {
+    if (!pageIsTrackable()) return;
+    loadKnownTracker();
   }
 
   window.__ihlMetricoolTrack = track;
