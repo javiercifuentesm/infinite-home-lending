@@ -14,30 +14,82 @@
   // A different response is not executed.
   var KNOWN_TRACKER = 'beTracker={t:function(a){"undefined"==typeof a&&(a={}),a.u=document.location.href,a.bw=window.innerWidth,a.bh=window.innerHeight,document.referrer&&""!=document.referrer&&(a.ref=document.referrer);var b=[];for(var c in a)a.hasOwnProperty(c)&&b.push(encodeURIComponent(c)+"="+encodeURIComponent(a[c]));var d=new Image;d.src="https://tracker.metricool.com/c3po.jpg?"+b.join("&")}};';
   var KNOWN_FUNCTION = 'function(a){"undefined"==typeof a&&(a={}),a.u=document.location.href,a.bw=window.innerWidth,a.bh=window.innerHeight,document.referrer&&""!=document.referrer&&(a.ref=document.referrer);var b=[];for(var c in a)a.hasOwnProperty(c)&&b.push(encodeURIComponent(c)+"="+encodeURIComponent(a[c]));var d=new Image;d.src="https://tracker.metricool.com/c3po.jpg?"+b.join("&")}';
-  var campaignKeys = {
-    utm_source: true,
-    utm_medium: true,
-    utm_campaign: true,
-    utm_content: true,
-    utm_term: true
+  var publicHosts = {
+    'www.infinitehomelending.com': true,
+    'infinitehomelending.com': true
   };
-  var safeValue = /^[a-zA-Z0-9_.\/-]{1,100}$/;
+  var approvedPaths = {
+    '/': true,
+    '/ES': true,
+    '/es': true,
+    '/about': true,
+    '/solutions': true,
+    '/how-we-work': true,
+    '/how-it-works': true,
+    '/knowledge-center': true,
+    '/knowledge-center/articles/en': true,
+    '/knowledge-center/articles/es': true
+  };
+  var approvedPrograms = {
+    conventional: true,
+    fha: true,
+    va: true,
+    usda: true,
+    refinance: true,
+    'cash-out-refinance': true,
+    heloc: true,
+    reverse: true,
+    'non-qm': true,
+    dscr: true,
+    'foreign-national': true,
+    'bank-statement': true,
+    '1099-income': true,
+    'dpa-advantage': true,
+    'asset-depletion': true,
+    'pl-loan': true,
+    'fha-repair-escrow': true,
+    'fha-203k-limited': true
+  };
+  var approvedArticles = {
+    '/knowledge-center/articles/en/how-credit-score-affects-mortgage-rates': true,
+    '/knowledge-center/articles/es/como-puntaje-credito-influye-tasas-hipotecarias': true,
+    '/knowledge-center/articles/en/home-buyer-financing-options': true,
+    '/knowledge-center/articles/es/opciones-financiamiento-compra-vivienda-dmv': true,
+    '/knowledge-center/articles/en/how-home-financing-works-dmv': true,
+    '/knowledge-center/articles/es/como-funciona-financiamiento-vivienda-dmv': true,
+    '/knowledge-center/articles/en/home-purchase-mortgage-calculator': true,
+    '/knowledge-center/articles/es/calculadora-hipoteca-compra-vivienda': true,
+    '/knowledge-center/articles/en/maximum-financing-amount-home-purchase': true,
+    '/knowledge-center/articles/es/monto-maximo-financiamiento-compra-vivienda': true,
+    '/knowledge-center/articles/en/mortgage-loan-origination-fee-calculator': true,
+    '/knowledge-center/articles/es/calculadora-cargos-originacion-hipotecaria': true,
+    '/knowledge-center/articles/en/mortgage-loan-origination-process': true,
+    '/knowledge-center/articles/es/proceso-originacion-prestamo-hipotecario': true,
+    '/knowledge-center/articles/en/mortgage-preapproval-guide-dmv': true,
+    '/knowledge-center/articles/es/guia-preaprobacion-hipotecaria-dmv': true
+  };
   var lastTracked = '';
   var loading = false;
 
-  function isExcluded(pathname) {
-    return /^\/analytics\/?$/i.test(pathname) ||
-      /^\/ma-dashboard\/?$/i.test(pathname) ||
-      /^\/careers-asset-capture(\/|$)/i.test(pathname);
+  function normalizePath(pathname) {
+    if (!pathname) return '';
+    var path = String(pathname).replace(/\/+$/, '');
+    return path === '' ? '/' : path;
   }
 
-  function addressIsSafe(url) {
-    if (url.hash || url.username || url.password) return false;
-    var safe = true;
-    url.searchParams.forEach(function (value, key) {
-      if (!campaignKeys[key] || !safeValue.test(value)) safe = false;
-    });
-    return safe;
+  function isApprovedPath(pathname) {
+    var path = normalizePath(pathname);
+    if (approvedPaths[path] || approvedArticles[path]) return true;
+    var program = path.match(/^\/solutions\/programs\/([a-z0-9-]+)$/);
+    return !!(program && approvedPrograms[program[1]]);
+  }
+
+  function addressHasExtraParts(url) {
+    return url.href.indexOf('?') !== -1 ||
+      url.href.indexOf('#') !== -1 ||
+      !!url.username ||
+      !!url.password ||
+      (url.protocol !== 'https:' && url.protocol !== 'http:');
   }
 
   function currentUrl() {
@@ -51,21 +103,30 @@
   function referrerIsSafe() {
     if (!document.referrer) return true;
     try {
-      return addressIsSafe(new URL(document.referrer));
+      var referrer = new URL(document.referrer);
+      if (addressHasExtraParts(referrer)) return false;
+      if (publicHosts[referrer.hostname]) return isApprovedPath(referrer.pathname);
+      return referrer.protocol === 'https:' || referrer.protocol === 'http:';
     } catch (_) {
       return false;
     }
   }
 
-  function pageIsTrackable() {
+  function safeguardsAllowTracking() {
+    if (['www.infinitehomelending.com', 'infinitehomelending.com'].indexOf(window.location.hostname) === -1) return false;
+    if (navigator.globalPrivacyControl === true) return false;
     var url = currentUrl();
-    return !!url && !isExcluded(url.pathname) && addressIsSafe(url) && referrerIsSafe();
+    return !!url &&
+      publicHosts[url.hostname] &&
+      !addressHasExtraParts(url) &&
+      isApprovedPath(url.pathname) &&
+      referrerIsSafe();
   }
 
   function send() {
     if (!window.beTracker || typeof window.beTracker.t !== 'function') return;
     if (Function.prototype.toString.call(window.beTracker.t).replace(/\s/g, '') !== KNOWN_FUNCTION.replace(/\s/g, '')) return;
-    if (!pageIsTrackable()) return;
+    if (!safeguardsAllowTracking()) return;
     var href = window.location.href;
     if (href === lastTracked) return;
     lastTracked = href;
@@ -81,6 +142,7 @@
   }
 
   function loadKnownTracker() {
+    if (!safeguardsAllowTracking()) return;
     if (window.beTracker) {
       send();
       return;
@@ -89,12 +151,15 @@
     loading = true;
     window.fetch('https://tracker.metricool.com/resources/be.js', { credentials: 'omit', cache: 'no-store' })
       .then(function (response) { return response.ok ? response.text() : ''; })
-      .then(executeKnownTracker)
-      .catch(function () {});
+      .then(function (code) {
+        loading = false;
+        executeKnownTracker(code);
+      })
+      .catch(function () { loading = false; });
   }
 
   function track() {
-    if (!pageIsTrackable()) return;
+    if (!safeguardsAllowTracking()) return;
     loadKnownTracker();
   }
 
