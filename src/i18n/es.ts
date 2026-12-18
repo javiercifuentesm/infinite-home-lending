@@ -2853,7 +2853,7 @@ export const es = {
   "compliance.privacy.meta.description":
     "Cómo Infinite Home Lending recopila, usa y protege la información enviada a través de nuestro sitio web, formularios, correo electrónico, SMS y el chat de Sarah AI.",
   "compliance.privacy.title": "Política de privacidad",
-  "compliance.privacy.lastUpdated": "Última actualización: junio de 2026",
+  "compliance.privacy.lastUpdated": "Última actualización: diciembre de 2026",
   "compliance.privacy.intro.title": "Resumen",
   "compliance.privacy.intro.p1":
     "Infinite Home Lending («IHL», «nosotros» o «nuestro») respeta su privacidad. Esta Política de privacidad explica cómo recopilamos, usamos y protegemos la información cuando visita nuestro sitio web, envía formularios, se comunica con nosotros o interactúa con nuestros servicios, incluido Sarah, nuestra concierge hipotecaria con IA.",
@@ -2881,6 +2881,11 @@ export const es = {
     "Mejorar nuestro sitio web, herramientas y experiencia del cliente, incluida la orientación asistida por IA a través de Sarah.",
   "compliance.privacy.use.item4":
     "Mantener registros requeridos para cumplimiento, control de calidad y operaciones comerciales.",
+  "compliance.privacy.analytics.title": "Analítica del sitio web",
+  "compliance.privacy.analytics.p1":
+    "Usamos la analítica del sitio web para comprender cómo se utiliza nuestro sitio público, incluidas las páginas que se consultan y cómo llegan los visitantes. Esto nos ayuda a mejorar el sitio web y a comprender el interés en nuestros servicios. Para la analítica del sitio web utilizamos Google Analytics y Metricool. Estas herramientas pueden recibir información como las páginas que usted visita, el sitio que lo refirió, información general sobre su navegador o dispositivo, y su dirección IP.",
+  "compliance.privacy.analytics.p2":
+    "Google Analytics y Metricool no se cargan cuando su navegador envía una señal de Global Privacy Control. Metricool mide páginas públicas seleccionadas, como la página de inicio, Acerca de, la información de préstamos, Cómo trabajamos y los artículos del Centro de Conocimiento. No mide una página cuando la dirección incluye información adicional, como datos de formularios o valores de campaña. El Píxel de Meta se utiliza para la medición publicitaria y funciona de otra manera. Se carga con nuestro sitio web principal y la página de inicio en español, y registra una vista de página cuando la página se abre, incluso cuando Global Privacy Control está activo. La información contenida en la dirección de la página puede incluirse en esa vista de página.",
   "compliance.privacy.sms.title": "Comunicaciones SMS y privacidad",
   "compliance.privacy.sms.p1":
     "Si opta por recibir mensajes SMS de Infinite Home Lending, podemos enviar actualizaciones relacionadas con hipotecas, recordatorios de citas y comunicaciones de servicio al número móvil que proporcione.",

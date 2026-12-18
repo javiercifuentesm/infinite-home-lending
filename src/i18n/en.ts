@@ -2852,7 +2852,7 @@ export const en = {
   "compliance.privacy.meta.description":
     "How Infinite Home Lending collects, uses, and protects information submitted through our website, forms, email, SMS, and Sarah AI chat.",
   "compliance.privacy.title": "Privacy Policy",
-  "compliance.privacy.lastUpdated": "Last updated: June 2026",
+  "compliance.privacy.lastUpdated": "Last updated: December 2026",
   "compliance.privacy.intro.title": "Overview",
   "compliance.privacy.intro.p1":
     "Infinite Home Lending (“IHL,” “we,” “us,” or “our”) respects your privacy. This Privacy Policy explains how we collect, use, and protect information when you visit our website, submit forms, communicate with us, or interact with our services—including Sarah, our AI mortgage concierge.",
@@ -2880,6 +2880,11 @@ export const en = {
     "Improve our website, tools, and client experience—including AI-assisted guidance through Sarah.",
   "compliance.privacy.use.item4":
     "Maintain records required for compliance, quality assurance, and business operations.",
+  "compliance.privacy.analytics.title": "Website analytics",
+  "compliance.privacy.analytics.p1":
+    "We use website analytics to understand how our public website is used, including which pages are viewed and how visitors arrive. This helps us improve the website and understand interest in our services. We use Google Analytics and Metricool for website analytics. These tools may receive information such as the pages you visit, the site that referred you, general information about your browser or device, and your IP address.",
+  "compliance.privacy.analytics.p2":
+    "Google Analytics and Metricool do not load when your browser sends a Global Privacy Control signal. Metricool measures selected public pages, such as the home page, About, loan information, How We Work, and Knowledge Center articles. It does not measure a page when the page address includes extra information, such as form details or campaign values. The Meta Pixel is used for advertising measurement and works differently. It loads with our main website and Spanish home page and records a page view when the page opens, including when Global Privacy Control is on. Information in the page address may be included in that page view.",
   "compliance.privacy.sms.title": "SMS Communications & Privacy",
   "compliance.privacy.sms.p1":
     "If you opt in to receive SMS messages from Infinite Home Lending, we may send mortgage-related updates, appointment reminders, and service communications to the mobile number you provide.",
