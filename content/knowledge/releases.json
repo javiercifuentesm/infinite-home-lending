@@ -40,5 +40,10 @@
     "id": "mortgage-preapproval-guide-dmv",
     "contentSha256": "9af89a63935c059a81f31c0b96f2dd9d3653a01fd613a014fe4312d0add320e4",
     "releasedAt": "2026-12-17T15:00:00.000Z"
+  },
+  {
+    "id": "credit-score-mortgage-rates",
+    "contentSha256": "6d87f00c80bf79a1994491bc89169f973b99dca9ba2e3ea50e0a62292ed817ee",
+    "releasedAt": "2026-12-18T15:00:06.292Z"
   }
 ]
