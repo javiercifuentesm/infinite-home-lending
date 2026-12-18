@@ -97,14 +97,14 @@ test('preview hosts and Global Privacy Control do not load Metricool', async () 
 
 test('the reviewed script sends one page view and leaves the address untouched', async () => {
   const href = 'https://www.infinitehomelending.com/about';
-  const result = await settled(fixture({ href, referrer: 'https://example.com/ref' }));
+  const result = await settled(fixture({ href, referrer: 'https://www.infinitehomelending.com/' }));
   assert.equal(result.hits.length, 1);
   const payload = decodeURIComponent(result.hits[0].value);
   assert.match(payload, new RegExp(`hash=${HASH}`));
   assert.match(payload, /u=https:\/\/www\.infinitehomelending\.com\/about/);
-  assert.match(payload, /ref=https:\/\/example\.com\/ref/);
+  assert.match(payload, /ref=https:\/\/www\.infinitehomelending\.com\//);
   assert.equal(result.location.href, href);
-  assert.equal(result.document.referrer, 'https://example.com/ref');
+  assert.equal(result.document.referrer, 'https://www.infinitehomelending.com/');
   result.context.window.__ihlMetricoolTrack();
   await settled(result);
   assert.equal(result.hits.length, 1);
@@ -137,10 +137,16 @@ test('sensitive, unknown, and parameterized addresses are not transmitted', asyn
     { href: 'https://www.infinitehomelending.com/careers-asset-capture/guide' },
     { href: 'https://www.infinitehomelending.com/unknown-route' },
     { href: 'https://www.infinitehomelending.com/solutions/programs/not-a-program' },
+    { href: 'https://www.infinitehomelending.com/solutions/programs/constructor' },
     { href: 'https://www.infinitehomelending.com/knowledge-center/articles/en/not-a-published-article' },
     { href: 'https://www.infinitehomelending.com/about', referrer: 'https://www.infinitehomelending.com/free-consultation' },
     { href: 'https://www.infinitehomelending.com/about', referrer: 'https://example.com/ref?phone=3015550100' },
     { href: 'https://www.infinitehomelending.com/about', referrer: 'https://www.infinitehomelending.com/about?email=private@example.com' },
+    { href: 'https://www.infinitehomelending.com/about', referrer: 'https://example.com/clients/Synthetic-Borrower' },
+    { href: 'https://www.infinitehomelending.com/about', referrer: 'https://example.com/loans/income-250000' },
+    { href: 'https://www.infinitehomelending.com/about', referrer: 'https://example.com/' },
+    { href: 'https://www.infinitehomelending.com/about', referrer: 'http://example.com/' },
+    { href: 'https://www.infinitehomelending.com/about', referrer: 'https://example.com:444/' },
   ];
   for (const options of cases) {
     const result = await settled(fixture(options));
@@ -171,6 +177,24 @@ test('safeguards are rechecked after the tracker finishes loading', async () => 
   result.releaseFetch();
   await settled(result);
   assert.equal(result.hits.length, 0);
+});
+
+test('approved public routes and origin-only site referrers each record one page view', async () => {
+  const routes = [
+    'https://www.infinitehomelending.com/',
+    'https://www.infinitehomelending.com/ES',
+    'https://www.infinitehomelending.com/about',
+    'https://www.infinitehomelending.com/solutions',
+    'https://www.infinitehomelending.com/solutions/programs/conventional',
+    'https://www.infinitehomelending.com/how-it-works',
+    'https://www.infinitehomelending.com/knowledge-center',
+    'https://www.infinitehomelending.com/knowledge-center/articles/en/mortgage-preapproval-guide-dmv',
+  ];
+  for (const href of routes) {
+    const result = await settled(fixture({ href, referrer: 'https://infinitehomelending.com/' }));
+    assert.equal(result.hits.length, 1, href);
+    assert.equal(trackedUrls(result)[0], href);
+  }
 });
 
 test('English and Spanish public paths each record one page view', async () => {

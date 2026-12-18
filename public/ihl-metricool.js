@@ -50,6 +50,9 @@
     'fha-repair-escrow': true,
     'fha-203k-limited': true
   };
+  // No external origin is approved for this release. Origin-only HTTPS referrers
+  // can be added here later; every other external referrer is rejected.
+  var approvedExternalOrigins = {};
   var approvedArticles = {
     '/knowledge-center/articles/en/how-credit-score-affects-mortgage-rates': true,
     '/knowledge-center/articles/es/como-puntaje-credito-influye-tasas-hipotecarias': true,
@@ -71,6 +74,10 @@
   var lastTracked = '';
   var loading = false;
 
+  function isOwn(map, key) {
+    return Object.prototype.hasOwnProperty.call(map, key) && map[key] === true;
+  }
+
   function normalizePath(pathname) {
     if (!pathname) return '';
     var path = String(pathname).replace(/\/+$/, '');
@@ -79,9 +86,18 @@
 
   function isApprovedPath(pathname) {
     var path = normalizePath(pathname);
-    if (approvedPaths[path] || approvedArticles[path]) return true;
+    if (isOwn(approvedPaths, path) || isOwn(approvedArticles, path)) return true;
     var program = path.match(/^\/solutions\/programs\/([a-z0-9-]+)$/);
-    return !!(program && approvedPrograms[program[1]]);
+    return !!(program && isOwn(approvedPrograms, program[1]));
+  }
+
+  function isOriginOnly(url) {
+    return (url.pathname === '/' || url.pathname === '') &&
+      !url.search &&
+      !url.hash &&
+      !url.username &&
+      !url.password &&
+      url.port === '';
   }
 
   function addressHasExtraParts(url) {
@@ -104,9 +120,13 @@
     if (!document.referrer) return true;
     try {
       var referrer = new URL(document.referrer);
-      if (addressHasExtraParts(referrer)) return false;
-      if (publicHosts[referrer.hostname]) return isApprovedPath(referrer.pathname);
-      return referrer.protocol === 'https:' || referrer.protocol === 'http:';
+      if (isOwn(publicHosts, referrer.hostname)) {
+        if (addressHasExtraParts(referrer)) return false;
+        return isApprovedPath(referrer.pathname);
+      }
+      return referrer.protocol === 'https:' &&
+        isOriginOnly(referrer) &&
+        isOwn(approvedExternalOrigins, referrer.origin);
     } catch (_) {
       return false;
     }
@@ -117,7 +137,7 @@
     if (navigator.globalPrivacyControl === true) return false;
     var url = currentUrl();
     return !!url &&
-      publicHosts[url.hostname] &&
+      isOwn(publicHosts, url.hostname) &&
       !addressHasExtraParts(url) &&
       isApprovedPath(url.pathname) &&
       referrerIsSafe();
