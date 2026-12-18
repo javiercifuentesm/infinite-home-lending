@@ -4,25 +4,20 @@ import { readFileSync } from 'node:fs';
 import vm from 'node:vm';
 
 const source = readFileSync(new URL('../public/ihl-metricool.js', import.meta.url), 'utf8');
+const HASH = 'c9fe5a1a36ab2df1e3eee1f8a9148f16';
 
 function fixture({
   host = 'www.infinitehomelending.com',
   privacy = false,
-  href = 'https://www.infinitehomelending.com/about?utm_source=newsletter&email=private%40example.com&income=250000',
-  referrer = 'https://example.com/ref?phone=3015550100',
+  href = `https://${host}/about`,
+  referrer = 'https://example.com/ref',
 } = {}) {
   const scripts = [];
   const hits = [];
-  const listeners = {};
   const location = new URL(href);
   const history = {
-    state: null,
-    pushState(_state, _title, url) {
-      if (url) location.href = new URL(url, location.origin).href;
-    },
-    replaceState(_state, _title, url) {
-      if (url) location.href = new URL(url, location.origin).href;
-    },
+    pushState() { throw new Error('history.pushState must not be called'); },
+    replaceState() { throw new Error('history.replaceState must not be called'); },
   };
   const document = {
     referrer,
@@ -32,14 +27,9 @@ function fixture({
   const window = {
     location,
     history,
-    addEventListener(name, fn) { listeners[name] = fn; },
     beTracker: {
       t(payload) {
-        hits.push({
-          hash: payload.hash,
-          href: location.href,
-          referrer: document.referrer,
-        });
+        hits.push({ payload, href: location.href, referrer: document.referrer });
       },
     },
   };
@@ -50,55 +40,88 @@ function fixture({
     document,
     history,
   };
-  window.window = window;
   vm.createContext(context);
   vm.runInContext(source, context);
-  return { context, scripts, hits, listeners, location, history };
+  return { context, scripts, hits, location, document };
 }
+
+test('the loader does not rewrite history or the referrer', () => {
+  assert.doesNotMatch(source, /replaceState|pushState|defineProperty|document\.referrer\s*=/);
+});
 
 test('preview hosts and Global Privacy Control do not initialize Metricool', () => {
   for (const options of [{ host: 'preview.vercel.app', href: 'https://preview.vercel.app/about' }, { privacy: true }]) {
-    const fixtureResult = fixture(options);
-    assert.equal(fixtureResult.scripts.length, 0);
-    assert.equal(fixtureResult.hits.length, 0);
-    assert.equal(fixtureResult.context.window.__ihlMetricoolInitialized, undefined);
+    const result = fixture(options);
+    assert.equal(result.scripts.length, 0);
+    assert.equal(result.hits.length, 0);
+    assert.equal(result.context.window.__ihlMetricoolInitialized, undefined);
+    result.context.window.__ihlMetricoolTrack();
+    assert.equal(result.hits.length, 0);
   }
 });
 
-test('initial page view uses the official hash and drops sensitive query values', () => {
-  const result = fixture();
+test('a safe public page sends only the official hash and leaves the address untouched', () => {
+  const href = 'https://www.infinitehomelending.com/about?utm_source=newsletter&utm_campaign=spring';
+  const result = fixture({ href, referrer: 'https://example.com/ref?utm_medium=email' });
   assert.equal(result.hits.length, 1);
-  assert.equal(result.hits[0].hash, 'c9fe5a1a36ab2df1e3eee1f8a9148f16');
-  assert.equal(result.hits[0].href, 'https://www.infinitehomelending.com/about?utm_source=newsletter');
-  assert.equal(result.hits[0].referrer, 'https://example.com/ref');
-  assert.equal(result.location.href, 'https://www.infinitehomelending.com/about?utm_source=newsletter&email=private%40example.com&income=250000');
-  vm.runInContext(source, result.context);
+  assert.equal(result.hits[0].payload.hash, HASH);
+  assert.deepEqual(Object.keys(result.hits[0].payload), ['hash']);
+  assert.equal(result.hits[0].href, href);
+  assert.equal(result.location.href, href);
+  assert.equal(result.document.referrer, 'https://example.com/ref?utm_medium=email');
+  result.context.window.__ihlMetricoolTrack();
   assert.equal(result.hits.length, 1);
 });
 
-test('internal dashboards are not tracked, and a later public route is tracked once', () => {
+test('sensitive page addresses and referrers are not transmitted', () => {
+  const cases = [
+    { href: 'https://www.infinitehomelending.com/contact?email=private@example.com&income=250000' },
+    { href: 'https://www.infinitehomelending.com/contact?phone=3015550100' },
+    { href: 'https://www.infinitehomelending.com/free-consultation#application' },
+    { href: 'https://www.infinitehomelending.com/about', referrer: 'https://example.com/ref?phone=3015550100' },
+    { href: 'https://www.infinitehomelending.com/about', referrer: 'https://user:secret@example.com/ref' },
+  ];
+  for (const options of cases) {
+    const result = fixture(options);
+    assert.equal(result.hits.length, 0, JSON.stringify(options));
+    assert.equal(result.scripts.length, 0);
+    assert.equal(result.location.href, options.href);
+  }
+});
+
+test('internal dashboards are skipped and a later public route is tracked once', () => {
   const result = fixture({ href: 'https://www.infinitehomelending.com/analytics?pwd=secret' });
   assert.equal(result.hits.length, 0);
-  result.history.pushState({}, '', '/about');
+  result.location.href = 'https://www.infinitehomelending.com/about';
+  result.context.window.__ihlMetricoolTrack();
+  assert.equal(result.hits.length, 1);
+  result.context.window.__ihlMetricoolTrack();
+  result.location.href = 'https://www.infinitehomelending.com/ma-dashboard';
+  result.context.window.__ihlMetricoolTrack();
+  result.location.href = 'https://www.infinitehomelending.com/careers-asset-capture/guide';
+  result.context.window.__ihlMetricoolTrack();
   assert.equal(result.hits.length, 1);
   assert.equal(result.hits[0].href, 'https://www.infinitehomelending.com/about');
-  result.history.pushState({}, '', '/about');
-  result.history.replaceState({}, '', '/about');
-  assert.equal(result.hits.length, 1);
-  result.history.pushState({}, '', '/ma-dashboard');
-  result.history.pushState({}, '', '/careers-asset-capture/guide');
-  assert.equal(result.hits.length, 1);
+});
+
+test('English and Spanish public paths each record one page view', () => {
+  const result = fixture({ href: 'https://www.infinitehomelending.com/' });
+  result.location.href = 'https://www.infinitehomelending.com/ES';
+  result.context.window.__ihlMetricoolTrack();
+  result.location.href = 'https://www.infinitehomelending.com/knowledge-center/articles/es/credit-guide-es';
+  result.context.window.__ihlMetricoolTrack();
+  result.context.window.__ihlMetricoolTrack();
+  assert.deepEqual(result.hits.map((hit) => hit.href), [
+    'https://www.infinitehomelending.com/',
+    'https://www.infinitehomelending.com/ES',
+    'https://www.infinitehomelending.com/knowledge-center/articles/es/credit-guide-es',
+  ]);
 });
 
 test('the official tracker script is requested once when it is not already present', () => {
   const scripts = [];
   const location = new URL('https://www.infinitehomelending.com/');
-  const history = { state: null, pushState() {}, replaceState() {} };
-  const window = {
-    location,
-    history,
-    addEventListener() {},
-  };
+  const window = { location };
   const context = {
     URL,
     navigator: { globalPrivacyControl: false },
@@ -108,22 +131,11 @@ test('the official tracker script is requested once when it is not already prese
       createElement() { return {}; },
       head: { appendChild(script) { scripts.push(script); } },
     },
-    history,
   };
   vm.createContext(context);
   vm.runInContext(source, context);
   vm.runInContext(source, context);
+  context.window.__ihlMetricoolTrack();
   assert.equal(scripts.length, 1);
   assert.equal(scripts[0].src, 'https://tracker.metricool.com/resources/be.js');
-});
-
-test('English and Spanish public paths each record one page view', () => {
-  const result = fixture({ href: 'https://www.infinitehomelending.com/' });
-  result.history.pushState({}, '', '/ES');
-  result.history.pushState({}, '', '/knowledge-center/articles/es/credit-guide-es');
-  assert.deepEqual(result.hits.map((hit) => hit.href), [
-    'https://www.infinitehomelending.com/',
-    'https://www.infinitehomelending.com/ES',
-    'https://www.infinitehomelending.com/knowledge-center/articles/es/credit-guide-es',
-  ]);
 });

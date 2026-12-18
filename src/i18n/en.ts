@@ -2852,7 +2852,7 @@ export const en = {
   "compliance.privacy.meta.description":
     "How Infinite Home Lending collects, uses, and protects information submitted through our website, forms, email, SMS, and Sarah AI chat.",
   "compliance.privacy.title": "Privacy Policy",
-  "compliance.privacy.lastUpdated": "Last updated: June 2026",
+  "compliance.privacy.lastUpdated": "Last updated: December 2026",
   "compliance.privacy.intro.title": "Overview",
   "compliance.privacy.intro.p1":
     "Infinite Home Lending (“IHL,” “we,” “us,” or “our”) respects your privacy. This Privacy Policy explains how we collect, use, and protect information when you visit our website, submit forms, communicate with us, or interact with our services—including Sarah, our AI mortgage concierge.",
@@ -2880,6 +2880,13 @@ export const en = {
     "Improve our website, tools, and client experience—including AI-assisted guidance through Sarah.",
   "compliance.privacy.use.item4":
     "Maintain records required for compliance, quality assurance, and business operations.",
+  "compliance.privacy.analytics.title": "Website analytics",
+  "compliance.privacy.analytics.p1":
+    "When you visit our public website, Google Analytics and Metricool may collect the page address you view, the address of the page that referred you, general device information such as browser window size, and your IP address. Metricool uses this information to measure website traffic and states that this tracker does not use cookies. We use the resulting reports to understand which public pages are visited and to improve the website.",
+  "compliance.privacy.analytics.p2":
+    "These tools do not receive your name, email address, phone number, mortgage application details, or financial or credit information from our website. We do not load them on internal dashboards. If the page address or the referring address includes anything other than the page path and standard campaign labels, that visit is not sent to Metricool.",
+  "compliance.privacy.analytics.p3":
+    "If your browser sends a Global Privacy Control signal, we do not load Google Analytics or Metricool on our public website.",
   "compliance.privacy.sms.title": "SMS Communications & Privacy",
   "compliance.privacy.sms.p1":
     "If you opt in to receive SMS messages from Infinite Home Lending, we may send mortgage-related updates, appointment reminders, and service communications to the mobile number you provide.",

@@ -7,6 +7,12 @@ import {
 } from "react-router-dom";
 import { ConversationProvider } from "@elevenlabs/react";
 import { useEffect } from "react";
+
+declare global {
+  interface Window {
+    __ihlMetricoolTrack?: () => void;
+  }
+}
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Home from "./pages/Home";
@@ -80,6 +86,14 @@ const ScrollToTop = () => {
   return null;
 };
 
+const MetricoolPageViews = () => {
+  const location = useLocation();
+  useEffect(() => {
+    window.__ihlMetricoolTrack?.();
+  }, [location.pathname, location.search, location.hash]);
+  return null;
+};
+
 const FooterWhenNotAnalytics = () => {
   const { pathname } = useLocation();
   if (!shouldShowGlobalFooter(pathname)) {
@@ -97,6 +111,7 @@ const AppContent = () => {
   return (
     <>
       <ScrollToTop />
+      <MetricoolPageViews />
       {location.pathname === "/careers" && shouldShowCareersSarahUi(searchParams) && (
         <SarahCareersFloating />
       )}

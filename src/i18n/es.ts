@@ -2853,7 +2853,7 @@ export const es = {
   "compliance.privacy.meta.description":
     "Cómo Infinite Home Lending recopila, usa y protege la información enviada a través de nuestro sitio web, formularios, correo electrónico, SMS y el chat de Sarah AI.",
   "compliance.privacy.title": "Política de privacidad",
-  "compliance.privacy.lastUpdated": "Última actualización: junio de 2026",
+  "compliance.privacy.lastUpdated": "Última actualización: diciembre de 2026",
   "compliance.privacy.intro.title": "Resumen",
   "compliance.privacy.intro.p1":
     "Infinite Home Lending («IHL», «nosotros» o «nuestro») respeta su privacidad. Esta Política de privacidad explica cómo recopilamos, usamos y protegemos la información cuando visita nuestro sitio web, envía formularios, se comunica con nosotros o interactúa con nuestros servicios, incluido Sarah, nuestra concierge hipotecaria con IA.",
@@ -2881,6 +2881,13 @@ export const es = {
     "Mejorar nuestro sitio web, herramientas y experiencia del cliente, incluida la orientación asistida por IA a través de Sarah.",
   "compliance.privacy.use.item4":
     "Mantener registros requeridos para cumplimiento, control de calidad y operaciones comerciales.",
+  "compliance.privacy.analytics.title": "Analítica del sitio web",
+  "compliance.privacy.analytics.p1":
+    "Cuando visita nuestro sitio web público, Google Analytics y Metricool pueden recopilar la dirección de la página que consulta, la dirección de la página que lo refirió, información general del dispositivo, como el tamaño de la ventana del navegador, y su dirección IP. Metricool utiliza esta información para medir el tráfico del sitio web e indica que este rastreador no utiliza cookies. Usamos los informes resultantes para comprender qué páginas públicas se visitan y para mejorar el sitio web.",
+  "compliance.privacy.analytics.p2":
+    "Estas herramientas no reciben desde nuestro sitio web su nombre, correo electrónico, número de teléfono, detalles de una solicitud hipotecaria ni información financiera o crediticia. No las cargamos en los paneles internos. Si la dirección de la página o la dirección de referencia incluye algo distinto de la ruta de la página y las etiquetas de campaña estándar, esa visita no se envía a Metricool.",
+  "compliance.privacy.analytics.p3":
+    "Si su navegador envía una señal de Global Privacy Control, no cargamos Google Analytics ni Metricool en nuestro sitio web público.",
   "compliance.privacy.sms.title": "Comunicaciones SMS y privacidad",
   "compliance.privacy.sms.p1":
     "Si opta por recibir mensajes SMS de Infinite Home Lending, podemos enviar actualizaciones relacionadas con hipotecas, recordatorios de citas y comunicaciones de servicio al número móvil que proporcione.",
