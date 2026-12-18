@@ -59,6 +59,7 @@ test('article HTML emits BreadcrumbList, enriched Article JSON-LD, Open Graph, T
     /property="article:published_time" content="2026-11-20T14:00:00Z"/,
     /name="twitter:card" content="summary_large_image"/,
     /src="\/ihl-analytics\.js"/,
+    /src="\/ihl-metricool\.js"/,
     /js-na2\.hs-scripts\.com\/246447376\.js/,
   ])assert.match(html,re);
   assert.doesNotMatch(html,/fbevents\.js|fbq\(|1435031798475026/,'Meta Pixel stays omitted on static articles');
