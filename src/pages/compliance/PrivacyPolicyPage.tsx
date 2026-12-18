@@ -54,8 +54,6 @@ export default function PrivacyPolicyPage() {
       <ComplianceSection titleKey="compliance.privacy.analytics.title">
         <ComplianceParagraph textKey="compliance.privacy.analytics.p1" />
         <ComplianceParagraph textKey="compliance.privacy.analytics.p2" />
-        <ComplianceParagraph textKey="compliance.privacy.analytics.p3" />
-        <ComplianceParagraph textKey="compliance.privacy.analytics.p4" />
       </ComplianceSection>
 
       <ComplianceSection titleKey="compliance.privacy.sms.title">
