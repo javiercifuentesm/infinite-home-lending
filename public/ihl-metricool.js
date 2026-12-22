@@ -11,7 +11,7 @@
 
   var HASH = 'c9fe5a1a36ab2df1e3eee1f8a9148f16';
   // Reviewed in Chrome on December 18, 2026. This version sends only inside t().
-  // A different response is not executed.
+  // The reviewed tracker is executed from this first-party file. It is not downloaded at runtime.
   var KNOWN_TRACKER = 'beTracker={t:function(a){"undefined"==typeof a&&(a={}),a.u=document.location.href,a.bw=window.innerWidth,a.bh=window.innerHeight,document.referrer&&""!=document.referrer&&(a.ref=document.referrer);var b=[];for(var c in a)a.hasOwnProperty(c)&&b.push(encodeURIComponent(c)+"="+encodeURIComponent(a[c]));var d=new Image;d.src="https://tracker.metricool.com/c3po.jpg?"+b.join("&")}};';
   var KNOWN_FUNCTION = 'function(a){"undefined"==typeof a&&(a={}),a.u=document.location.href,a.bw=window.innerWidth,a.bh=window.innerHeight,document.referrer&&""!=document.referrer&&(a.ref=document.referrer);var b=[];for(var c in a)a.hasOwnProperty(c)&&b.push(encodeURIComponent(c)+"="+encodeURIComponent(a[c]));var d=new Image;d.src="https://tracker.metricool.com/c3po.jpg?"+b.join("&")}';
   var publicHosts = {
@@ -72,7 +72,6 @@
     '/knowledge-center/articles/es/guia-preaprobacion-hipotecaria-dmv': true
   };
   var lastTracked = '';
-  var loading = false;
 
   function isOwn(map, key) {
     return Object.prototype.hasOwnProperty.call(map, key) && map[key] === true;
@@ -153,29 +152,17 @@
     window.beTracker.t({ hash: HASH });
   }
 
-  function executeKnownTracker(code) {
-    if (code !== KNOWN_TRACKER) return;
+  function executeKnownTracker() {
+    if (window.beTracker) return;
     var script = document.createElement('script');
-    script.text = code;
+    script.text = KNOWN_TRACKER;
     document.head.appendChild(script);
-    send();
   }
 
   function loadKnownTracker() {
     if (!safeguardsAllowTracking()) return;
-    if (window.beTracker) {
-      send();
-      return;
-    }
-    if (loading || typeof window.fetch !== 'function') return;
-    loading = true;
-    window.fetch('https://tracker.metricool.com/resources/be.js', { credentials: 'omit', cache: 'no-store' })
-      .then(function (response) { return response.ok ? response.text() : ''; })
-      .then(function (code) {
-        loading = false;
-        executeKnownTracker(code);
-      })
-      .catch(function () { loading = false; });
+    if (!window.beTracker) executeKnownTracker();
+    send();
   }
 
   function track() {
