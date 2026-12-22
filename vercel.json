@@ -1,6 +1,18 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
+  "redirects": [
+    {
+      "source": "/ES",
+      "destination": "/ES/",
+      "permanent": false
+    },
+    {
+      "source": "/es",
+      "destination": "/es/",
+      "permanent": false
+    }
+  ],
   "rewrites": [
     {
       "source": "/home-equity-review",
@@ -196,11 +208,19 @@
     },
     {
       "source": "/ES",
-      "destination": "/es-home.html"
+      "destination": "/spanish-home.html"
+    },
+    {
+      "source": "/ES/",
+      "destination": "/spanish-home.html"
     },
     {
       "source": "/es",
-      "destination": "/es-home.html"
+      "destination": "/spanish-home.html"
+    },
+    {
+      "source": "/es/",
+      "destination": "/spanish-home.html"
     },
     {
       "source": "/knowledge-center/articles/:language/:slug",

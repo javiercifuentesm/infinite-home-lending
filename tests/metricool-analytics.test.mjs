@@ -13,7 +13,6 @@ function fixture({
   href = `https://${host}/about`,
   referrer = '',
   trackerSource = known,
-  deferFetch = false,
 } = {}) {
   const hits = [];
   const location = new URL(href);
@@ -38,7 +37,6 @@ function fixture({
       get() { return stored; },
     });
   }
-  let releaseFetch;
   const context = {
     URL,
     Promise,
@@ -49,26 +47,13 @@ function fixture({
     document,
     Image,
     fetch() {
-      const response = {
-        ok: true,
-        text() { return Promise.resolve(trackerSource); },
-      };
-      if (!deferFetch) return Promise.resolve(response);
-      return new Promise((resolve) => {
-        releaseFetch = () => resolve(response);
-      });
+      throw new Error('Metricool tracker must not be downloaded at runtime');
     },
   };
   context.window = context;
   vm.createContext(context);
   vm.runInContext(source, context);
-  return {
-    context,
-    hits,
-    location,
-    document,
-    releaseFetch() { releaseFetch?.(); },
-  };
+  return { context, hits, location, document };
 }
 
 async function settled(result) {
@@ -113,10 +98,12 @@ test('the reviewed script sends one page view and leaves the address untouched',
   assert.equal(result.hits.length, 1);
 });
 
-test('an unreviewed tracker is not executed', async () => {
-  const result = await settled(fixture({ trackerSource: known.replace('c3po.jpg', 'other.jpg') }));
-  assert.equal(result.hits.length, 0);
-  assert.equal(result.context.window.beTracker, undefined);
+test('the loader executes only the pinned tracker and does not download it', async () => {
+  assert.doesNotMatch(source, /tracker\.metricool\.com\/resources\/be\.js/);
+  assert.match(source, /script\.text = KNOWN_TRACKER/);
+  const result = await settled(fixture());
+  assert.equal(result.hits.length, 1);
+  assert.equal(typeof result.context.window.beTracker.t, 'function');
 });
 
 test('sensitive, unknown, and parameterized addresses are not transmitted', async () => {
@@ -171,12 +158,13 @@ test('a tracker loaded on a public page does not send an excluded route later', 
   assert.doesNotMatch(result.hits[0].value, /email|income|analytics|ma-dashboard|free-consultation|heloc-planner/);
 });
 
-test('safeguards are rechecked after the tracker finishes loading', async () => {
-  const result = fixture({ href: 'https://www.infinitehomelending.com/about', deferFetch: true });
+test('safeguards are rechecked immediately before a page view is sent', async () => {
+  const result = await settled(fixture({ href: 'https://www.infinitehomelending.com/about' }));
+  assert.equal(result.hits.length, 1);
   result.location.href = 'https://www.infinitehomelending.com/free-consultation?email=private@example.com';
-  result.releaseFetch();
+  result.context.window.__ihlMetricoolTrack();
   await settled(result);
-  assert.equal(result.hits.length, 0);
+  assert.equal(result.hits.length, 1);
 });
 
 test('approved public routes and origin-only site referrers each record one page view', async () => {
@@ -194,6 +182,19 @@ test('approved public routes and origin-only site referrers each record one page
     const result = await settled(fixture({ href, referrer: 'https://infinitehomelending.com/' }));
     assert.equal(result.hits.length, 1, href);
     assert.equal(trackedUrls(result)[0], href);
+  }
+});
+
+test('the production Spanish homepage includes the Metricool loader and keeps the archived page assets', () => {
+  const html = readFileSync(new URL('../public/spanish-home.html', import.meta.url), 'utf8');
+  const config = JSON.parse(readFileSync(new URL('../vercel.json', import.meta.url), 'utf8'));
+  assert.match(html, /<script defer src="\/ihl-metricool\.js"><\/script>/);
+  assert.match(html, /src="\/_ihl-pages\/assets\/main-bUXomKTZ\.js"/);
+  assert.match(html, /href="\/_ihl-pages\/assets\/main-0gWJ20Du\.css"/);
+  assert.match(html, /Infinite Home Lending en Español/);
+  assert.doesNotMatch(html, /tracker\.metricool\.com\/resources\/be\.js/);
+  for (const source of ['/ES', '/ES/', '/es', '/es/']) {
+    assert.equal(config.rewrites.find((route) => route.source === source)?.destination, '/spanish-home.html');
   }
 });
 
