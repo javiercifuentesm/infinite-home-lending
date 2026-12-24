@@ -159,7 +159,7 @@ export default function DealDeskPlaybook() {
             </p>
             <p className="mt-0.5 font-semibold text-[#0B2A4A]">infinitehomelending.com/deal-desk</p>
             <p className="mt-1">
-              NMLS #{NMLS_ID} · Equal Housing Lender
+              NMLS #{NMLS_ID} · Equal Housing Opportunity
             </p>
           </footer>
         </div>

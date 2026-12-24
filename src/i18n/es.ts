@@ -18,7 +18,7 @@ export const es = {
 
   "trustBar.nmls": "NMLS #2831765",
   "trustBar.region": "Con licencia en Maryland, Washington, DC y Virginia.",
-  "trustBar.equalHousing": "Prestamista de Vivienda Equitativa",
+  "trustBar.equalHousing": "Igualdad de oportunidades de vivienda",
 
   "home.meta.title": "Inicio",
   "home.meta.description":
