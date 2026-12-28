@@ -45,5 +45,10 @@
     "id": "credit-score-mortgage-rates",
     "contentSha256": "6d87f00c80bf79a1994491bc89169f973b99dca9ba2e3ea50e0a62292ed817ee",
     "releasedAt": "2026-12-18T15:00:06.292Z"
+  },
+  {
+    "id": "fha-vs-conventional-dmv",
+    "contentSha256": "3b336af211980df5ff63eaa87857db28ae9e8bc02dd728ab7320d91307a69ce1",
+    "releasedAt": "2026-12-28T17:16:33.152Z"
   }
 ]
