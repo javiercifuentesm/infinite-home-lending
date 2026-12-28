@@ -113,7 +113,7 @@ export function validatePair(pair, approval) {
     if (a.editorial !== undefined) {
       const w = a.editorial;
       if (w?.format !== 'worksheet-v1' || w.callout?.url !== '/smart-tools' ||
-        w.cta?.url !== worksheetCTAPath(a)) throw Error('Invalid worksheet format or destinations');
+        !(w.cta?.url === worksheetCTAPath(a) || (a.lang === 'es' && w.cta?.url === worksheetCTAPath(a).replace('/free-consultation/ES?', '/free-consultation/es?')))) throw Error('Invalid worksheet format or destinations');
       for (const v of [w.callout.heading, w.callout.text, w.callout.link_label, w.cta.text, w.cta.label, w.sourceNote]) {
         need(v, 'worksheet text');
       }
@@ -566,7 +566,7 @@ export function renderArticle(a, other, approval, release = null) {
     )
     .join('')}${related}<section><h2>${es ? 'Fuentes' : 'Sources'}</h2>${worksheet ? `<p class="source-note">${esc(worksheet.sourceNote)}</p>` : ''}<ul class="sources">${a.sources
     .map((s) => `<li><a href="${esc(s.url)}" rel="noopener noreferrer">${esc(s.label)}</a> (${esc(s.checkedOn)})</li>`)
-    .join('')}</ul></section><aside class="disclosure">${esc(a.disclosure)}</aside><div class="cta-box"><p>${worksheet ? esc(worksheet.cta.text) : es ? '¿Tienes preguntas sobre cómo esto aplica a tu situación? Conversemos sin compromiso.' : 'Have questions about how this applies to your situation? Let’s talk through your options — no obligation.'}</p><a class="cta" href="${es ? '/free-consultation/ES' : '/free-consultation'}?utm_source=knowledge-center&amp;utm_medium=owned-content&amp;utm_campaign=${esc(a.id)}">${worksheet ? esc(worksheet.cta.label) : es ? 'Conversemos sobre tus opciones' : 'Discuss your mortgage options'}</a></div></div></div></article>`;
+    .join('')}</ul></section><aside class="disclosure">${esc(a.disclosure)}</aside><div class="cta-box"><p>${worksheet ? esc(worksheet.cta.text) : es ? '¿Tienes preguntas sobre cómo esto aplica a tu situación? Conversemos sin compromiso.' : 'Have questions about how this applies to your situation? Let’s talk through your options — no obligation.'}</p><a class="cta" href="${esc(worksheet ? worksheet.cta.url : worksheetCTAPath(a))}">${worksheet ? esc(worksheet.cta.label) : es ? 'Conversemos sobre tus opciones' : 'Discuss your mortgage options'}</a></div></div></div></article>`;
 
   return shell(a.lang, a.title, a.description, url, body, extra, {
     ogType: 'article',

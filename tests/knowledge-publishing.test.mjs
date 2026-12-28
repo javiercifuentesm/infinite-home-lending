@@ -325,6 +325,15 @@ test('worksheet format keeps localized links, emphasis and tables without enabli
     assert.ok(html.includes(`href="/knowledge-center/articles/${a.lang}/other-guide"`));
     assert.ok(html.includes('&lt;script&gt;no()&lt;/script&gt;'));
   }
+  // Existing approved Spanish links stay identical; newly reviewed lowercase links are rendered as approved.
+  const legacyUrl=pair[1].editorial.cta.url;
+  assert.ok(renderArticle(pair[1],pair[0],approval).includes('href="/free-consultation/ES?'));
+  pair[1].editorial.cta.url=legacyUrl.replace('/ES?', '/es?');
+  validatePair(pair,{...approval,contentSha256:digest(pair)});
+  assert.ok(renderArticle(pair[1],pair[0],approval).includes('href="/free-consultation/es?'));
+  pair[1].editorial.cta.url='https://example.com/';
+  assert.throws(()=>validatePair(pair,{...approval,contentSha256:digest(pair)}),/Invalid worksheet format or destinations/);
+  pair[1].editorial.cta.url=legacyUrl;
   pair[0].sections[0].paragraphs[0]='[unsafe](javascript:unsafe)';
   assert.throws(()=>validatePair(pair,{...approval,contentSha256:digest(pair)}),/Unregistered worksheet article link/);
   pair[0].sections[0].paragraphs[0]='| Bad | Table |\n|---|---|\n| missing |';
