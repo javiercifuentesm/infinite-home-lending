@@ -50,5 +50,10 @@
     "id": "fha-vs-conventional-dmv",
     "contentSha256": "3b336af211980df5ff63eaa87857db28ae9e8bc02dd728ab7320d91307a69ce1",
     "releasedAt": "2026-12-28T17:16:33.152Z"
+  },
+  {
+    "id": "appraisal-gap-affordability-dmv",
+    "contentSha256": "06f17d53054e92adb8790529a56c4f6e3bc5c05b25f19ad4c4de5f998f01b026",
+    "releasedAt": "2026-12-29T15:30:23.322Z"
   }
 ]
