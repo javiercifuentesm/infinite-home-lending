@@ -18,7 +18,7 @@ export const en = {
 
   "trustBar.nmls": "NMLS #2831765",
   "trustBar.region": "Licensed in Maryland, Washington, DC, and Virginia.",
-  "trustBar.equalHousing": "Equal Housing Lender",
+  "trustBar.equalHousing": "Equal Housing Opportunity",
 
   "home.meta.title": "Home",
   "home.meta.description":
