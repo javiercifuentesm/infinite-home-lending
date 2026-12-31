@@ -60,5 +60,10 @@
     "id": "student-loans-mortgage-qualification-dmv",
     "contentSha256": "cd26b1047a7d46ee16347aa82d06a1f61d87dc9c0d5687d150e3de7e7b202bcc",
     "releasedAt": "2026-12-31T16:44:50.691Z"
+  },
+  {
+    "id": "condo-project-financing-dmv",
+    "contentSha256": "fccc4ca4aaa43036ed2d576ae32b44b31e14941566afd3d2dbd9d11bf8c89c03",
+    "releasedAt": "2026-12-31T17:22:42.719Z"
   }
 ]
