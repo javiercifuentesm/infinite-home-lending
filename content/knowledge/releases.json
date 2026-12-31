@@ -55,5 +55,10 @@
     "id": "appraisal-gap-affordability-dmv",
     "contentSha256": "06f17d53054e92adb8790529a56c4f6e3bc5c05b25f19ad4c4de5f998f01b026",
     "releasedAt": "2026-12-29T15:30:23.322Z"
+  },
+  {
+    "id": "student-loans-mortgage-qualification-dmv",
+    "contentSha256": "cd26b1047a7d46ee16347aa82d06a1f61d87dc9c0d5687d150e3de7e7b202bcc",
+    "releasedAt": "2026-12-31T16:44:50.691Z"
   }
 ]
