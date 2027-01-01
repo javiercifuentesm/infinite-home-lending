@@ -65,5 +65,10 @@
     "id": "condo-project-financing-dmv",
     "contentSha256": "fccc4ca4aaa43036ed2d576ae32b44b31e14941566afd3d2dbd9d11bf8c89c03",
     "releasedAt": "2026-12-31T17:22:42.719Z"
+  },
+  {
+    "id": "refinance-closing-costs-dmv",
+    "contentSha256": "da2be2b81a27e8b1f106ca16c9272d7d57892c1da8a807b71d143cc8ee4deda4",
+    "releasedAt": "2027-01-01T23:21:31.589Z"
   }
 ]
